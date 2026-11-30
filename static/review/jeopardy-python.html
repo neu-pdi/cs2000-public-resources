@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Skills Jeopardy</title>
+<style>
+  :root {
+    --board-bg: #000;
+    --tile: #0a1fa8;
+    --tile-hover: #1530d0;
+    --tile-used: #050d4a;
+    --gold: #ffcc00;
+    --text: #fff;
+    --muted: #9aa3d6;
+    --good: #2fbf71;
+    --bad: #e5484d;
+    --code-bg: #0b0f2e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--board-bg); color: var(--text);
+    font-family: "Helvetica Neue", Arial, sans-serif; }
+  body { display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: clamp(18px, 2.4vw, 32px); color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border: 2px solid var(--gold); background: transparent;
+    color: var(--gold); padding: 6px 12px; border-radius: 6px; font-weight: 700; }
+  button:hover { background: var(--gold); color: #000; }
+
+  /* Board */
+  #board { flex: 1; display: grid; gap: 6px; padding: 0 16px 10px;
+    grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 1fr; min-height: 0; }
+  .cat, .tile { display: flex; align-items: center; justify-content: center; text-align: center;
+    background: var(--tile); border-radius: 4px; padding: 8px; }
+  .cat { font-weight: 800; text-transform: uppercase; font-size: clamp(13px, 1.8vw, 26px);
+    line-height: 1.15; border-bottom: 4px solid #000; }
+  .cat small { display: block; font-size: .6em; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+  .tile { color: var(--gold); font-size: clamp(22px, 4vw, 60px); font-weight: 900; cursor: pointer;
+    text-shadow: 3px 3px 0 #000; transition: background .15s, transform .15s; user-select: none; }
+  .tile:hover { background: var(--tile-hover); transform: scale(1.02); }
+  .tile.used { background: var(--tile-used); color: transparent; text-shadow: none; cursor: default; transform: none; }
+
+  /* Scoreboard */
+  #scores { display: flex; gap: 10px; padding: 10px 16px 16px; flex-wrap: wrap; justify-content: center; }
+  .team { background: var(--tile); border-radius: 6px; padding: 8px 12px; min-width: 150px; text-align: center; }
+  .team .name { font-weight: 700; outline: none; border-bottom: 1px dashed transparent; }
+  .team .name:focus { border-bottom-color: var(--gold); }
+  .team .score { font-size: clamp(20px, 2.6vw, 36px); font-weight: 900; color: var(--gold); }
+  .team .score.neg { color: var(--bad); }
+  .team .adj { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+  .team .adj button { padding: 2px 8px; font-size: 14px; }
+  .team .remove { border: none; color: var(--muted); padding: 0 4px; float: right; font-size: 14px; }
+  .team .remove:hover { background: none; color: var(--bad); }
+
+  /* Clue overlay */
+  #overlay { position: fixed; inset: 0; background: var(--tile); display: none; flex-direction: column;
+    padding: clamp(16px, 4vw, 48px); z-index: 10; }
+  #overlay.open { display: flex; }
+  #overlay .meta { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+    font-size: clamp(14px, 1.8vw, 24px); display: flex; justify-content: space-between; gap: 12px; }
+  #overlay .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 24px; overflow: auto; text-align: center; }
+  .clue-text { font-size: clamp(22px, 3.4vw, 52px); font-weight: 700; line-height: 1.3; text-shadow: 2px 2px 0 #000;
+    max-width: 1400px; }
+  .answer-text { font-size: clamp(20px, 3vw, 44px); color: var(--gold); font-weight: 700; max-width: 1400px; }
+  .placeholder { color: var(--muted); font-style: italic; }
+  .clue-text, .answer-text { display: flex; flex-direction: column; align-items: center; gap: .5em; }
+  .clue-text p, .answer-text p, .clue-text ul, .answer-text ul { margin: 0; }
+  .clue-text ul, .answer-text ul { text-align: left; }
+  .clue-text pre, .answer-text pre { text-shadow: none; font-weight: 400; }
+  pre code { background: none; padding: 0; border-radius: 0; }
+  #load-error { max-width: 760px; margin: 40px auto; padding: 24px; background: var(--tile); border-radius: 8px;
+    line-height: 1.5; display: none; }
+  #load-error h2 { color: var(--gold); margin-top: 0; }
+  #load-error pre { font-size: 15px; }
+  pre { text-align: left; background: var(--code-bg); border: 2px solid #2b3480; border-radius: 8px;
+    padding: 16px 20px; margin: 0; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(16px, 2vw, 30px); line-height: 1.4; max-width: 100%; overflow: auto; color: #e8ecff; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; background: var(--code-bg); padding: 0 6px; border-radius: 4px; }
+  #answer { display: none; flex-direction: column; align-items: center; gap: 16px; }
+  #answer.shown { display: flex; }
+  #overlay .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  #award { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #award .grp { display: flex; gap: 2px; align-items: center; background: rgba(0,0,0,.25); padding: 4px 6px; border-radius: 6px; }
+  #award .grp span { margin-right: 4px; font-weight: 700; }
+  #award .grp button { padding: 2px 10px; }
+  #award .plus { border-color: var(--good); color: var(--good); }
+  #award .plus:hover { background: var(--good); color: #000; }
+  #award .minus { border-color: var(--bad); color: var(--bad); }
+  #award .minus:hover { background: var(--bad); color: #000; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title"></h1>
+  <div class="controls">
+    <button id="add-team">+ Team</button>
+    <button id="reset">Reset Board</button>
+  </div>
+</header>
+
+<main id="board"></main>
+<div id="load-error"></div>
+<section id="scores"></section>
+
+<div id="overlay" role="dialog" aria-modal="true">
+  <div class="meta"><span id="o-cat"></span><span id="o-val"></span></div>
+  <div class="body">
+    <div id="o-clue"></div>
+    <div id="answer"><div id="o-answer"></div></div>
+  </div>
+  <div class="actions">
+    <div id="award"></div>
+  </div>
+  <div class="actions" style="margin-top:10px">
+    <button id="reveal">Reveal Answer (Space)</button>
+    <button id="close">Back to Board (Esc)</button>
+  </div>
+  <p class="hint">Award or deduct points per team, then return to the board.</p>
+</div>
+
+<script>
+/* ==========================================================================
+   Clues and answers live in a markdown file next to this page
+   (default: jeopardy-python.md; use ?file=other.md for a different one).
+   See the comment at the top of that file for the format.
+   ========================================================================== */
+const MD_FILE = new URLSearchParams(location.search).get("file") || "jeopardy-python.md";
+const DEFAULT_TEAMS = ["Team 1", "Team 2", "Team 3", "Team 4"];
+const STORE_KEY = "cs2000-jeopardy:" + MD_FILE;
+const $ = (id) => document.getElementById(id);
+let GAME = null;
+let state = load() || freshState();
+let current = null; // { key, value }
+
+function freshState() { return { used: {}, teams: DEFAULT_TEAMS.map((n) => ({ name: n, score: 0 })) }; }
+function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch { return null; } }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* ---------- Markdown file -> game data ---------- */
+const FENCE = /^\s*(```|~~~)/;
+
+function parseGame(md) {
+  md = md.replace(/<!--[\s\S]*?-->/g, "");
+  const game = { title: "Jeopardy", categories: [], values: [] };
+  let cat = null, clue = null, part = "clue", inFence = false;
+  for (const line of md.split(/\r?\n/)) {
+    if (FENCE.test(line)) inFence = !inFence;
+    else if (!inFence) {
+      let m;
+      if ((m = line.match(/^#\s+(.+)/))) { game.title = m[1].trim(); continue; }
+      if ((m = line.match(/^##\s+(.+)/))) {
+        const [name, ...rest] = m[1].split("|").map((s) => s.trim());
+        cat = { name, subtitle: rest.join(" | "), byValue: {} };
+        game.categories.push(cat);
+        clue = null;
+        continue;
+      }
+      if ((m = line.match(/^###\s+\$?(\d+)/))) {
+        if (!cat) continue;
+        const v = +m[1];
+        clue = { clue: [], answer: [] };
+        cat.byValue[v] = clue;
+        part = "clue";
+        if (!game.values.includes(v)) game.values.push(v);
+        continue;
+      }
+      if (/^####\s+answer\b/i.test(line)) { part = "answer"; continue; }
+    }
+    if (clue) clue[part].push(line);
+  }
+  game.values.sort((a, b) => a - b);
+  game.categories.forEach((c) => {
+    c.clues = game.values.map((v) => {
+      const q = c.byValue[v];
+      return { clue: q ? renderMd(q.clue) : "", answer: q ? renderMd(q.answer) : "" };
+    });
+  });
+  return game;
+}
+
+function renderMd(lines) {
+  const out = [];
+  let para = [], list = null, fence = null;
+  const flushPara = () => { if (para.length) { out.push(`<p>${para.map(inline).join("<br>")}</p>`); para = []; } };
+  const flushList = () => { if (list) { out.push(`<ul>${list.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`); list = null; } };
+  const flushFence = () => { out.push(`<pre><code>${esc(dedent(fence).join("\n"))}</code></pre>`); fence = null; };
+  for (const line of lines) {
+    if (fence) { if (FENCE.test(line)) flushFence(); else fence.push(line); continue; }
+    if (FENCE.test(line)) { flushPara(); flushList(); fence = []; continue; }
+    if (!line.trim()) { flushPara(); flushList(); continue; }
+    const li = line.match(/^\s*[-*]\s+(.*)/);
+    if (li) { flushPara(); (list ||= []).push(li[1]); continue; }
+    flushList();
+    para.push(line.trim());
+  }
+  if (fence) flushFence();
+  flushPara(); flushList();
+  return out.join("");
+}
+
+function dedent(lines) {
+  const ind = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+  return isFinite(ind) ? lines.map((l) => l.slice(ind)) : lines;
+}
+
+function inline(s) {
+  return s.split(/(`[^`]+`)/).map((p) =>
+    p.length > 1 && p.startsWith("`") && p.endsWith("`")
+      ? `<code>${esc(p.slice(1, -1))}</code>`
+      : esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+  ).join("");
+}
+
+function renderBoard() {
+  $("title").textContent = GAME.title;
+  const board = $("board");
+  board.style.setProperty("--cols", GAME.categories.length);
+  board.style.gridTemplateRows = `auto repeat(${GAME.values.length}, 1fr)`;
+  board.innerHTML = "";
+  GAME.categories.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "cat";
+    el.innerHTML = `<div>${esc(c.name)}${c.subtitle ? `<small>${esc(c.subtitle)}</small>` : ""}</div>`;
+    board.appendChild(el);
+  });
+  GAME.values.forEach((v, r) => {
+    GAME.categories.forEach((c, ci) => {
+      const key = `${ci}-${r}`;
+      const t = document.createElement("div");
+      t.className = "tile" + (state.used[key] ? " used" : "");
+      t.textContent = `$${v}`;
+      t.tabIndex = state.used[key] ? -1 : 0;
+      const open = () => !state.used[key] && openClue(ci, r);
+      t.onclick = open;
+      t.onkeydown = (e) => { if (e.key === "Enter") open(); };
+      board.appendChild(t);
+    });
+  });
+}
+
+function renderScores() {
+  const box = $("scores");
+  box.innerHTML = "";
+  state.teams.forEach((tm, i) => {
+    const el = document.createElement("div");
+    el.className = "team";
+    el.innerHTML = `
+      <button class="remove" title="Remove team">✕</button>
+      <div class="name" contenteditable="true" spellcheck="false">${esc(tm.name)}</div>
+      <div class="score ${tm.score < 0 ? "neg" : ""}">$${tm.score}</div>
+      <div class="adj"><button data-d="-100">−100</button><button data-d="100">+100</button></div>`;
+    el.querySelector(".name").onblur = (e) => { tm.name = e.target.textContent.trim() || `Team ${i + 1}`; save(); renderAward(); };
+    el.querySelector(".name").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } };
+    el.querySelector(".remove").onclick = () => { state.teams.splice(i, 1); save(); renderScores(); };
+    el.querySelectorAll(".adj button").forEach((b) => (b.onclick = () => adjust(i, +b.dataset.d)));
+    box.appendChild(el);
+  });
+}
+
+function adjust(i, d) { state.teams[i].score += d; save(); renderScores(); }
+
+function clueHTML(html) {
+  return html ? `<div class="clue-text">${html}</div>` : `<div class="clue-text placeholder">(clue not written yet)</div>`;
+}
+function answerHTML(html) {
+  return html ? `<div class="answer-text">${html}</div>` : `<div class="answer-text placeholder">(answer not written yet)</div>`;
+}
+
+function renderAward() {
+  const box = $("award");
+  box.innerHTML = "";
+  if (!current) return;
+  state.teams.forEach((tm, i) => {
+    const g = document.createElement("div");
+    g.className = "grp";
+    g.innerHTML = `<span>${esc(tm.name)}</span><button class="plus">+</button><button class="minus">−</button>`;
+    g.querySelector(".plus").onclick = () => adjust(i, current.value);
+    g.querySelector(".minus").onclick = () => adjust(i, -current.value);
+    box.appendChild(g);
+  });
+}
+
+function openClue(ci, r) {
+  const c = GAME.categories[ci], q = c.clues[r] || {};
+  current = { key: `${ci}-${r}`, value: GAME.values[r] };
+  $("o-cat").textContent = c.name;
+  $("o-val").textContent = `$${GAME.values[r]}`;
+  $("o-clue").innerHTML = clueHTML(q.clue);
+  $("o-answer").innerHTML = answerHTML(q.answer);
+  $("answer").classList.remove("shown");
+  renderAward();
+  $("overlay").classList.add("open");
+  $("reveal").focus();
+}
+
+function reveal() { $("answer").classList.add("shown"); }
+function closeClue() {
+  if (current) state.used[current.key] = true;
+  save();
+  current = null;
+  $("overlay").classList.remove("open");
+  renderBoard();
+}
+
+$("reveal").onclick = reveal;
+$("close").onclick = closeClue;
+$("add-team").onclick = () => { state.teams.push({ name: `Team ${state.teams.length + 1}`, score: 0 }); save(); renderScores(); };
+
+// Two-click confirm: browser confirm() dialogs can be silently blocked
+let resetTimer = null;
+$("reset").onclick = () => {
+  const btn = $("reset");
+  if (!resetTimer) {
+    btn.textContent = "Click again to reset";
+    resetTimer = setTimeout(() => { resetTimer = null; btn.textContent = "Reset Board"; }, 3000);
+    return;
+  }
+  clearTimeout(resetTimer); resetTimer = null; btn.textContent = "Reset Board";
+  state = freshState();
+  save(); renderBoard(); renderScores();
+};
+document.addEventListener("keydown", (e) => {
+  if (!$("overlay").classList.contains("open")) return;
+  if (e.key === "Escape") closeClue();
+  else if (e.key === " ") { e.preventDefault(); reveal(); }
+});
+
+function showLoadError(err) {
+  $("board").style.display = "none";
+  $("title").textContent = "Couldn't load clues";
+  const box = $("load-error");
+  box.style.display = "block";
+  const fileProto = location.protocol === "file:";
+  box.innerHTML = `<h2>Couldn't load ${esc(MD_FILE)}</h2>
+    <p>${fileProto
+      ? "Browsers won't let a page opened by double-click read other files. Serve this folder instead:"
+      : `The request failed (${esc(String(err.message || err))}). Check that the file exists next to this page.`}</p>
+    ${fileProto ? `<pre>cd review\npython3 -m http.server 8000</pre>
+    <p>Then open <code>http://localhost:8000/jeopardy-python.html</code></p>` : ""}`;
+}
+
+$("title").textContent = "Loading…";
+renderScores();
+fetch(MD_FILE, { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
+  .then((md) => { GAME = parseGame(md); document.title = GAME.title; renderBoard(); })
+  .catch(showLoadError);
+</script>
+</body>
+</html>
