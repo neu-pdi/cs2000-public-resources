@@ -4,8 +4,6 @@ description: Syllabus
 hide_table_of_contents: true
 ---
 
-<Unreviewed />
-
 ## Course Description
 
 Introduces computer science and data science to students with no prior programming experience. Starts by building programs with numbers, text, and images. Explores real, complex datasets both interactively and through coding by doing data analysis, constructing graphs, and computing interesting results. Offers students an opportunity to build a solid foundation and practice coding with a popular industrial coding language with a professional programmer’s interface to the code. Covers skills needed to identify and respond to ethical challenges that arise in the program design process.
@@ -14,9 +12,9 @@ Introduces computer science and data science to students with no prior programmi
 
 There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of 13 **skills**, assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
 
-There are [13 **skills**](/syllabus#skills), which have repeatable assessments (taken without notes, on a computer at the testing facility, over the course of the semester), and form the primary grading for the class. 
+There are [13 **skills**](/syllabus#skills), which have repeatable assessments (taken without notes or other devices on a computer at the testing facility), and form the primary grading for the class. 
 
-There are no formal quizzes or exams in this class, though the skill assessments are similar in form to quizzes; unlike traditional quizzes, skill assessments allow you to be assessed at your own pace, and repeat as you need.
+There are no formal quizzes or exams in this class, though the skill assessments are similar in form to quizzes; unlike traditional quizzes, skill assessments allow you to be assessed somewhat at your own pace, and repeat as you need.
 
 #### Classes
 
@@ -47,7 +45,7 @@ Individual instructors might use other communication channels (such as Canvas an
 
 ### Course Tools
 
-You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.visualstudio.com), the code editor we use, with the **Python Language Levels** (PLL) extension; a tablet or a Chromebook won't work. We install both together in [Class 1](/class/1#setting-up), and nothing else: PLL brings its own Python. You keep all your work, from classes, labs, and projects, in one folder on your laptop, and you present each homework from there, at its crit.
+You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.visualstudio.com), the code editor we use, with the **Python Language Levels** (PLL) extension; a tablet won't work. We install both together in [Class 1](/class/1#setting-up), and nothing else: PLL brings its own Python. You keep all your work, from classes, labs, and projects, in one folder on your laptop, and you present each homework from there, at its crit.
 
 ### People
 | Instructor | Campus | Office | Office Hours |
@@ -62,7 +60,7 @@ You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.v
 
 ### Due Dates
 
-Each homework assignment (a checkpoint of one of the three projects) is due at its [Assignment Crit](#assignment-crits), in lab every other Friday; the calendar and the assignment's page give the date. Each project is in a folder of its own, in your class work folder on your laptop. Be sure to complete all work before the Assignment Crit, as you will present your project at that point. That presentation is the only grading of homework assignments. While you will see grades in the Pawtograder gradebook, you will not get any written feedback on assignments there.
+Each homework assignment (a checkpoint of one of the three projects) is due at its corresponding [Assignment Crit](#assignment-crits), in lab every other Friday; the calendar and the assignment's page give the date. Each project is in a folder of its own, in your class work folder on your laptop. Be sure to complete all work before the Assignment Crit, as you will present your project at that point. That presentation is the only grading of homework assignments. While you will see grades in the Pawtograder gradebook, you will not get any written feedback on assignments there.
 
 ### Regrade Requests
 
@@ -82,13 +80,13 @@ There are online office hours provided via one-on-one video chat on [Discord](#c
 
 ### Attendance
 
-Attendance is really important for learning the class material (and meeting other students!), and as a result, if you are present at the majority of the classes (28 or more of 35), it can improve your grade. We do this by giving you a bonus in the Pairing Session category; this will give you significant leeway in case you miss a Pairing Session, as a missed session can't be made up. 
+Attendance is really important for learning the class material (and meeting other students!), and as a result, if you are present at the majority of the classes (28 or more of 35), we reward this by making it possibly improve your grade. We do this by giving you a bonus in the Pairing Session category; this will give you significant leeway in case you miss a Pairing Session, as missed sessions can't be made up.
 
 The reason why we do not _require_ attendance on all classes is that we do not want you to come to class when you're sick! We'd much rather you stay home and take care of yourself. If you need to stay home and miss class, no need to notify us in advance. You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
 ### Skills
 
-The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, no-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each student will have at least 4 opportunities to reach "meets expectations" on each skill. Beyond the regular 4 opportunities which occur during the semester, as the topics are covered, student may re-attempt 2 distinct skills; such re-attempts can be scheduled on the day of the final exam (the [dates are in the schedule](/#schedule)). See the [Skills](/skills) page for much more detail.
+The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each student will have at least 4 opportunities to reach "meets expectations" on each skill. Beyond the regular 4 opportunities which occur during the semester, as the topics are covered, student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
 
 - <SkillBadge skill={0} link /> Design Function Signatures, Docs, Tests
 - <SkillBadge skill={1} link /> Implement Basic Functions

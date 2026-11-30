@@ -7,7 +7,6 @@ hide_table_of_contents: true
 
 import DateView from '@site/src/components/DateView/DateView';
 
-<Unreviewed />
 
 # Skills
 
@@ -1067,4 +1066,4 @@ can be attempted at the end of the semester.
 
 ## End of Semester Re-attempts
 
-While most skill assessments must take place during the schedule below, each student may re-attempt 2 distinct skills (one attempt per skill); such re-attempts can be scheduled during our final exam period, on the [dates in the schedule](/#schedule). (Note: there is no final exam, we will only use this time for the re-attempts.) They must contact the course coordinator (Amy Gately, a.gately@northeastern.edu) in order to do schedule these. These late semester retakes can be done regardless of how many attempts of a given skill the student has made previously.
+While most skill assessments must take place during the schedule below, each student may re-attempt 2 distinct skills (one attempt per skill); such re-attempts can be scheduled during finals period. (Note: there is no final exam, we will only use this time for the re-attempts.) They must contact the course coordinator (Amy Gately, a.gately@northeastern.edu) in order to do schedule these. These late semester retakes can be done regardless of how many attempts of a given skill the student has made previously.
