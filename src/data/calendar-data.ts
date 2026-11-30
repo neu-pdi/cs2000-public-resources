@@ -172,6 +172,7 @@ export const calendarData: CalendarInfo = {
         { number: 28, date: '2026-11-23' },
         { number: 29, date: '2026-11-30' },
         { number: 30, date: '2026-12-02' },
+        { label: 'Python Review', number: 'XJeopardy', date: '2026-12-02' },
         { label: 'Dictionaries', number: 'XDict', date: '2026-12-07' },
         { label: 'Datavis', number: 'XMatplotlib', date: '2026-12-07' },
         { label: 'λ Calculus', number: 'Xλ', date: '2026-12-07' },
