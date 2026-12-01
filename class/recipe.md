@@ -5,7 +5,6 @@ pll_level: intermediate
 title: Design Recipe
 ---
 
-<Unreviewed />
 
 ## The Design Recipe
 

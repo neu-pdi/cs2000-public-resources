@@ -5,8 +5,6 @@ hide_table_of_contents: true
 title: Style Guide
 ---
 
-<Unreviewed />
-
 
 ## Style Guide
 
