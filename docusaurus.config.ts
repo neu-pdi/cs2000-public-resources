@@ -35,10 +35,6 @@ function notesDropdownItems() {
       label: 'PLL Reference',
     },
     {
-      to: '/pll/tables/',
-      label: 'Tables',
-    },
-    {
       label: 'Python Documentation',
       href: 'https://docs.python.org/3/',
     },
