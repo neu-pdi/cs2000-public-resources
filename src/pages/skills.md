@@ -414,7 +414,7 @@ end
 </details>
 <details>
    <summary>Practice Problem 1</summary>
-      <p>Design a function <code>negate-tree</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns a new that is identical except that the leaf values have all been negated.</p>
+      <p>Design a function <code>negate-tree</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns a new tree that is identical except that the leaf values have all been negated.</p>
  
 ```pyret
 data BinTree<a>:
