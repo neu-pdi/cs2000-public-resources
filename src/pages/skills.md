@@ -412,6 +412,41 @@ end
 ```
 
 </details>
+<details>
+   <summary>Practice Problem 1</summary>
+      <p>Design a function <code>negate-tree</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns a new tree that is identical except that the leaf values have all been negated.</p>
+ 
+```pyret
+data BinTree<a>:
+  | leaf(val :: a)
+  | node(left :: BinTree<a>, right :: BinTree<a>)
+end
+```
+</details>
+
+<details>
+   <summary>Practice Problem 2</summary>
+      <p>Design a function <code>concat-strings</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;String&gt;</code> and returns the concatenation of all the strings in the tree (left children before right children).</p>
+ 
+```pyret
+data BinTree<a>:
+  | leaf(val :: a)
+  | node(left :: BinTree<a>, right :: BinTree<a>)
+end
+```
+</details>
+
+<details>
+   <summary>Practice Problem 3</summary>
+      <p>Design a function <code>has-one-once</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns <code>true</code> if the value 1 occurs exactly once in the tree, <code>false</code> otherwise (including if it occurs zero times).</p>
+ 
+```pyret
+data BinTree<a>:
+  | leaf(val :: a)
+  | node(left :: BinTree<a>, right :: BinTree<a>)
+end
+```
+</details>
 
 7. <a id="7" href="#7">Variable Scope (Python)</a> - **Available:** <DateView id="7" item="skills" />
     |  |  |
