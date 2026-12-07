@@ -604,7 +604,7 @@ assert(calculate_year(20)) == "freshman"
 
 <details>
     <summary>Practice Problem 1</summary>
-<p>Design a function `convert_to_usd` that takes an amount of money and a currency (`"EUD"`, `"CAD"`, or `"INR"`)
+<p>Design a function `convert_to_usd` that takes an amount of money and a currency (`"EUR"`, `"CAD"`, or `"INR"`)
    and returns the equivalent amount of US dollars (USD). Assume:</p>
    * 1 EUR is 1.15 USD
    * 1 CAD is 0.70 USD
