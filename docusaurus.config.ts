@@ -4,6 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import { getChakraThemeSyncPlugin } from './src/plugins/chakra-theme-sync';
 import { createCollapsibleSectionsPlugin } from './src/plugins/collapsible-sections';
+import { createCsvTablesPlugin } from './src/plugins/csv-tables';
 import { createVariableSubstitutionPlugin } from './src/plugins/variable-substitution';
 import { oneDarkTheme, oneLightTheme } from './src/theme/one-dark-themes';
 
@@ -96,10 +97,11 @@ const config: Config = {
             createVariableSubstitutionPlugin(dcicDomain),
             createCollapsibleSectionsPlugin(),
           ],
-          rehypePlugins: [rehypeKatex],
+          rehypePlugins: [rehypeKatex, createCsvTablesPlugin()],
         },
         pages: {
           remarkPlugins: [createCollapsibleSectionsPlugin({ only: /\/src\/pages\/skills\.md$/ })],
+          rehypePlugins: [createCsvTablesPlugin()],
         },
 
         blog: false,
@@ -120,6 +122,7 @@ const config: Config = {
         sidebarPath: './sidebars/homework.ts',
         routeBasePath: 'homework',
         remarkPlugins: [createVariableSubstitutionPlugin(dcicDomain)],
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
     [
@@ -130,6 +133,7 @@ const config: Config = {
         sidebarPath: './sidebars/lab.ts',
         routeBasePath: 'lab',
         remarkPlugins: [createVariableSubstitutionPlugin(dcicDomain)],
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
     [
@@ -139,6 +143,7 @@ const config: Config = {
         path: 'pll',
         sidebarPath: './sidebars/pll.ts',
         routeBasePath: 'pll',
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
   ],

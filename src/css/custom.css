@@ -114,3 +114,21 @@ html[data-theme='dark']:has(.unreviewed-marker) {
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+
+/* A fenced ```csv block is rendered as a table by src/plugins/csv-tables.ts.
+   Cells stay on one line so the columns of a data set line up down the page, and
+   a table wider than the column it sits in scrolls sideways rather than wrapping
+   every row. */
+.csv-table {
+  overflow-x: auto;
+  margin-bottom: var(--ifm-leading);
+}
+.csv-table table {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.csv-table th,
+.csv-table td {
+  white-space: nowrap;
+}
