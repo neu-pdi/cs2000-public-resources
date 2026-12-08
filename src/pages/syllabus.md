@@ -4,6 +4,7 @@ description: Syllabus
 hide_table_of_contents: true
 ---
 
+
 ## Course Description
 
 Introduces computer science and data science to students with no prior programming experience. Starts by building programs with numbers, text, and images. Explores real, complex datasets both interactively and through coding by doing data analysis, constructing graphs, and computing interesting results. Offers students an opportunity to build a solid foundation and practice coding with a popular industrial coding language with a professional programmer’s interface to the code. Covers skills needed to identify and respond to ethical challenges that arise in the program design process.
@@ -28,7 +29,7 @@ There will also be **homework** assignments, due every two weeks. Each homework 
 
 The lab period (CS2001) alternates between two kinds of lab, as the [calendar](/) shows:
 
-- **Practice labs** ([Lab 0](/lab/0) to Lab 6, each with its own page) are for pair programming, on problems from the classes since the last practice lab. You work in pairs, with one laptop open: the **driver** types, and the **copilot** reads ahead, suggests what to try, and catches mistakes, and you switch roles at each problem. This is how your [Pair Programming Sessions](#pair-programming-sessions) with a TA work, with you as the driver. Staff take attendance, and participating in practice labs can raise your grade (see [Grading](#grading)).
+- **Practice labs** ([Lab 0](/lab/0) to Lab 6, each with its own page) are for pair programming, on problems from the classes since the last practice lab. You work in pairs, with one laptop open: the **driver** types, and the **copilot** reads ahead, suggests what to try, and catches mistakes, and you switch roles at each problem. This is how your [Pair Programming Sessions](#pair-programming-sessions) with a TA work, with you as the driver. Staff take attendance, and being present _and_ participating in practice labs can raise your grade (see [Grading](#grading)).
 - **Crit labs** are for [Assignment Crits](/syllabus#assignment-crits): you present your homework, which is due then, to a panel of classmates, and are on the panel for theirs. Grading of Assignment Crits forms part of your final grade, and you must be physically present to participate. 
 
 Students can register for any CS 2001 lab section that is on their campus with available seats! Students must stick to the lab they registered for and cannot go to other labs if they miss their scheduled one.
@@ -80,7 +81,7 @@ There are online office hours provided via one-on-one video chat on [Discord](#c
 
 ### Attendance
 
-Attendance is really important for learning the class material (and meeting other students!), and as a result, if you are present at the majority of the classes (28 or more of 35), we reward this by making it possibly improve your grade. We do this by giving you a bonus in the Pairing Session category; this will give you significant leeway in case you miss a Pairing Session, as missed sessions can't be made up.
+Attendance and participation is really important for learning the class material (and meeting other students!), and we reward being present and participating: if you are at least 28 of the 35 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by the worksheet you work on in class that day, so doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). The full rule, and a second bump for taking part in the practice labs, are below the grading table.
 
 The reason why we do not _require_ attendance on all classes is that we do not want you to come to class when you're sick! We'd much rather you stay home and take care of yourself. If you need to stay home and miss class, no need to notify us in advance. You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
@@ -120,24 +121,24 @@ Working with others is a fundamentally important skill, and one of the best ways
 
 The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start at least a week after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on the quality of interaction — working together, coming up with ideas, demonstrating familiarity with the course material, etc. In a session with a classmate, each of you is graded on your own part in it. After the session is over, the TA and each student will fill out an assessment (SELF REFLECTION LINK: FIXME). The TA's assessment will be used for the grade, with each assessment being worth 1/3 of the total grade.
 
-The problems come in two versions. Your best result on the part's skills, when your session starts, decides which version you get, and so the most that part can earn:
+Each problem starts with a short warm-up: one small function, designed with the [Design Recipe](/class/recipe). Based on how it goes, the TA chooses one of two paths for the rest of the session: one that starts from partly written code, which you read, finish, fix, and change, or one where you design each function from its description. Either path can earn full credit, but the grade you can earn in the session is determined by your results on the session's skill before the session:
 
-| Your result on all the part's skill | Your version of the part | Most it can earn |
-| --- | --- | --- |
-| All meets or approaching expectations | the task and its examples: you design the function from start to finish | 100% |
-| Some doesn't meet expectations or not attempted | the same, with some steps of the design recipe given | 75% |
+| Your results on the session's skills | Most the session can earn |
+| --- | --- |
+| All meets or approaching expectations | 100% |
+| Some doesn't meet expectations or not attempted | 75% |
 
-The TA grades the session as described above, out of that maximum. So attempt the skills before your session: full credit is only possible once you at least approach expectations on all listed skills. If you signed up with a classmate, we'll use the minimum of your assessed skills to determine which problems to work on (so you both have to at least approach on all for full credit)
+The TA grades the session as described above, out of that maximum. So attempt the skills before your session: full credit is only possible once you at least approach expectations on all listed skills. If you signed up with a classmate, the lower of your two results decides the most either of you can earn (so you both have to at least approach on all for full credit), and the TA chooses one path for both of you.
 
 If your schedule changes, you must notify the course coordinator (Amy Gately, a.gately@northeastern.edu) at least **a week** before your scheduled session, and we'll cancel it and you can pick a different time. If it is less than a week, you can still contact Amy, but you need to tell us why you need to reschedule, and we may not be able to accommodate it. **If you do not show up to a scheduled session** (showing up 15mins+ late to the 1hr appointment counts as not showing up), you will receive a 0 for that session, which drops a full third of your **Pairing Session Average**; there are no make-ups. If you signed up with a classmate and they don't come, you do the session with the TA on your own. Attending and participating always scores you better than not showing up.
 
-AFTER YOUR SESSION, FILL OUT THE FOLLOWING FORM: FIXME.
+AFTER YOUR SESSION, FILL OUT THE FOLLOWING FORM: [https://forms.gle/bqrhakpLuZsA9BdW8](https://forms.gle/bqrhakpLuZsA9BdW8).
 
 ### Grading
 
-Your final grade will be calculated by your results in the **Skill Assessments**, **Assignment Crits**, and **Pair Programming** sessions, as described above, with a bonus for attending **practice labs** (below the table) and **class attendance** (above the Pairing Session Average column). The exact grade associated with performance in each of those categories is captured by the following table — the highest row that a student satisfies all columns of will be their grade, and **if no rows are completely satisfied, the student will not pass the course.**
+Your final grade will be calculated by your results in the **Skill Assessments**, **Assignment Crits**, and **Pair Programming** sessions, as described above, with two possible bumps, each moving the grade you earn up one row of the table: attending class and completing the worksheets there, and taking part in the practice labs (both below the table). The exact grade associated with performance in each of those categories is captured by the following table — the highest row that a student satisfies all columns of will be their grade, and **if no rows are completely satisfied, the student will not pass the course.**
 
-Because each of the three pairing sessions is worth a third of the **Pairing Session Average**, and a missed session scores 0 (see [Pair Programming Sessions](#pair-programming-sessions)), the thresholds in the last column are set around what missing a session costs: with full credit on the sessions you do attend (which takes meeting expectations on each session's skills), one miss averages 66.7%, two misses 33.3%, and three misses 0. So one missed session still clears the 65% needed for an **A-** but not the 70% needed for an **A**; two missed sessions leave you at a **C+**; missing all three leaves that column short of every row from A through C-, so the highest row you can still reach is **D+**, which asks for nothing there.
+Because each of the three pairing sessions is worth a third of the **Pairing Session Average**, and a missed session scores 0 (see [Pair Programming Sessions](#pair-programming-sessions)), the thresholds in the last column are set around what missing a session costs: with full credit on the sessions you do attend (which takes at least approaching expectations on each session's skills), one miss averages 66.7%, two misses 33.3%, and three misses 0. So one missed session still clears the 65% needed for an **A-** but not the 70% needed for an **A**; two missed sessions leave you at a **C+**; missing all three leaves that column short of every row from A through C-, so the highest row you can still reach is **D+** (though lab attendance and class participation can bump this up).
 
 <table>
 <thead>
@@ -153,7 +154,7 @@ Because each of the three pairing sessions is worth a third of the **Pairing Ses
 <th><strong>Approaching Expectations</strong></th>
 <th><strong>Not Approaching</strong></th>
 <th>Lowest 3 dropped in each category; lows left, in all three</th>
-<th>If attendance ≥ 28/35, subtract 10% on all below</th>
+<th></th>
 </tr>
 </thead>
 <tbody>
@@ -248,7 +249,11 @@ Because each of the three pairing sessions is worth a third of the **Pairing Ses
 </tbody>
 </table>
 
-**Practice labs.** If you attend all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**, and an **A** stays an **A**. The bonus moves a grade from the table; it can't turn a failing grade into a passing one.
+**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day (see [Attendance](#attendance)). If you do this for at least 28 of the 35 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
+
+**Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**, and an **A** stays an **A**.
+
+The two bumps are independent: earn both and your grade moves up two rows. A bump moves a grade from the table; it can't turn a failing grade into a passing one.
 
 
 ### Collaboration and Academic Honesty
