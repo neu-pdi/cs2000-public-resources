@@ -590,7 +590,7 @@ print("Global value:", value)
 ```
 </details>
 
-**More practice:** the Practice sections of [Class 18](/class/18#practice), [Class 19](/class/19#practice).
+**More practice:** the Practice sections of [Class 27](/class/27#practice), [Class 28](/class/28#practice).
 
 ---
 
@@ -679,7 +679,7 @@ def test_is_strong():
     <p>Design a data definition for Book that can be either rating with title, stars, and number of reviews, or sales ranking with title and position. Then, write a function <code>is_popular</code> that returns <code>True</code> if the book is a rating with at least 500 reviews, or a sales ranking with position less than 500.</p>
 </details>
 
-**More practice:** the Practice sections of [Class 20](/class/20#practice), [Class 21](/class/21#practice); and [Lab 4](/lab/4).
+**More practice:** the Practice sections of [Class 18](/class/18#practice), [Class 19](/class/19#practice); and [Lab 4](/lab/4).
 
 ---
 
@@ -742,7 +742,7 @@ def test_make_positive():
     <p>Using recursion, design a function <code>build_string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
 </details>
 
-**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 23](/class/23#practice); and [Lab 4](/lab/4).
+**More practice:** the Practice sections of [Class 20](/class/20#practice), [Class 21](/class/21#practice); and [Lab 4](/lab/4).
 
 ---
 
@@ -812,7 +812,7 @@ def test_count_internal_nodes_of_a_leaf():
 
 </details>
 
-**More practice:** the Practice sections of [Class 25](/class/25#practice), [Class 26](/class/26#practice); and [Lab 5](/lab/5).
+**More practice:** the Practice sections of [Class 23](/class/23#practice), [Class 24](/class/24#practice); and [Lab 5](/lab/5).
 
 ---
 
@@ -916,7 +916,7 @@ def test_count_matching():
 
 </details>
 
-**More practice:** the Practice sections of [Class 24](/class/24#practice), [Class 27](/class/27#practice), [Class 28](/class/28#practice); and [Lab 6](/lab/6).
+**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 25](/class/25#practice), [Class 26](/class/26#practice); and [Lab 6](/lab/6).
 
 ---
 

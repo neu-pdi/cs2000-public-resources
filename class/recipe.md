@@ -24,7 +24,7 @@ with the body, even though the body is the part that feels like programming.
 
 ### Data definition {#data-definition}
 
-What kind of data does the function work on? Until [Class 20](/class/20), we say
+What kind of data does the function work on? Until [Class 18](/class/18), we say
 it in words: "a temperature in degrees Fahrenheit", or "a row with `time` and
 `amount` columns".
 From then on, we define our own kinds of data, in code, and always follow a data
@@ -45,7 +45,7 @@ TO_THE_LIGHTHOUSE = BookRecord("To the Lighthouse", "Virginia Woolf", 209)
 Every dataclass has a **Docstring**, on its first line, as every function does:
 it says what the data represents (a book in the library's collection), not what
 it contains, which its fields already say. A dataclass with no fields (a variant
-like [Class 21](/class/21)'s `Idle`) needs nothing else in its body.
+like [Class 19](/class/19)'s `Idle`) needs nothing else in its body.
 
 The examples are used again in the Examples step, and the data definition decides
 the Template.
@@ -355,7 +355,7 @@ negative, whether all are short).
 
 ### Structured data {#template-fields}
 
-_From [Class 20](/class/20)._ A dataclass's parts are its fields, so the template
+_From [Class 18](/class/18)._ A dataclass's parts are its fields, so the template
 has a line for each:
 
 ```python
@@ -372,11 +372,11 @@ def _book_record_temp(b: BookRecord) -> ...:
 
 A field whose type has a template of its own (another dataclass, say) gets a
 call to that template, rather than a bare line: `_date_temp(loan.due)`
-([Data Inside Data](/class/20#aside-data-inside-data)).
+([Data Inside Data](/class/18#aside-data-inside-data)).
 
 ### Conditional data {#template-variants}
 
-_From [Class 21](/class/21)._ A union's parts are its variants, so the template is
+_From [Class 19](/class/19)._ A union's parts are its variants, so the template is
 a `match` with one `case` per variant, and in each, a line for each of that
 variant's fields, read with the `.` as for structured data. It is the interval
 template again, with the cases taken from the data definition:
@@ -448,7 +448,7 @@ def _payment_method_temp(p: PaymentMethod) -> ...:
 
 ### Recursive data {#template-recursive}
 
-_From [Class 22](/class/22) on._ A `case` per variant, a line for each of its
+_From [Class 20](/class/20) on._ A `case` per variant, a line for each of its
 fields, and a recursive call on each field of the same type. A list has no
 fields to read with the `.`, so its `case` names its first element and the rest.
 For a list, a stack of pancakes, and a tree, the rule is the same; only the
@@ -486,7 +486,7 @@ def _river_tree_temp(t: RiverTree) -> ...:
 
 When you copy one into a function, rename the recursive calls too.
 
-Generic data ([Class 24](/class/24)) has the same template, with its type
+Generic data ([Class 22](/class/22)) has the same template, with its type
 variable in the Signature: `def _chain_temp[T](c: Chain[T]) -> ...:`.
 
 ### Accumulators {#template-accumulators}
@@ -575,7 +575,7 @@ A function's body keeps only the lines that set the fields it changes.
 
 ## Designing Abstractions {#abstractions}
 
-_From [Classes 27](/class/27) and [28](/class/28)._ When two functions are the
+_From [Classes 25](/class/25) and [26](/class/26)._ When two functions are the
 same but for a few places, one function, an **abstraction**, can do the work of
 both:
 
