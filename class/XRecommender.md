@@ -1,11 +1,10 @@
 ---
-sidebar_position: 33
-class_number: 33
+sidebar_position: 37
+class_number: 37
 pll_level: advanced
 title: Extra - Recommendation Systems
 ---
 
-<Unreviewed />
 
 ## Skills: None
 

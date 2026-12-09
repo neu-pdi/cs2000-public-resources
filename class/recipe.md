@@ -528,8 +528,9 @@ smaller problems aren't parts of the data, but are made from it by an idea
 (`gcd(b, a % b)`, the numbers smaller than a pivot), there's no template from
 the data. Instead, four questions: what's trivial, how to make smaller
 problems, how to combine their answers, and why it ends. The answer to the last
-is the **termination statement**, in the Docstring. Every such function has
-the same outline, with one recursive call or more:
+is the **termination statement**, on its own line in the Docstring after
+`Terminates:`. Every such function has the same outline, with one recursive
+call or more:
 
 ```python
 def _generative_temp(p: ...) -> ...:
@@ -597,6 +598,7 @@ template of its own, and the shape of its answer picks the abstraction:
 
 | The answer | The abstraction | Its helper says |
 | --- | --- | --- |
-| some of the elements | `filter` (or `my_filter`) | whether to keep an element |
+| some of the elements | `filter` | whether to keep an element |
 | each element, changed | `map` (or `my_map`) | the new value of an element |
+| how many at the start, until one fails | `count_until` | whether to count an element and go on |
 | one value, from all of them | `fold` | how one element combines with the answer for the rest |

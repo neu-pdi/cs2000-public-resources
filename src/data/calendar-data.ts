@@ -312,7 +312,6 @@ export const calendarData: CalendarMonth[] = [
             date: '2027-04-18',
             note: 'Possible lectures this week:',
             possibleLectures: [
-              { label: 'Dictionaries', href: '/class/XDict' },
               { label: 'Recommendation Systems', href: '/class/XRecommender' },
               { label: 'λ Calculus', href: '/class/Xλ' },
               { label: 'Y Combinator', href: '/class/XλY' },
