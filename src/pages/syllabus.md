@@ -30,7 +30,7 @@ There will also be **homework** assignments, due every two weeks. Each homework 
 The lab period (CS2001) alternates between two kinds of lab, as the [calendar](/) shows:
 
 - **Practice labs** ([Lab 0](/lab/0) to Lab 6, each with its own page) are for pair programming, on problems from the classes since the last practice lab. You work in pairs, with one laptop open: the **driver** types, and the **copilot** reads ahead, suggests what to try, and catches mistakes, and you switch roles at each problem. This is how your [Pair Programming Sessions](#pair-programming-sessions) with a TA work, with you as the driver. Staff take attendance, and being present _and_ participating in practice labs can raise your grade (see [Grading](#grading)).
-- **Crit labs** are for [Assignment Crits](/syllabus#assignment-crits): you present your homework, which is due then, to a panel of classmates, and are on the panel for theirs. Grading of Assignment Crits forms part of your final grade, and you must be physically present to participate. 
+- **Crit labs** are for [Assignment Crits](/syllabus#assignment-crits): you present your homework, which is due then, to a panel of classmates, and are on the panel for theirs. Assignment Crits are graded by your participation, which requires you be physically present.
 
 Students can register for any CS 2001 lab section that is on their campus with available seats! Students must stick to the lab they registered for and cannot go to other labs if they miss their scheduled one.
 
@@ -49,14 +49,14 @@ Individual instructors might use other communication channels (such as Canvas an
 You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.visualstudio.com), the code editor we use, with the **Python Language Levels** (PLL) extension; a tablet won't work. We install both together in [Class 1](/class/1#setting-up), and nothing else: PLL brings its own Python. You keep all your work, from classes, labs, and projects, in one folder on your laptop, and you present each homework from there, at its crit.
 
 ### People
-| Instructor | Campus | Office | Office Hours |
-| -- | -- | -- | -- |
-| [Prof. Nate Derbinsky](https://derbinsky.info/) | Boston | WVH 246 | TBD |
-| [Prof. Daniel Patterson](https://dbp.io) | Boston | Meserve 317 | TBD |
+| Instructor                                      | Campus | Office      | Office Hours |
+| ----------------------------------------------- | ------ | ----------- | ------------ |
+| [Prof. Nate Derbinsky](https://derbinsky.info/) | Boston | WVH 246     | TBD          |
+| [Prof. Daniel Patterson](https://dbp.io)        | Boston | Meserve 317 | TBD          |
 
-| Coordinator | Campus | Office | Office Hours |
-| -- | -- | -- | -- |
-| [Amy Gately](https://www.khoury.northeastern.edu/people/amy-gately/) | Boston | Meserve 316 | tbd |
+| Coordinator                                                          | Campus | Office      | Office Hours |
+| -------------------------------------------------------------------- | ------ | ----------- | ------------ |
+| [Amy Gately](https://www.khoury.northeastern.edu/people/amy-gately/) | Boston | Meserve 316 | tbd          |
 
 
 ### Due Dates
@@ -67,12 +67,6 @@ Each homework assignment (a checkpoint of one of the three projects) is due at i
 
 You can review what you did in a Skill Assessment at any in-person opportunity: in lab, in instructor office hours, in class if there is time, during pair programming after finishing exercises, etc.
 
-If you think a Pairing Session was misgraded, you have 7 days from when the grade was released to make a regrade request on Pawtograder.
-
-Abuse of the regrade request mechanism may result in less of an ability to request regrades.
-
-Assignment Crits are graded based on peer feedback, calibrated based on TA (and occasional Professor) presence; no regrades are available, though participating in practice labs can indirectly improve your grade in this category (see [Grading](#grading)).
-
 ### Office Hours
 
 There are online office hours provided via one-on-one video chat on [Discord](#communication) 
@@ -81,9 +75,9 @@ There are online office hours provided via one-on-one video chat on [Discord](#c
 
 ### Attendance
 
-Attendance and participation is really important for learning the class material (and meeting other students!), and we reward being present and participating: if you are at least 28 of the 35 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by the worksheet you work on in class that day, so doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). The full rule, and a second bump for taking part in the practice labs, are below the grading table.
+Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 28 of the 35 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
 
-The reason why we do not _require_ attendance on all classes is that we do not want you to come to class when you're sick! We'd much rather you stay home and take care of yourself. If you need to stay home and miss class, no need to notify us in advance. You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
+If you're sick, please stay home and take care of yourself! That's why we allow you to miss a few classes. If you need to stay home and miss class, no need to notify us in advance (same if you are taking a Wellness Day). You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
 ### Skills
 
@@ -107,151 +101,48 @@ Assessments are taken on a computer at the testing facility, at a time you book 
 
 ### Assignment Crits {#assignment-crits}
 
-Every other week's lab is for crits: presentations of the homework due then. The lab sits in panels of 5 or 6 students, with TAs moving between them, and everyone on a panel takes a turn presenting. The second lab of the semester introduces how crits work (and Class 7 has a practice crit); the first crit, on Homework 1, is two weeks after it.
+Every other week's lab is for crits: presentations of the homework due then. The lab sits in panels of 5 or so students, with TAs moving between them, and everyone on a panel takes a turn presenting. The second lab of the semester introduces how crits work (and Class 7 has a practice crit); the first crit, on Homework 1, is two weeks after it.
 
-A crit is one presentation, about 15 minutes including questions. The presenter starts it in VS Code, on their laptop, with the Assignment Crits extension, and reads out its join code; the panel joins in the browser, on their own laptops, and follows the presenter's code as they walk through their work: what they did, why they did it, and what else they could have done. Panelists raise a hand (in the browser) to ask a question aloud, and the presenter takes the questions in order. Every five minutes, and once at the end, each panelist rates the presentation, with one tap; when a question has been answered, the rest of the panel rates the question too. No one sees anyone else's ratings.
+A crit is one presentation, about 15 minutes including questions. The presenter starts it in VS Code, on their laptop, with the Assignment Crits extension, and reads out its join code; the panel joins in the browser, on their own laptops, and follows the presenter's code as they walk through their work: what they did, why they did it, and what else they could have done. Panelists ask questions aloud.
 
-A presentation's score is the mean of the panel's ratings, each weighted by how careful that rater has been over the semester so far (roughly: how well their ratings agree with everyone else's), and every score shows how reliable it is. Your grade for a lab has two parts: a score on your work (your presentation and the questions you asked) and a second score on the ratings you gave (and how closely they tracked with others). Staff mark who is present: nothing done by someone not marked present counts, so coming late or leaving early may result in no credit on the crit. 
+Your grade for the crit is based on your participation in this process: presenting, and also, watching the other presentations, etc. Staff mark who is present: nothing done by someone not marked present counts, so coming late or leaving early may result in no credit on the crit. 
 
-Scores are not numeric -- you get "high", "medium", or "low" on each of the three categories. 
+Note that Assignment Crits count as presentations, and thus cannot be excused with Wellness Days.
 
 ### Pair Programming Sessions
 
 Working with others is a fundamentally important skill, and one of the best ways to learn is to work or supervised by someone who is more experienced than you. As a result, over the course of the semester you will have **three 1hr pair programming sessions with a TA**. These will be scheduled in the first, middle, and last third of the class, beginning a few weeks into the semester. You will have the opportunity to pick a time that is convenient to you, and will work with whomever of the TAs is available at the selected time. You can sign up on your own, or, if you'd like, together with a classmate: two students and one TA. If you want to work with another student, it is up to you to find a time that works for both of you.
 
-The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start at least a week after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on the quality of interaction — working together, coming up with ideas, demonstrating familiarity with the course material, etc. In a session with a classmate, each of you is graded on your own part in it. After the session is over, the TA and each student will fill out an assessment (SELF REFLECTION LINK: FIXME). The TA's assessment will be used for the grade, with each assessment being worth 1/3 of the total grade.
+The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start at least a week after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on your participation in the process — working together, coming up with ideas, demonstrating familiarity with the course material, etc. 
 
-Each problem starts with a short warm-up: one small function, designed with the [Design Recipe](/class/recipe). Based on how it goes, the TA chooses one of two paths for the rest of the session: one that starts from partly written code, which you read, finish, fix, and change, or one where you design each function from its description. Either path can earn full credit, but the grade you can earn in the session is determined by your results on the session's skill before the session:
-
-| Your results on the session's skills | Most the session can earn |
-| --- | --- |
-| All meets or approaching expectations | 100% |
-| Some doesn't meet expectations or not attempted | 75% |
-
-The TA grades the session as described above, out of that maximum. So attempt the skills before your session: full credit is only possible once you at least approach expectations on all listed skills. If you signed up with a classmate, the lower of your two results decides the most either of you can earn (so you both have to at least approach on all for full credit), and the TA chooses one path for both of you.
+Each problem starts with a short warm-up: one small function, designed with the [Design Recipe](/class/recipe). Based on how it goes, the TA chooses one of two paths for the rest of the session: one that starts from partly written code, which you read, finish, fix, and change, or one where you design each function from its description. Either path can earn full credit, since the session is just about participation.
 
 If your schedule changes, you must notify the course coordinator (Amy Gately, a.gately@northeastern.edu) at least **a week** before your scheduled session, and we'll cancel it and you can pick a different time. If it is less than a week, you can still contact Amy, but you need to tell us why you need to reschedule, and we may not be able to accommodate it. **If you do not show up to a scheduled session** (showing up 15mins+ late to the 1hr appointment counts as not showing up), you will receive a 0 for that session, which drops a full third of your **Pairing Session Average**; there are no make-ups. If you signed up with a classmate and they don't come, you do the session with the TA on your own. Attending and participating always scores you better than not showing up.
-
-AFTER YOUR SESSION, FILL OUT THE FOLLOWING FORM: [https://forms.gle/bqrhakpLuZsA9BdW8](https://forms.gle/bqrhakpLuZsA9BdW8).
 
 ### Grading
 
 Your final grade will be calculated by your results in the **Skill Assessments**, **Assignment Crits**, and **Pair Programming** sessions, as described above, with two possible bumps, each moving the grade you earn up one row of the table: attending class and completing the worksheets there, and taking part in the practice labs (both below the table). The exact grade associated with performance in each of those categories is captured by the following table — the highest row that a student satisfies all columns of will be their grade, and **if no rows are completely satisfied, the student will not pass the course.**
 
-Because each of the three pairing sessions is worth a third of the **Pairing Session Average**, and a missed session scores 0 (see [Pair Programming Sessions](#pair-programming-sessions)), the thresholds in the last column are set around what missing a session costs: with full credit on the sessions you do attend (which takes at least approaching expectations on each session's skills), one miss averages 66.7%, two misses 33.3%, and three misses 0. So one missed session still clears the 65% needed for an **A-** but not the 70% needed for an **A**; two missed sessions leave you at a **C+**; missing all three leaves that column short of every row from A through C-, so the highest row you can still reach is **D+** (though lab attendance and class participation can bump this up).
+The three skill columns (Meets, Approaching, Not approaching) count out of the 13 total skills.
 
-<table>
-<thead>
-<tr>
-<th>Grade</th>
-<th colSpan="3" align="center">Skills Needed (out of 13 total)</th>
-<th>Assignment Crit Scores</th>
-<th>Pairing Session Average</th>
-</tr>
-<tr>
-<th></th>
-<th><strong>Meets Expectations</strong></th>
-<th><strong>Approaching Expectations</strong></th>
-<th><strong>Not Approaching</strong></th>
-<th>Lowest 3 dropped in each category; lows left, in all three</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>A</strong></td>
-<td>11+</td>
-<td>1 or fewer</td>
-<td>0</td>
-<td>None</td>
-<td>70% or better</td>
-</tr>
-<tr>
-<td><strong>A-</strong></td>
-<td>11+</td>
-<td>1 or fewer</td>
-<td>0</td>
-<td>1 or fewer</td>
-<td>65% or better</td>
-</tr>
-<tr>
-<td><strong>B+</strong></td>
-<td>9+</td>
-<td>3 or fewer</td>
-<td>0</td>
-<td>1 or fewer</td>
-<td>55% or better</td>
-</tr>
-<tr>
-<td><strong>B</strong></td>
-<td>9+</td>
-<td>3 or fewer</td>
-<td>0</td>
-<td>2 or fewer</td>
-<td>50% or better</td>
-</tr>
-<tr>
-<td><strong>B-</strong></td>
-<td>9+</td>
-<td>3 or fewer</td>
-<td>0</td>
-<td>3 or fewer</td>
-<td>40% or better</td>
-</tr>
-<tr>
-<td><strong>C+</strong></td>
-<td>7+</td>
-<td>4 or fewer</td>
-<td>1 or fewer</td>
-<td>4 or fewer</td>
-<td>30% or better</td>
-</tr>
-<tr>
-<td><strong>C</strong></td>
-<td>7+</td>
-<td>4 or fewer</td>
-<td>1 or fewer</td>
-<td>5 or fewer</td>
-<td>25% or better</td>
-</tr>
-<tr>
-<td><strong>C-</strong></td>
-<td>7+</td>
-<td>4 or fewer</td>
-<td>1 or fewer</td>
-<td>6 or fewer</td>
-<td>20% or better</td>
-</tr>
-<tr>
-<td><strong>D+</strong></td>
-<td></td>
-<td></td>
-<td>4 or fewer</td>
-<td>7 or fewer</td>
-<td>any</td>
-</tr>
-<tr>
-<td><strong>D</strong></td>
-<td></td>
-<td></td>
-<td>4 or fewer</td>
-<td>8 or fewer</td>
-<td>any</td>
-</tr>
-<tr>
-<td><strong>D-</strong></td>
-<td></td>
-<td></td>
-<td>4 or fewer</td>
-<td>any</td>
-<td>any</td>
-</tr>
-</tbody>
-</table>
+| Grade  | Meets | Approaching | Not approaching | Assignment Crit Average | Pairing Session Average |
+| ------ | ----- | ----------- | --------------- | ----------------------- | ----------------------- |
+| **A**  | 12+   | 1 or fewer  | 0               | 80% or better           | 70% or better           |
+| **A-** | 12+   | 1 or fewer  | 0               | 75% or better           | 65% or better           |
+| **B+** | 9+    | 4 or fewer  | 0               | 70% or better           | 55% or better           |
+| **B**  | 9+    | 4 or fewer  | 0               | 65% or better           | 50% or better           |
+| **B-** | 9+    | 4 or fewer  | 0               | 60% or better           | 40% or better           |
+| **C+** | 7+    | 5 or fewer  | 1 or fewer      | 55% or better           | 30% or better           |
+| **C**  | 7+    | 5 or fewer  | 1 or fewer      | 50% or better           | 25% or better           |
+| **C-** | 7+    | 5 or fewer  | 1 or fewer      | 45% or better           | 20% or better           |
+| **D+** |       |             | 5 or fewer      | 40% or better           | any                     |
+| **D**  |       |             | 5 or fewer      | 35% or better           | any                     |
+| **D-** |       |             | 5 or fewer      | any                     | any                     |
 
-**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day (see [Attendance](#attendance)). If you do this for at least 28 of the 35 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
 
-**Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**, and an **A** stays an **A**.
+**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 28 of the 35 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
+
+**Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**; an **A** stays an **A**.
 
 The two bumps are independent: earn both and your grade moves up two rows. A bump moves a grade from the table; it can't turn a failing grade into a passing one.
 
