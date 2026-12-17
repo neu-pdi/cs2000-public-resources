@@ -482,9 +482,335 @@ def test_list_of_squares_of_negatives_and_zero():
 
 ---
 
-## <SkillBadge skill={7} /> Variable Scope {#7}
+## <SkillBadge skill={7} /> Structured & Conditional Data {#7}
 
 **Available:** <DateView id="7" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Uses `@dataclass` classes for the variants as needed, fields with appropriate type annotations<br/>• Each dataclass has a doc string saying what its data represents<br/>• Function uses either field access or `match` as needed<br/>• Function has signature (with types), doc string, and tests |
+| **Approaching Expectations** | • Uses `@dataclass` classes for the variants as needed, fields if needed (possibly missing or incorrect annotations, or missing doc strings)<br/>• Function should use either field access or `match`, but may not do it correctly, or to match the problem |
+
+<details>
+    <summary>Examples</summary>
+    <p>Sample question: Design a data definition for Beverage that can be either coffee with number of shots of espresso, or tea with name and brew time in minutes. Then, write a function <code>is_strong</code> that returns <code>True</code> if the beverage is a coffee with more than 2 shots, or a tea brewed for more than 5 minutes.</p>
+    <p>**Answer meeting expectations:**</p>
+
+```python
+@dataclass
+class Coffee:
+    """a coffee, made with espresso"""
+    shots: int
+
+@dataclass
+class Tea:
+    """a cup of tea"""
+    name: str
+    brew_time: float
+
+Beverage = Coffee | Tea
+
+def is_strong(b: Beverage) -> bool:
+    """determine if beverage is strong (coffee >2 shots or tea >5 minutes)"""
+    match b:
+        case Coffee():
+            return b.shots > 2
+        case Tea():
+            return b.brew_time > 5
+
+def test_is_strong_regular_coffee():
+    assert not is_strong(Coffee(1))
+
+def test_is_strong_strong_coffee():
+    assert is_strong(Coffee(3))
+
+def test_is_strong_weak_tea():
+    assert not is_strong(Tea("Green Tea", 3))
+
+def test_is_strong_strong_tea():
+    assert is_strong(Tea("Black Tea", 7))
+```
+
+<p>**Answer approaching expectations (missing docstring, signature without types, incorrect field types, only one test):**</p>
+
+```python error
+@dataclass
+class Coffee:
+    shots: str
+
+@dataclass
+class Tea:
+    name: str
+    brew_time: str
+
+Beverage = Coffee | Tea
+
+def is_strong(b):
+    match b:
+        case Coffee():
+            return b.shots > 2
+        case Tea():
+            return b.brew_time > 5
+
+def test_is_strong():
+    regular = Coffee(1)
+    assert not is_strong(regular)
+```
+
+</details> 
+<details>
+ <summary>Practice Problem 1</summary>
+    <p>Design a data definition for Restaurant that can be either yahoo with name and stars, or health score with name and score. Then, write a function <code>is_reputable</code> that returns <code>True</code> if the resturant is a yahoo with at least 4 stars, or a health score with score at least 85.</p>
+</details>
+<details>
+ <summary>Practice Problem 2</summary>
+    <p>Design a data definition for Book that can be either rating with title, stars, and number of reviews, or sales ranking with title and position. Then, write a function <code>is_popular</code> that returns <code>True</code> if the book is a rating with at least 500 reviews, or a sales ranking with position less than 500.</p>
+</details>
+
+**More practice:** the Practice sections of [Class 18](/class/18#practice), [Class 19](/class/19#practice); and [Lab 4](/lab/4).
+
+---
+
+## <SkillBadge skill={8} /> Recursion: Lists {#8}
+
+**Available:** <DateView id="8" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle the empty (`[]`) case and the first-and-rest (`[first, *rest]`) case<br/>• In the first-and-rest case, calls function recursively on rest of list appropriately |
+| **Approaching Expectations** | • Uses `match` to break apart list, and has recursive call to rest of list |
+
+<details>
+    <summary>Examples</summary>
+    <p>Sample question: Using recursion, design a function <code>make_positive</code> that takes a list of numbers and returns a new list where each number is replaced by its absolute value.</p>
+    <p>**Answer meeting expectations:**</p>
+   
+```python
+def make_positive(lon: list[float]) -> list[float]:
+    """take the absolute value of each number in the list"""
+
+    match lon:
+        case []:
+            return []
+        case [first, *rest]:
+            if first > 0:
+                return [first] + make_positive(rest)
+            else:
+                return [0 - first] + make_positive(rest)
+
+def test_make_positive_of_no_numbers():
+    assert make_positive([]) == []
+
+def test_make_positive_of_a_mix():
+    assert make_positive([-1, 0, 2]) == [1, 0, 2]
+```
+
+<p>**Answer approaching expectations (missing docstring, incorrect behavior, inadequate tests):**</p>
+
+   
+```python error
+def make_positive(lon: list[float]) -> list[float]:
+    match lon:
+        case []:
+            return []
+        case [first, *rest]:
+            return [-first] + make_positive(rest)
+
+def test_make_positive():
+    assert make_positive([]) == []
+```
+
+</details>
+<details>
+ <summary>Practice Problem 1</summary>
+    <p>Using recursion, design a function <code>count_warm</code> that takes a list of numbers and returns a count of numbers greater than 70.</p>
+</details>
+<details>
+ <summary>Practice Problem 2</summary>
+    <p>Using recursion, design a function <code>build_string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
+</details>
+
+**More practice:** the Practice sections of [Class 20](/class/20#practice), [Class 21](/class/21#practice); and [Lab 4](/lab/4).
+
+---
+
+## <SkillBadge skill={9} /> Recursion: Trees {#9}
+
+**Available:** <DateView id="9" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle base case and recursive case<br/>• In recursive case, calls function recursively on subtrees appropriately |
+| **Approaching Expectations** | • Uses `match` to break apart tree, and has recursive call on subtrees |
+
+<details>
+    <summary>Examples</summary>
+    <p>Design a function <code>count_internal_nodes</code> that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree</p>
+ 
+```python
+@dataclass
+class Leaf[T]:
+    """a binary tree that is a single value"""
+    val: T
+
+@dataclass
+class Node[T]:
+    """a binary tree that splits in two"""
+    left: BinTree[T]
+    right: BinTree[T]
+
+type BinTree[T] = Leaf[T] | Node[T]
+```
+    <p>**Answer meeting expectations:**</p>
+    
+```python
+def count_internal_nodes[T](tree: BinTree[T]) -> int:
+    """counts the number of nodes that are not leafs"""
+    match tree:
+        case Leaf():
+            return 0
+        case Node():
+            return 1 + count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
+
+def test_count_internal_nodes_of_a_tree():
+    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
+    assert count_internal_nodes(tree) == 4
+
+def test_count_internal_nodes_of_a_leaf():
+    assert count_internal_nodes(Leaf(1)) == 0
+```
+
+<p>**Answer approaching expectations (lacking doc string, does not give correct result):**</p>
+    
+```python error
+def count_internal_nodes[T](tree: BinTree[T]) -> int:
+    match tree:
+        case Leaf():
+            return 0
+        case Node():
+            return count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
+
+def test_count_internal_nodes_of_a_tree():
+    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
+    assert count_internal_nodes(tree) == 4
+
+def test_count_internal_nodes_of_a_leaf():
+    assert count_internal_nodes(Leaf(1)) == 0
+```
+
+</details>
+
+**More practice:** the Practice sections of [Class 23](/class/23#practice), [Class 24](/class/24#practice); and [Lab 5](/lab/5).
+
+---
+
+## <SkillBadge skill={10} /> Designing Abstractions {#10}
+
+**Available:** <DateView id="10" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • The abstraction takes what differs between the given functions (a value or a function) as parameters<br/>• Signature with types: a type variable wherever the given functions' types differ, and `Callable` for a function parameter<br/>• Docstring that describes the abstraction's behavior, and tests<br/>• Each given function rewritten as a call of the abstraction |
+| **Approaching Expectations** | • The abstraction works for both given functions, but its signature has types missing, or too specific to cover both<br/>• or a given function isn't rewritten as a call of it |
+
+<details>
+    <summary>Examples</summary>
+    <p>Sample question: Design an abstraction of the two functions below, then rewrite each of them as a call of your abstraction.</p>
+
+```python
+def count_short(words: list[str]) -> int:
+    """how many of the words have fewer than 5 letters"""
+    match words:
+        case []:
+            return 0
+        case [w, *rest]:
+            if len(w) < 5:
+                return 1 + count_short(rest)
+            else:
+                return count_short(rest)
+
+def count_passing(scores: list[int]) -> int:
+    """how many of the scores are 60 or more"""
+    match scores:
+        case []:
+            return 0
+        case [s, *rest]:
+            if s >= 60:
+                return 1 + count_passing(rest)
+            else:
+                return count_passing(rest)
+```
+    <p>**Answer meeting expectations:**</p>
+
+```python
+def count_matching[T](check: Callable[[T], bool], lst: list[T]) -> int:
+    """how many of the elements of lst check gives True for"""
+    match lst:
+        case []:
+            return 0
+        case [f, *rest]:
+            if check(f):
+                return 1 + count_matching(check, rest)
+            else:
+                return count_matching(check, rest)
+
+def is_short(w: str) -> bool:
+    """whether w has fewer than 5 letters"""
+    return len(w) < 5
+
+def is_passing(s: int) -> bool:
+    """whether s is 60 or more"""
+    return s >= 60
+
+def count_short(words: list[str]) -> int:
+    """how many of the words have fewer than 5 letters"""
+    return count_matching(is_short, words)
+
+def count_passing(scores: list[int]) -> int:
+    """how many of the scores are 60 or more"""
+    return count_matching(is_passing, scores)
+
+def test_count_matching_over_no_elements():
+    assert count_matching(is_short, []) == 0
+
+def test_count_matching_with_is_short():
+    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
+
+def test_count_matching_with_is_passing():
+    assert count_matching(is_passing, [59, 60, 100]) == 2
+```
+
+<p>**Answer approaching expectations (no types for the parameters, and the given functions aren't rewritten):**</p>
+
+```python
+def count_matching(check, lst) -> int:
+    """how many of the elements of lst check gives True for"""
+    match lst:
+        case []:
+            return 0
+        case [f, *rest]:
+            if check(f):
+                return 1 + count_matching(check, rest)
+            else:
+                return count_matching(check, rest)
+
+def is_short(w: str) -> bool:
+    """whether w has fewer than 5 letters"""
+    return len(w) < 5
+
+def test_count_matching():
+    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
+```
+
+</details>
+
+**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 25](/class/25#practice), [Class 26](/class/26#practice); and [Lab 6](/lab/6).
+
+---
+
+## <SkillBadge skill={11} /> Variable Scope {#11}
+
+**Available:** <DateView id="11" item="skills" />
 
 |  |  |
 | -- | -- |
@@ -591,332 +917,6 @@ print("Global value:", value)
 </details>
 
 **More practice:** the Practice sections of [Class 27](/class/27#practice), [Class 28](/class/28#practice).
-
----
-
-## <SkillBadge skill={8} /> Structured & Conditional Data {#8}
-
-**Available:** <DateView id="8" item="skills" />
-
-|  |  |
-| -- | -- |
-| **Meets Expectations** | • Uses `@dataclass` classes for the variants as needed, fields with appropriate type annotations<br/>• Each dataclass has a doc string saying what its data represents<br/>• Function uses either field access or `match` as needed<br/>• Function has signature (with types), doc string, and tests |
-| **Approaching Expectations** | • Uses `@dataclass` classes for the variants as needed, fields if needed (possibly missing or incorrect annotations, or missing doc strings)<br/>• Function should use either field access or `match`, but may not do it correctly, or to match the problem |
-
-<details>
-    <summary>Examples</summary>
-    <p>Sample question: Design a data definition for Beverage that can be either coffee with number of shots of espresso, or tea with name and brew time in minutes. Then, write a function <code>is_strong</code> that returns <code>True</code> if the beverage is a coffee with more than 2 shots, or a tea brewed for more than 5 minutes.</p>
-    <p>**Answer meeting expectations:**</p>
-
-```python
-@dataclass
-class Coffee:
-    """a coffee, made with espresso"""
-    shots: int
-
-@dataclass
-class Tea:
-    """a cup of tea"""
-    name: str
-    brew_time: float
-
-Beverage = Coffee | Tea
-
-def is_strong(b: Beverage) -> bool:
-    """determine if beverage is strong (coffee >2 shots or tea >5 minutes)"""
-    match b:
-        case Coffee():
-            return b.shots > 2
-        case Tea():
-            return b.brew_time > 5
-
-def test_is_strong_regular_coffee():
-    assert not is_strong(Coffee(1))
-
-def test_is_strong_strong_coffee():
-    assert is_strong(Coffee(3))
-
-def test_is_strong_weak_tea():
-    assert not is_strong(Tea("Green Tea", 3))
-
-def test_is_strong_strong_tea():
-    assert is_strong(Tea("Black Tea", 7))
-```
-
-<p>**Answer approaching expectations (missing docstring, signature without types, incorrect field types, only one test):**</p>
-
-```python error
-@dataclass
-class Coffee:
-    shots: str
-
-@dataclass
-class Tea:
-    name: str
-    brew_time: str
-
-Beverage = Coffee | Tea
-
-def is_strong(b):
-    match b:
-        case Coffee():
-            return b.shots > 2
-        case Tea():
-            return b.brew_time > 5
-
-def test_is_strong():
-    regular = Coffee(1)
-    assert not is_strong(regular)
-```
-
-</details> 
-<details>
- <summary>Practice Problem 1</summary>
-    <p>Design a data definition for Restaurant that can be either yahoo with name and stars, or health score with name and score. Then, write a function <code>is_reputable</code> that returns <code>True</code> if the resturant is a yahoo with at least 4 stars, or a health score with score at least 85.</p>
-</details>
-<details>
- <summary>Practice Problem 2</summary>
-    <p>Design a data definition for Book that can be either rating with title, stars, and number of reviews, or sales ranking with title and position. Then, write a function <code>is_popular</code> that returns <code>True</code> if the book is a rating with at least 500 reviews, or a sales ranking with position less than 500.</p>
-</details>
-
-**More practice:** the Practice sections of [Class 18](/class/18#practice), [Class 19](/class/19#practice); and [Lab 4](/lab/4).
-
----
-
-## <SkillBadge skill={9} /> Recursion: Lists {#9}
-
-**Available:** <DateView id="9" item="skills" />
-
-|  |  |
-| -- | -- |
-| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle the empty (`[]`) case and the first-and-rest (`[first, *rest]`) case<br/>• In the first-and-rest case, calls function recursively on rest of list appropriately |
-| **Approaching Expectations** | • Uses `match` to break apart list, and has recursive call to rest of list |
-
-<details>
-    <summary>Examples</summary>
-    <p>Sample question: Using recursion, design a function <code>make_positive</code> that takes a list of numbers and returns a new list where each number is replaced by its absolute value.</p>
-    <p>**Answer meeting expectations:**</p>
-   
-```python
-def make_positive(lon: list[float]) -> list[float]:
-    """take the absolute value of each number in the list"""
-
-    match lon:
-        case []:
-            return []
-        case [first, *rest]:
-            if first > 0:
-                return [first] + make_positive(rest)
-            else:
-                return [0 - first] + make_positive(rest)
-
-def test_make_positive_of_no_numbers():
-    assert make_positive([]) == []
-
-def test_make_positive_of_a_mix():
-    assert make_positive([-1, 0, 2]) == [1, 0, 2]
-```
-
-<p>**Answer approaching expectations (missing docstring, incorrect behavior, inadequate tests):**</p>
-
-   
-```python error
-def make_positive(lon: list[float]) -> list[float]:
-    match lon:
-        case []:
-            return []
-        case [first, *rest]:
-            return [-first] + make_positive(rest)
-
-def test_make_positive():
-    assert make_positive([]) == []
-```
-
-</details>
-<details>
- <summary>Practice Problem 1</summary>
-    <p>Using recursion, design a function <code>count_warm</code> that takes a list of numbers and returns a count of numbers greater than 70.</p>
-</details>
-<details>
- <summary>Practice Problem 2</summary>
-    <p>Using recursion, design a function <code>build_string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
-</details>
-
-**More practice:** the Practice sections of [Class 20](/class/20#practice), [Class 21](/class/21#practice); and [Lab 4](/lab/4).
-
----
-
-## <SkillBadge skill={10} /> Recursion: Trees {#10}
-
-**Available:** <DateView id="10" item="skills" />
-
-|  |  |
-| -- | -- |
-| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle base case and recursive case<br/>• In recursive case, calls function recursively on subtrees appropriately |
-| **Approaching Expectations** | • Uses `match` to break apart tree, and has recursive call on subtrees |
-
-<details>
-    <summary>Examples</summary>
-    <p>Design a function <code>count_internal_nodes</code> that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree</p>
- 
-```python
-@dataclass
-class Leaf[T]:
-    """a binary tree that is a single value"""
-    val: T
-
-@dataclass
-class Node[T]:
-    """a binary tree that splits in two"""
-    left: BinTree[T]
-    right: BinTree[T]
-
-type BinTree[T] = Leaf[T] | Node[T]
-```
-    <p>**Answer meeting expectations:**</p>
-    
-```python
-def count_internal_nodes[T](tree: BinTree[T]) -> int:
-    """counts the number of nodes that are not leafs"""
-    match tree:
-        case Leaf():
-            return 0
-        case Node():
-            return 1 + count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
-
-def test_count_internal_nodes_of_a_tree():
-    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
-    assert count_internal_nodes(tree) == 4
-
-def test_count_internal_nodes_of_a_leaf():
-    assert count_internal_nodes(Leaf(1)) == 0
-```
-
-<p>**Answer approaching expectations (lacking doc string, does not give correct result):**</p>
-    
-```python error
-def count_internal_nodes[T](tree: BinTree[T]) -> int:
-    match tree:
-        case Leaf():
-            return 0
-        case Node():
-            return count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
-
-def test_count_internal_nodes_of_a_tree():
-    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
-    assert count_internal_nodes(tree) == 4
-
-def test_count_internal_nodes_of_a_leaf():
-    assert count_internal_nodes(Leaf(1)) == 0
-```
-
-</details>
-
-**More practice:** the Practice sections of [Class 23](/class/23#practice), [Class 24](/class/24#practice); and [Lab 5](/lab/5).
-
----
-
-## <SkillBadge skill={11} /> Designing Abstractions {#11}
-
-**Available:** <DateView id="11" item="skills" />
-
-|  |  |
-| -- | -- |
-| **Meets Expectations** | • The abstraction takes what differs between the given functions (a value or a function) as parameters<br/>• Signature with types: a type variable wherever the given functions' types differ, and `Callable` for a function parameter<br/>• Docstring that describes the abstraction's behavior, and tests<br/>• Each given function rewritten as a call of the abstraction |
-| **Approaching Expectations** | • The abstraction works for both given functions, but its signature has types missing, or too specific to cover both<br/>• or a given function isn't rewritten as a call of it |
-
-<details>
-    <summary>Examples</summary>
-    <p>Sample question: Design an abstraction of the two functions below, then rewrite each of them as a call of your abstraction.</p>
-
-```python
-def count_short(words: list[str]) -> int:
-    """how many of the words have fewer than 5 letters"""
-    match words:
-        case []:
-            return 0
-        case [w, *rest]:
-            if len(w) < 5:
-                return 1 + count_short(rest)
-            else:
-                return count_short(rest)
-
-def count_passing(scores: list[int]) -> int:
-    """how many of the scores are 60 or more"""
-    match scores:
-        case []:
-            return 0
-        case [s, *rest]:
-            if s >= 60:
-                return 1 + count_passing(rest)
-            else:
-                return count_passing(rest)
-```
-    <p>**Answer meeting expectations:**</p>
-
-```python
-def count_matching[T](check: Callable[[T], bool], lst: list[T]) -> int:
-    """how many of the elements of lst check gives True for"""
-    match lst:
-        case []:
-            return 0
-        case [f, *rest]:
-            if check(f):
-                return 1 + count_matching(check, rest)
-            else:
-                return count_matching(check, rest)
-
-def is_short(w: str) -> bool:
-    """whether w has fewer than 5 letters"""
-    return len(w) < 5
-
-def is_passing(s: int) -> bool:
-    """whether s is 60 or more"""
-    return s >= 60
-
-def count_short(words: list[str]) -> int:
-    """how many of the words have fewer than 5 letters"""
-    return count_matching(is_short, words)
-
-def count_passing(scores: list[int]) -> int:
-    """how many of the scores are 60 or more"""
-    return count_matching(is_passing, scores)
-
-def test_count_matching_over_no_elements():
-    assert count_matching(is_short, []) == 0
-
-def test_count_matching_with_is_short():
-    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
-
-def test_count_matching_with_is_passing():
-    assert count_matching(is_passing, [59, 60, 100]) == 2
-```
-
-<p>**Answer approaching expectations (no types for the parameters, and the given functions aren't rewritten):**</p>
-
-```python
-def count_matching(check, lst) -> int:
-    """how many of the elements of lst check gives True for"""
-    match lst:
-        case []:
-            return 0
-        case [f, *rest]:
-            if check(f):
-                return 1 + count_matching(check, rest)
-            else:
-                return count_matching(check, rest)
-
-def is_short(w: str) -> bool:
-    """whether w has fewer than 5 letters"""
-    return len(w) < 5
-
-def test_count_matching():
-    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
-```
-
-</details>
-
-**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 25](/class/25#practice), [Class 26](/class/26#practice); and [Lab 6](/lab/6).
 
 ---
 

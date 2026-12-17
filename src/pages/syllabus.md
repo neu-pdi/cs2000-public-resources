@@ -90,11 +90,11 @@ The course will teach the following 13 skills, grading of which will be performe
 - <SkillBadge skill={4} link /> Function Composition
 - <SkillBadge skill={5} link /> Construct / Transform Tables
 - <SkillBadge skill={6} link /> Iteration: Lists
-- <SkillBadge skill={7} link /> Variable Scope
-- <SkillBadge skill={8} link /> Structured & Conditional Data
-- <SkillBadge skill={9} link /> Recursion: Lists
-- <SkillBadge skill={10} link /> Recursion: Trees
-- <SkillBadge skill={11} link /> Designing Abstractions
+- <SkillBadge skill={7} link /> Structured & Conditional Data
+- <SkillBadge skill={8} link /> Recursion: Lists
+- <SkillBadge skill={9} link /> Recursion: Trees
+- <SkillBadge skill={10} link /> Designing Abstractions
+- <SkillBadge skill={11} link /> Variable Scope
 - <SkillBadge skill={12} link /> Aliasing & Mutation
 
 Assessments are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
