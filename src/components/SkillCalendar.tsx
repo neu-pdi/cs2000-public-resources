@@ -165,8 +165,8 @@ export default function SkillCalendar() {
   font-weight: normal;
 }
 .quiz-day {
-  background-color: color-mix(in srgb, var(--ifm-color-primary) 14%, var(--ifm-background-color));
-  box-shadow: inset 0 0 0 2px var(--ifm-color-primary);
+  background-color: color-mix(in srgb, #444444 12%, var(--ifm-background-color));
+  box-shadow: inset 0 0 0 2px #444444;
 }
 .day-quiz {
   font-size: 11px;
@@ -174,12 +174,13 @@ export default function SkillCalendar() {
   text-align: center;
   padding: 1px 4px;
   border-radius: 3px;
-  background-color: var(--ifm-color-primary);
+  background-color: #444444;
   color: #fff;
   letter-spacing: 0.02em;
 }
-[data-theme='dark'] .day-quiz {
-  color: #000;
+[data-theme='dark'] .quiz-day {
+  background-color: color-mix(in srgb, #b0b0b0 16%, var(--ifm-background-color));
+  box-shadow: inset 0 0 0 2px #b0b0b0;
 }
 .day-oh {
   font-size: 10px;
