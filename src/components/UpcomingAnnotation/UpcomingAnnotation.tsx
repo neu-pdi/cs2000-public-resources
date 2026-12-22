@@ -2,6 +2,7 @@ import { Text } from "@chakra-ui/react";
 import { calendarData, parseIsoDate } from '../../data/calendar-data';
 import { FormatDate, DateFor, getSkillDateRanges } from '../../utils/calendar';
 import Admonition from '@theme/Admonition';
+import SkillBadge from '../SkillBadge';
 
 const ANNOTATION_EXCLUSION_DAYS: String[] = ["1", "2"]
 
@@ -19,10 +20,10 @@ interface SkillAnnotationInfo {
 
 /**
  * Finds skills that are newly available this week and skills who's last week is this week
- * 
+ *
  * @param lectureDate The date of the lecture for which we want to find the skill annotation info
  * @returns Skills that are newly available this week and skills who's last week is this week
- * 
+ *
  * @author Logan Gill
  */
 function SkillAnnotationInfo(lectureDate: Date): SkillAnnotationInfo {
@@ -52,10 +53,10 @@ function SkillAnnotationInfo(lectureDate: Date): SkillAnnotationInfo {
 
 /**
  * Gets the next homework date after the given lecture date
- * 
+ *
  * @param lectureDate The date of the lecture for which we want to find the next homework date
  * @returns The next homework date after the given lecture date, or null if there is no homework after the lecture date
- * 
+ *
  * @author Logan Gill
  */
 function NextHomeworkDate(lectureDate: Date) : [number, Date] | null {
@@ -83,7 +84,7 @@ export default function UpcomingAnnotation({ id }: UpcomingAnnotationProps) {
             {upcomingHomework && (
             <Admonition type="warning" icon="⚠️" title="Homework">
                 <Text as="span" className="text-sm text-gray-500">
-                Homework {upcomingHomework[0]} due {FormatDate(upcomingHomework[1])}
+                Crit on Homework {upcomingHomework[0]}: {FormatDate(upcomingHomework[1])}
                 </Text>
             </Admonition>
             )}
@@ -91,7 +92,7 @@ export default function UpcomingAnnotation({ id }: UpcomingAnnotationProps) {
             {skillAnnotationInfo.endingSkills.length > 0 && (
             <Admonition type="danger" icon="‼️" title="Ending Skills">
                 <Text as="span" className="text-sm text-gray-500">
-                Last week for skills: {skillAnnotationInfo.endingSkills.map((skill) => skill).join(', ')}
+                Last week for skills: {skillAnnotationInfo.endingSkills.map((skill) => <SkillBadge key={skill} skill={skill} link />)}
                 </Text>
             </Admonition>
             )}
@@ -99,7 +100,7 @@ export default function UpcomingAnnotation({ id }: UpcomingAnnotationProps) {
             {skillAnnotationInfo.newSkills.length > 0 && (
             <Admonition type="tip" icon="🆕" title="New Skills">
                 <Text as="span" className="text-sm text-gray-500">
-                First week for skills: {skillAnnotationInfo.newSkills.map((skill) => skill).join(', ')}
+                First week for skills: {skillAnnotationInfo.newSkills.map((skill) => <SkillBadge key={skill} skill={skill} link />)}
                 </Text>
             </Admonition>
             )}

@@ -24,7 +24,10 @@ export interface CalendarLink {
   href: string;
 }
 
-export interface CalendarLab extends CalendarLink {
+export interface CalendarLab {
+  label: string;
+  /** A practice lab's page. The lab that introduces crits has none. */
+  href?: string;
   note?: string;
 }
 
@@ -35,7 +38,13 @@ export interface CalendarDay {
   date: IsoDate;
   isHoliday: boolean;
   holidayName?: string;
+  /** A short note shown on the day, such as "Possible lectures this week:" */
+  note?: string;
+  /** The quiz given in class on this day, if any */
+  quiz?: string;
   lectures: CalendarLink[];
+  /** Lectures that might be given on other days, listed on this one */
+  possibleLectures: CalendarLink[];
   lab?: CalendarLab;
   homework?: CalendarLink;
   /** Whether online office hours run on this day */
@@ -51,6 +60,8 @@ export interface CalendarDay {
 export interface CalendarWeek {
   label?: string;
   topic?: string;
+  /** Which of the three pair programming sessions students book this week, if any */
+  pairing?: number;
   days: CalendarDay[];
 }
 
@@ -59,8 +70,6 @@ export interface CalendarMonth {
   year: number;
   weeks: CalendarWeek[];
 }
-
-const SKILL_DAY_LINK: CalendarLink = { label: 'Skill Day', href: '/skills/#skill-days-in-class' };
 
 const WEEKDAYS: Weekday[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
@@ -79,7 +88,7 @@ const MONTHS = [
  */
 export function getDocumentId(item: CalendarItem): string {
   const href = getLatestCalendarHref(item);
-  const fallback = item === 'lectures' ? 'l0-summary' : '1';
+  const fallback = item === 'lectures' ? 'l0-summary' : item === 'lab' ? '0' : '1';
   if (isCalendarExpired()) {
     return fallback;
   }
@@ -138,15 +147,15 @@ function getLatestCalendarHref(item: CalendarItem): string | undefined {
 
   if (item === 'lab') {
     const pastLabs = sortByDate(calendarData.labs, ({ date }) => date)
-      .filter(({ date }) => parseIsoDate(date) <= today);
+      .filter(({ date, href }) => parseIsoDate(date) <= today && href !== undefined);
     const latestLab = pastLabs.at(-1);
-    return latestLab && labLink(latestLab).href;
+    return latestLab?.href;
   }
 
-  // We only show lectures that have days, since we do not want to show summary days
+  // Only a lecture with a class page counts, so a day listing other lectures is skipped
   const pastLectures = sortByDate(calendarData.lectures, ({ date }) => date)
     .map((lecture) => ({ date: lecture.date, href: lectureLink(lecture).href }))
-    .filter(({ date, href }) => parseIsoDate(date) <= today && href.startsWith('/days/'));
+    .filter(({ date, href }) => parseIsoDate(date) <= today && href.startsWith('/class/'));
   // If there are multiple lectures on the latest day, use the first one listed
   const latestDate = pastLectures.at(-1)?.date;
   return pastLectures.find(({ date }) => date === latestDate)?.href;
@@ -165,13 +174,13 @@ export function DateFor(
     id: string,
     item: Exclude<DateItem, 'skills'>,
 ): Date | null {
-    const matchesId = (href: string) => getDocumentIdFromHref(href, '') === id;
+    const matchesId = (href: string | undefined) => getDocumentIdFromHref(href, '') === id;
 
     let date: IsoDate | undefined;
     if (item === 'lectures') {
         date = calendarData.lectures.find((lecture) => matchesId(lectureLink(lecture).href))?.date;
     } else if (item === 'lab') {
-        date = calendarData.labs.find((lab) => matchesId(labLink(lab).href))?.date;
+        date = calendarData.labs.find((lab) => lab.href !== undefined && matchesId(lab.href))?.date;
     } else {
         date = calendarData.homework.find((homework) => matchesId(homeworkLink(homework).href))?.dueDate;
     }
@@ -237,6 +246,7 @@ export function getCalendarMonths(): CalendarMonth[] {
         months.at(-1)!.weeks.push({
             label: topic && (topic.label ?? defaultLabel),
             topic: topic?.topic,
+            pairing: topic?.pairing,
             days: Array.from({ length: 7 }, (_, index) => getCalendarDay(addDays(sunday, index))),
         });
     }
@@ -254,19 +264,23 @@ export function getCalendarMonths(): CalendarMonth[] {
  */
 function getCalendarDay(date: IsoDate): CalendarDay {
     const holiday = holidayOn(date);
+    const noClass = holiday !== undefined && (holiday.kind ?? 'no-class') === 'no-class';
     const lab = calendarData.labs.find((lab) => lab.date === date);
     const homework = calendarData.homework.find(({ dueDate }) => dueDate === date);
     const officeHours = officeHoursOn(date);
+    const quiz = calendarData.quizzes.find((quiz) => quiz.date === date);
 
     return {
         date,
-        isHoliday: holiday !== undefined,
-        holidayName: holiday?.label,
-        lectures: [
-            ...calendarData.lectures.filter((lecture) => lecture.date === date).map(lectureLink),
-            ...calendarData.skillDays.filter((skillDay) => skillDay === date).map(() => SKILL_DAY_LINK),
-        ],
-        lab: lab && { ...labLink(lab), note: lab.note },
+        isHoliday: noClass,
+        holidayName: noClass ? holiday?.label : undefined,
+        note: holiday && !noClass ? holiday.label : undefined,
+        quiz: quiz?.label,
+        lectures: calendarData.lectures.filter((lecture) => lecture.date === date).map(lectureLink),
+        possibleLectures: calendarData.possibleLectures
+            .filter((lecture) => lecture.date === date)
+            .map(({ label, href }) => ({ label, href })),
+        lab: lab && { label: lab.label, href: lab.href, note: lab.note },
         homework: homework && homeworkLink(homework),
         onlineOH: officeHours !== undefined,
         officeHourTimes: officeHours?.times,
@@ -279,11 +293,7 @@ function getCalendarDay(date: IsoDate): CalendarDay {
 }
 
 function lectureLink({ label, number, href }: LectureInfo): CalendarLink {
-    return { label: label ?? `Class ${number}`, href: href ?? `/days/${number}` };
-}
-
-function labLink({ label, number, href }: LabInfo): CalendarLink {
-    return { label: label ?? `Lab ${number}`, href: href ?? `/lab/${number}` };
+    return { label: label ?? `Class ${number}`, href: href ?? `/class/${number}` };
 }
 
 function homeworkLink({ label, number, href }: HomeworkInfo): CalendarLink {

@@ -3,9 +3,10 @@ import type { Config } from '@docusaurus/types';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import { getChakraThemeSyncPlugin } from './src/plugins/chakra-theme-sync';
+import { createCollapsibleSectionsPlugin } from './src/plugins/collapsible-sections';
+import { createCsvTablesPlugin } from './src/plugins/csv-tables';
 import { createVariableSubstitutionPlugin } from './src/plugins/variable-substitution';
 import { oneDarkTheme, oneLightTheme } from './src/theme/one-dark-themes';
-import { getDocumentId } from './src/utils/calendar';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -22,38 +23,23 @@ const dcicDomain = 'https://dcic.pdi.run';
 function notesDropdownItems() {
   var startingItems = [
     {
-      to: '/current-day/',
-      activeBasePath: '/days',
-      label: 'Days',
-    },
-    {
-      to: '/days/style/',
+      to: '/class/style/',
       label: 'Style Guide',
     },
     {
-      to: '/tables/',
-      label: 'Tables',
+      to: '/class/recipe/',
+      label: 'Design Recipe',
     },
-  ]
-
-  if (new Date() >= new Date(2026, 10, 3)) {
-    startingItems.push({
-      to: '/levels/',
-      label: 'Language Levels',
-    });
-    startingItems.push({
-      to: '/pyret-cheatsheet-python/',
-      label: 'Python for Pyreteers',
-    });
-    startingItems.push({
+    {
+      to: '/pll/',
+      activeBasePath: '/pll',
+      label: 'PLL Reference',
+    },
+    {
       label: 'Python Documentation',
       href: 'https://docs.python.org/3/',
-    })
-  }
-  startingItems.push({
-    label: 'Pyret Documentation',
-    href: 'https://pyret.org/docs/latest/index.html',
-  });
+    },
+  ]
 
   return startingItems;
 }
@@ -80,9 +66,11 @@ const config: Config = {
   projectName: 'cs2000-public-resources', // Usually your repo name.
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
   },
   themes: ['@docusaurus/theme-mermaid'],
 
@@ -99,15 +87,22 @@ const config: Config = {
       '@docusaurus/preset-classic',
       {
         docs: {
-          path: 'days',
-          routeBasePath: 'days',
-          sidebarPath: './sidebars/days.ts',
+          path: 'class',
+          routeBasePath: 'class',
+          sidebarPath: './sidebars/class.ts',
           editUrl:
             'https://github.com/neu-pdi/cs2000-public-resources/edit/main/',
-          remarkPlugins: [remarkMath, createVariableSubstitutionPlugin(dcicDomain)],
-          rehypePlugins: [rehypeKatex],
+          remarkPlugins: [
+            remarkMath,
+            createVariableSubstitutionPlugin(dcicDomain),
+            createCollapsibleSectionsPlugin(),
+          ],
+          rehypePlugins: [rehypeKatex, createCsvTablesPlugin()],
         },
-        pages: {},
+        pages: {
+          remarkPlugins: [createCollapsibleSectionsPlugin({ only: /\/src\/pages\/skills\.md$/ })],
+          rehypePlugins: [createCsvTablesPlugin()],
+        },
 
         blog: false,
         theme: {
@@ -127,6 +122,7 @@ const config: Config = {
         sidebarPath: './sidebars/homework.ts',
         routeBasePath: 'homework',
         remarkPlugins: [createVariableSubstitutionPlugin(dcicDomain)],
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
     [
@@ -137,16 +133,17 @@ const config: Config = {
         sidebarPath: './sidebars/lab.ts',
         routeBasePath: 'lab',
         remarkPlugins: [createVariableSubstitutionPlugin(dcicDomain)],
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
     [
       '@docusaurus/plugin-content-docs',
       {
-        id: 'practice',
-        path: 'practice',
-        sidebarPath: './sidebars/practice.ts',
-        routeBasePath: 'practice',
-        remarkPlugins: [createVariableSubstitutionPlugin(dcicDomain)],
+        id: 'pll',
+        path: 'pll',
+        sidebarPath: './sidebars/pll.ts',
+        routeBasePath: 'pll',
+        rehypePlugins: [createCsvTablesPlugin()],
       },
     ],
   ],
@@ -187,25 +184,22 @@ const config: Config = {
           items: notesDropdownItems(),
         },
         {
+          to: '/current-class/',
+          activeBasePath: '/class',
+          position: 'left',
+          label: 'Classes',
+        },
+        {
           to: '/current-homework/',
           activeBasePath: '/homework',
           position: 'left',
           label: 'Homework',
-          docsPluginId: 'homework',
         },
         {
           to: '/current-lab/',
           activeBasePath: '/lab',
           position: 'left',
           label: 'Labs',
-          docsPluginId: 'lab',
-        },
-        {
-          type: 'doc',
-          docId: getDocumentId('homework'),
-          position: 'left',
-          label: 'Extra Practice',
-          docsPluginId: 'practice',
         },
         {
           position: 'left',

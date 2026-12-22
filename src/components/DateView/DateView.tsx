@@ -4,7 +4,7 @@ import { DateItem, DateFor, FormatDate, getSkillDateRanges } from '../../utils/c
 import UpcomingAnnotation from '../UpcomingAnnotation/UpcomingAnnotation';
 
 interface CalendarPageFrontMatter {
-    day_number?: number;
+    class_number?: number;
     lab_number?: number;
     homework_number?: number;
 }
@@ -39,13 +39,18 @@ export default function DateView({ id, item }: DateViewProps) {
     );
 }
 
-export function DayDate() {
+/**
+ * The class's date, then its notices (the next homework crit, skills starting or
+ * ending). The notices are blocks, so the "Date: <ClassDate />" line they sit in
+ * is a <div>, not a <p>: see `P` in src/theme/MDXComponents.tsx.
+ */
+export function ClassDate() {
     const { frontMatter } = useDoc();
-    const { day_number } = frontMatter as DatePageFrontMatter;
+    const { class_number } = frontMatter as DatePageFrontMatter;
     return (<>
-        <DateView id={String(day_number)} item="lectures" />
+        <DateView id={String(class_number)} item="lectures" />
 
-        <UpcomingAnnotation id={String(day_number)} />
+        <UpcomingAnnotation id={String(class_number)} />
     </>);
 }
 

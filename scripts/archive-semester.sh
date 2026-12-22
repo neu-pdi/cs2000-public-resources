@@ -87,8 +87,8 @@ if [[ -e "$DEST" && -z "$FORCE" ]]; then
   exit 1
 fi
 
-WT="$(mktemp -d -t archive-semester-XXXXXX)"
-OUT="$(mktemp -d -t archive-build-XXXXXX)"
+WT="$(mktemp -d "${TMPDIR:-/tmp}/archive-semester-XXXXXX")"
+OUT="$(mktemp -d "${TMPDIR:-/tmp}/archive-build-XXXXXX")"
 cleanup() {
   git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true
   rm -rf "$WT" "$OUT"
@@ -111,7 +111,8 @@ echo "==> rewriting baseUrl"
   echo "error: $COMMIT has no docusaurus.config.ts" >&2
   exit 1
 }
-sed -i "s|^\([[:space:]]*\)baseUrl:.*|\1baseUrl: '$ARCHIVE_BASE',|" "$WT/docusaurus.config.ts"
+sed -i.bak "s|^\([[:space:]]*\)baseUrl:.*|\1baseUrl: '$ARCHIVE_BASE',|" "$WT/docusaurus.config.ts"
+rm -f "$WT/docusaurus.config.ts.bak"
 if [[ "$(grep -c "baseUrl: '$ARCHIVE_BASE'," "$WT/docusaurus.config.ts")" != "1" ]]; then
   echo "error: failed to rewrite baseUrl in the checked-out config" >&2
   exit 1
@@ -126,6 +127,19 @@ fi
 
 echo "==> building"
 npm --prefix "$WT" run build -- --out-dir "$OUT"
+
+# static/ holds the archives of earlier semesters, and the build copies it
+# verbatim; drop them from this archive so it doesn't carry nested copies.
+# An archive is a directory whose index.html carries the banner stamp.
+echo "==> dropping earlier archives from the build"
+for page in "$WT"/static/*/index.html; do
+  [[ -f "$page" ]] || continue
+  if grep -q 'data-archived-banner' "$page"; then
+    old="$(basename "$(dirname "$page")")"
+    rm -rf "$OUT/$old"
+    echo "    $old"
+  fi
+done
 
 # Stamp an "old semester" banner into every built page. Done as a post-build pass
 # over the HTML rather than via themeConfig.announcementBar or a plugin, because

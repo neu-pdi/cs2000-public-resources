@@ -4,6 +4,8 @@ description: Syllabus
 hide_table_of_contents: true
 ---
 
+<Unreviewed />
+
 ## Course Description
 
 Introduces computer science and data science to students with no prior programming experience. Starts by building programs with numbers, text, and images. Explores real, complex datasets both interactively and through coding by doing data analysis, constructing graphs, and computing interesting results. Offers students an opportunity to build a solid foundation and practice coding with a popular industrial coding language with a professional programmer’s interface to the code. Covers skills needed to identify and respond to ethical challenges that arise in the program design process.
@@ -12,21 +14,24 @@ Introduces computer science and data science to students with no prior programmi
 
 There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of 13 **skills**, assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
 
-There are [13 **skills**](/syllabus#skills), which have repeatable assessments (taken on paper without notes over the course of the semester), and form the primary grading for the class. 
+There are [13 **skills**](/syllabus#skills), which form the primary grading for the class: each is assessed in a quiz during class, then may be re-attempted, without notes or other devices, at the testing facility. 
 
-There are no formal quizzes or exams in this class, though the skill assessments are similar in form to quizzes; unlike traditional quizzes, skill assessments allow you to be assessed at your own pace, and repeat as you need.
+The quizzes are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the testing facility for the two weeks that follow, so you can be assessed somewhat at your own pace, and repeat up to 4 times.
 
 #### Classes
 
-Each class period (of CS2000) has reading you are **expected to do _before_ class**. During the class we will briefly review the new material that was covered in the reading (but, in much less depth — it is not a substitute for doing the reading), and then the majority of class will be dedicated to working with classmates, assisted by your instructor, on exercises related to the new material.
+Each class period (of CS2000) has a page, in three parts. Its **Notes**, at the top, you are **expected to review _before_ class** (only Class 1's are read after it): class time doesn't repeat them, but builds on them. Its **Live** section says briefly what happens in class, which changes from day to day: for example, worksheets on paper, alone or with a partner; tracing programs by hand; designing a function in turns with a small group; practice crits; short lectures on tricky ideas; and predicting what code will do, then arguing for your answer. Most of the time, you will be working with classmates, assisted by your instructor. Its **Practice** is for after class: more problems on that day's material, to do on your own (the [Skills](/skills) page lists the Practice that goes with each skill).
 
 #### Homeworks
 
-There will also be **weekly homework** assignments. The purpose of these assignments, which are half programming practice and half open ended projects, is to give you hands-on experience with the course material. They will both teach you the skills used for the **skill assessments**, and are the subject of [Assignment Chats](/syllabus#assignment-chats) during lab, which are the only assessment that is done on them. 
+There will also be **homework** assignments, due every two weeks. Each homework is half of one of three open-ended projects, which you design, for an audience you choose: [Project 1](/homework/1) is Homeworks 1 and 2, [Project 2](/homework/3) is Homeworks 3 and 4, and [Project 3](/homework/5) is Homeworks 5 and 6. Each homework lists the **required pieces** your project must have, which practice the skills used for the **skill assessments**. Homeworks are the subject of [Assignment Crits](/syllabus#assignment-crits) in lab, which are the only assessment that is done on them. 
 
 #### Labs
 
-The lab period (CS2001) will include a set of exercises to be done with a partner in your lab section, guided by those running the lab (TAs or instructors). In addition to working through the lab exercises, you will also do [Assignment Chats](/syllabus#assignment-chats) each week, where you individually will present work done at home to TAs. Grading of Assignment Chats forms part of your final grade, and lab attendance is required to do them. 
+The lab period (CS2001) alternates between two kinds of lab, as the [calendar](/) shows:
+
+- **Practice labs** ([Lab 0](/lab/0) to Lab 6, each with its own page) are for pair programming, on problems from the classes since the last practice lab. You work in pairs, with one laptop open: the **driver** types, and the **copilot** reads ahead, suggests what to try, and catches mistakes, and you switch roles at each problem. This is how your [Pair Programming Sessions](#pair-programming-sessions) with a TA work, with you as the driver. Staff take attendance, and being present _and_ participating in practice labs can raise your grade (see [Grading](#grading)).
+- **Crit labs** are for [Assignment Crits](/syllabus#assignment-crits): you present your homework, which is due then, to a panel of classmates, and are on the panel for theirs. Assignment Crits are graded by your participation, which requires you be physically present.
 
 Students can register for any CS 2001 lab section that is on their campus with available seats! Students must stick to the lab they registered for and cannot go to other labs if they miss their scheduled one.
 
@@ -34,252 +39,144 @@ Students can register for any CS 2001 lab section that is on their campus with a
 
 There are three primary sources of communication for this course:
 
-1. This website. This is where you will find policies, homework assignments, lab assignments, practice material, notes from each day of class.
-2. [Pawtograder](https://pawtograder.khoury.northeastern.edu/). This is where you will find links to start your homework assignments / projects, and where you will see all grades (including for the on-paper skill assessments). 
-3. Discord. Please join at [https://discord.gg/GaXQSPDyYz](https://discord.gg/GaXQSPDyYz). Note you must set your Display Name for the server to your full name before you will be given access to private course channels. This will be a place for any discussions that are not direct questions about homework. Discord will also be used for lab communication and for announcements about the course. It is also the place where you will ask questions online about homework, and where you will do online office hours.
+1. This website. This is where you will find policies, homework assignments, and the notes and practice for each day of class.
+2. [Pawtograder](https://pawtograder.khoury.northeastern.edu/). This is where you will see all grades (including for the skill assessments).
+3. Discord. Please join at FIXME. Note you must set your Display Name for the server to your full name before you will be given access to private course channels. This will be a place for any discussions that are not direct questions about homework. Discord will also be used for lab communication and for announcements about the course -- students are expected to monitor the #announcements channel. It is also the place where you will ask questions online about projects, and where you will do online office hours.
 
 Individual instructors might use other communication channels (such as Canvas announcements and email), which students are expected to monitor and respond to as needed.
 
 ### Course Tools
 
-The only software you will need is a web browser (and a computer or tablet that can run a relatively up-to-date one). All programming will be done via the online programming environment VSCode (note that VSCode exists also as a program installed on your computer, but we won't use that), which we will refer to as vscode.dev (as this is the website for it).
+You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.visualstudio.com), the code editor we use, with the **Python Language Levels** (PLL) extension; a tablet won't work. We install both together in [Class 1](/class/1#setting-up), and nothing else: PLL brings its own Python. You keep all your work, from classes, labs, and projects, in one folder on your laptop, and you present each homework from there, at its crit.
 
 ### People
-| Instructor | Campus | Office | Office Hours |
-| -- | -- | -- | -- |
-| [Prof. Ellen Spertus](https://www.khoury.northeastern.edu/people/ellen-spertus/) | Oakland | CPM 200/201 | Mondays 9:30-10:30, Thursdays 2:45-3:45, or [by appointment](https://tinyurl.com/meet-with-ellen) |
-| [Prof. Alvaro Monge](https://www.khoury.northeastern.edu/people/alvaro-monge/) | Oakland | CARN 201 | Tuesdays 10:15-11:15am PT and Wednesdays 3-4pm PT, or by appointment (send email request at least 1 day prior) |
-| [Prof. Rush Sanghrajka](https://www.khoury.northeastern.edu/people/rush-sanghrajka/) | Boston | Meserve 309 | Wednesdays 4:30-6pm, [Appointments Preferred](https://tinyurl.com/office-hours-with-rush) |
-| [Prof. Daniel Patterson](https://dbp.io) | Boston | Meserve 317 | Monday 9-10, Wednesday 3-4, or by appointment |
+| Instructor                                      | Campus | Office      | Office Hours |
+| ----------------------------------------------- | ------ | ----------- | ------------ |
+| [Prof. Nate Derbinsky](https://derbinsky.info/) | Boston | WVH 246     | TBD          |
+| [Prof. Daniel Patterson](https://dbp.io)        | Boston | Meserve 317 | TBD          |
 
-| Coordinator | Campus | Office | Office Hours |
-| -- | -- | -- | -- |
-| [Kayla McLaughlin](https://www.khoury.northeastern.edu/people/kayla-mclaughlin/) | Boston | WVH 316 | tbd |
+| Coordinator                                                          | Campus | Office      | Office Hours |
+| -------------------------------------------------------------------- | ------ | ----------- | ------------ |
+| [Amy Gately](https://www.khoury.northeastern.edu/people/amy-gately/) | Boston | Meserve 316 | tbd          |
 
 
 ### Due Dates
 
-All homework assignments / project checkpoints will be due Anywhere-on-earth on Sunday (i.e., if it's still Sunday in some timezone, you are good).
-
-Each homework assignment forms the material used for the [Assignment Chat](#assignment-chats) that occurs during the lab following the deadline of that assignment; the only grading of homework assignments is via that conversation. While you will see grades in the Pawtograder gradebook, you will not get any written feedback on assignments there, and the results of any autograders that occur are just to help you improve your programs; they do not count towards any part of your grade. 
-
-If you turn in work late, it can contribute to a later assignment chat in the case of the project. While this late work on a homework assignment may have improved your understanding, the actual material used for the [Assignment Chat](#assignment-chats) will be whatever was turned in by the deadline. **If you did not turn anything in by the deadline, you will receive no credit for the Assignment Chat.**
+Each homework assignment (a checkpoint of one of the three projects) is due at its corresponding [Assignment Crit](#assignment-crits), in lab every other Friday; the calendar and the assignment's page give the date. Each project is in a folder of its own, in your class work folder on your laptop. Be sure to complete all work before the Assignment Crit, as you will present your project at that point. That presentation is the only grading of homework assignments. While you will see grades in the Pawtograder gradebook, you will not get any written feedback on assignments there.
 
 ### Regrade Requests
 
-If you believe a mistake was made in the grading of a Skill Assessment, or if you'd like to understand better what you got wrong,
-you should request an in-person meeting to go over it.
-
-If you think an Assignment Chat or Pairing Session was misgraded, you have 7 days from when the grade was released to make a regrade request on Pawtograder.
-Abuse of the regrade request mechanism may result in less of an ability to request regrades.
+You can review what you did in a Skill Assessment at any in-person opportunity: in lab, in instructor office hours, in class if there is time, during pair programming after finishing exercises, etc.
 
 ### Office Hours
 
-There are online office hours provided via one-on-one video chat on [Discord](https://discord.gg/GaXQSPDyYz). 
-
-**Rules and Procedures**
-Do NOT send any screenshots or snippets of your homework programming exercises in any channels (you are welcome to discuss your projects!). Screenshots of your environment setup are ok as long as there isn't any homework programming exercises visible, and of course lecture or practice code is okay.
+There are online office hours provided via one-on-one video chat on [Discord](#communication) 
 
 **To join online office hours**: Make a post in the office hours text channel before joining the waiting room, so the TAs can better assist you. Once they move you into a private voice channel, you are free to screen share your hw code. Alternatively, you can send code privately to a TA over DMs (the TA will initiate the DM).
 
 ### Attendance
 
-Attendance is strongly encouraged, but not required in CS2000. Please do not come to class when you're sick. We'd much rather you stay home and take care of yourself. If you need to stay home and miss class, no need to notify us in advance. You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. The course website describes the classwork for each day, available for review. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
+Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 26 of the 33 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
+
+If you're sick, please stay home and take care of yourself! That's why we allow you to miss a few classes. If you need to stay home and miss class, no need to notify us in advance (same if you are taking a Wellness Day). You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
 ### Skills
 
-The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), on-paper, no-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each student will have at least 4 opportunities to master each skill. Beyond the regular 4 opportunities which occur during the semester, as the topics are covered, student may re-attempt 3 distinct skills; such re-attempts can be scheduled on the day of the final exam (the [dates are in the schedule](/#schedule)). See the [Skills](/skills) page for much more detail.
+The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
 
-00. Design function types, docs, tests (Pyret)
-01. Implement basic functions (Pyret)
-02. Construct / Transform Tables (Pyret)
-03. Iteration: Lists (Pyret)
-04. Structured & Conditional Data (Pyret)
-05. Recursion: Lists (Pyret)
-06. Recursion: Trees (Pyret)
-07. Variable Scope (Python)
-08. Basic functions (Python)
-09. Iteration: Lists (Python)
-10. Aliasing & Mutation (Python)
-11. Identifying Privacy Issues in Problem Formulation
-12. Identifying Stakeholders in Problem Formulation
+- <SkillBadge skill={0} link /> Design Function Signatures, Docs, Tests
+- <SkillBadge skill={1} link /> Implement Basic Functions
+- <SkillBadge skill={2} link /> Identifying Privacy Issues in Problem Formulation
+- <SkillBadge skill={3} link /> Identifying Stakeholders in Problem Formulation
+- <SkillBadge skill={4} link /> Function Composition
+- <SkillBadge skill={5} link /> Construct / Transform Tables
+- <SkillBadge skill={6} link /> Iteration: Lists
+- <SkillBadge skill={7} link /> Structured & Conditional Data
+- <SkillBadge skill={8} link /> Recursion: Lists
+- <SkillBadge skill={9} link /> Recursion: Trees
+- <SkillBadge skill={10} link /> Designing Abstractions
+- <SkillBadge skill={11} link /> Variable Scope
+- <SkillBadge skill={12} link /> Aliasing & Mutation
 
-### Assignment Chats {#assignment-chats}
+Each skill is first assessed in a quiz during class. Re-attempts are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
 
-Each week, Lab sessions will have two purposes. One of them will be working with a student partner (different each week) to complete the exercises described in the lab, assisted by TAs. The second purpose will be to present work that you have submitted the previous Sunday to a TA. The latter is called an Assignment Chat, and is described below.
+### Assignment Crits {#assignment-crits}
 
-A pair of TAs will walk around the room, stopping a pair of students from working on the lab exercises, and pulling up the work they submitted for the previous week's Homework assignment. Each TA will talk to one of the students, separately — students will each be talking about their own assignment, one-on-one, with a TA. The TA will move to particular parts of the work, asking questions, asking the student to describe what they did, why they did it, other alternate approaches they could have taken, etc. This conversation will not be long — approximately 5 minutes long — but will be in enough detail to cover parts (but not all, of course) of the assignment in depth. Afterwards, both the TA and the student will fill out an assessment of the conversation — the student's will be a self-assessment (DONE AFTER, VIA THIS LINK: [https://forms.gle/9s6YbANjnNTo51jo7](https://forms.gle/9s6YbANjnNTo51jo7)), the TA's will be an assessment recorded on Pawtograder. The TA's assessment covers both the student's demonstrated familiarity with their own material, with the course material, their ability to engage with the questions posed to them, etc. 
+Every other week's lab is for crits: presentations of the homework due then. The lab sits in panels of 5 or so students, with TAs moving between them, and everyone on a panel takes a turn presenting. The second lab of the semester introduces how crits work (and Class 7 has a practice crit); the first crit, on Homework 1, is two weeks after it.
 
-The first two assignment chats will be practice, so will be graded on completion only (i.e., you will get full credit if you are there and participate) — the rest will be graded based on the TA assessment. Two total will be dropped (to account for missing labs due to being sick, using wellness days, etc.), and the rest weighted evenly.
+A crit is one presentation, about 15 minutes including questions. The presenter starts it in VS Code, on their laptop, with the Assignment Crits extension, and reads out its join code; the panel joins in the browser, on their own laptops, and follows the presenter's code as they walk through their work: what they did, why they did it, and what else they could have done. Panelists ask questions aloud.
 
-**After doing the Assignment Chat, fill out this self-reflection: [https://forms.gle/9s6YbANjnNTo51jo7](https://forms.gle/9s6YbANjnNTo51jo7).**
+Your grade for the crit is based on your participation in this process: presenting, and also, watching the other presentations, etc. Staff mark who is present: nothing done by someone not marked present counts, so coming late or leaving early may result in no credit on the crit. 
+
+Note that Assignment Crits count as presentations, and thus cannot be excused with Wellness Days.
 
 ### Pair Programming Sessions
 
-Working with others is a fundamentally important skill, and one of the best ways to learn is to work with someone who is more experienced than you. As a result, over the course of the semester you will have **three 1hr pair programming sessions with a TA**. These will be scheduled in the first, middle, and last third of the class, beginning a few weeks into the semester. You will have the opportunity to pick a time that is convenient to you, and will work with whomever of the TAs is available at the selected time.
+Working with others is a fundamentally important skill, and one of the best ways to learn is to work or supervised by someone who is more experienced than you. As a result, over the course of the semester you will have **three 1hr pair programming sessions with a TA**. These will be scheduled in the first, middle, and last third of the class, beginning a few weeks into the semester. You will have the opportunity to pick a time that is convenient to you, and will work with whomever of the TAs is available at the selected time. You can sign up on your own, or, if you'd like, together with a classmate: two students and one TA. If you want to work with another student, it is up to you to find a time that works for both of you.
 
-The sessions will take place in rooms with multiple TA / student pairs, and each will be given a problem that is new to them from a pool of problems appropriate at that point in the semester (beginning, middle, end). The two will work together, with the student's computer the only one that is open — they are the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on the quality of interaction — working together, coming up with ideas, demonstrating familiarity with the course material, etc. Like with the Assignment Chats, after the session is over, both the TA and the student will fill out an assessment (SELF REFLECTION LINK: [https://forms.gle/dXaDBbQqL52RNjjy5](https://forms.gle/dXaDBbQqL52RNjjy5)). The TA's assessment will be used for the grade, with the assessment on the first session being worth 10% of the overall Pairing Session grade, and the second and third each being worth 45% of the grade.
+The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on your participation in the process — working together, coming up with ideas, demonstrating familiarity with the course material, etc. 
 
-If your schedule changes, you must notify the course coordinator (Kayla McLaughlin, k.mclaughlin@northeastern.edu) at least **a week** before your scheduled session, and we'll cancel it and you can pick a different time. If it is less than a week, you can still contact Kayla, but you need to tell us why you need to reschedule, and we may not be able to accommodate it. **If you do not show up to a scheduled session**, you will receive a 35% for the session; there are no make-ups. Note that if you attend and participate, your grade is guaranteed to be higher than 35%!
+Each problem starts with a short warm-up: one small function, designed with the [Design Recipe](/class/recipe). Based on how it goes, the TA chooses one of two paths for the rest of the session: one that starts from partly written code, which you read, finish, fix, and change, or one where you design each function from its description. Either path can earn full credit, since the session is just about participation.
 
-AFTER YOUR SESSION, FILL OUT THE FOLLOWING FORM: [https://forms.gle/dXaDBbQqL52RNjjy5](https://forms.gle/dXaDBbQqL52RNjjy5).
+If your schedule changes, you must notify the course coordinator (Amy Gately, a.gately@northeastern.edu) at least **a week** before your scheduled session, and we'll cancel it and you can pick a different time. If it is less than a week, you can still contact Amy, but you need to tell us why you need to reschedule, and we may not be able to accommodate it. **If you do not show up to a scheduled session** (showing up 15mins+ late to the 1hr appointment counts as not showing up), you will receive a 0 for that session, which drops a full third of your **Pairing Session Average**; there are no make-ups. If you signed up with a classmate and they don't come, you do the session with the TA on your own. Attending and participating always scores you better than not showing up.
 
 ### Grading
 
-Your final grade will be calculated by your results in the **Skill Assessments**, **Assignment Chats**, and **Pair Programming** sessions, as described above. The exact grade associated with performance in each of those categories is captured by the following table — the highest row that a student satisfies all columns of will be their grade, and **if no rows are completely satisfied, the student will not pass the course.**
+Your final grade will be calculated by your results in the **Skill Assessments**, **Assignment Crits**, and **Pair Programming** sessions, as described above, with two possible bumps, each moving the grade you earn up one row of the table: attending class and completing the worksheets there, and taking part in the practice labs (both below the table). The exact grade associated with performance in each of those categories is captured by the following table — the highest row that a student satisfies all columns of will be their grade, and **if no rows are completely satisfied, the student will not pass the course.**
 
-<table>
-<thead>
-<tr>
-<th>Grade</th>
-<th colSpan="3" align="center">Skills Needed (out of 13 total)</th>
-<th>Assignment Chat Average</th>
-<th>Pairing Session Average</th>
-</tr>
-<tr>
-<th></th>
-<th><strong>Meets Expectations</strong></th>
-<th><strong>Approaching Expectations</strong></th>
-<th><strong>Not Approaching</strong></th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>A</strong></td>
-<td>12+</td>
-<td>1 or fewer</td>
-<td>0</td>
-<td>80% or better</td>
-<td>80% or better</td>
-</tr>
-<tr>
-<td><strong>A-</strong></td>
-<td>12+</td>
-<td>1 or fewer</td>
-<td>0</td>
-<td>70% or better</td>
-<td>70% or better</td>
-</tr>
-<tr>
-<td><strong>B+</strong></td>
-<td>9+</td>
-<td>4 or fewer</td>
-<td>0</td>
-<td>70% or better</td>
-<td>70% or better</td>
-</tr>
-<tr>
-<td><strong>B</strong></td>
-<td>9+</td>
-<td>4 or fewer</td>
-<td>0</td>
-<td>60% or better</td>
-<td>60% or better</td>
-</tr>
-<tr>
-<td><strong>B-</strong></td>
-<td>9+</td>
-<td>4 or fewer</td>
-<td>0</td>
-<td>50% or better</td>
-<td>50% or better</td>
-</tr>
-<tr>
-<td><strong>C+</strong></td>
-<td>7+</td>
-<td>5 or fewer</td>
-<td>1 or fewer</td>
-<td>60% or better</td>
-<td>60% or better</td>
-</tr>
-<tr>
-<td><strong>C</strong></td>
-<td>7+</td>
-<td>5 or fewer</td>
-<td>1 or fewer</td>
-<td>50% or better</td>
-<td>50% or better</td>
-</tr>
-<tr>
-<td><strong>C-</strong></td>
-<td>7+</td>
-<td>5 or fewer</td>
-<td>1 or fewer</td>
-<td>40% or better</td>
-<td>40% or better</td>
-</tr>
-<tr>
-<td><strong>D+</strong></td>
-<td></td>
-<td></td>
-<td>5 or fewer</td>
-<td>50% or better</td>
-<td>any</td>
-</tr>
-<tr>
-<td><strong>D</strong></td>
-<td></td>
-<td></td>
-<td>5 or fewer</td>
-<td>40% or better</td>
-<td>any</td>
-</tr>
-<tr>
-<td><strong>D-</strong></td>
-<td></td>
-<td></td>
-<td>5 or fewer</td>
-<td>any</td>
-<td>any</td>
-</tr>
-</tbody>
-</table>
+The three skill columns (Meets, Approaching, Not approaching) count out of the 13 total skills.
+
+| Grade  | Meets | Approaching | Not approaching | Assignment Crit Average | Pairing Session Average |
+| ------ | ----- | ----------- | --------------- | ----------------------- | ----------------------- |
+| **A**  | 12+   | 1 or fewer  | 0               | 80% or better           | 70% or better           |
+| **A-** | 12+   | 1 or fewer  | 0               | 75% or better           | 65% or better           |
+| **B+** | 9+    | 4 or fewer  | 0               | 70% or better           | 55% or better           |
+| **B**  | 9+    | 4 or fewer  | 0               | 65% or better           | 50% or better           |
+| **B-** | 9+    | 4 or fewer  | 0               | 60% or better           | 40% or better           |
+| **C+** | 7+    |             | 1 or fewer      | 55% or better           | 30% or better           |
+| **C**  | 7+    |             | 1 or fewer      | 50% or better           | 25% or better           |
+| **C-** | 7+    |             | 1 or fewer      | 45% or better           | 20% or better           |
+| **D+** |       |             | 5 or fewer      | 40% or better           | any                     |
+| **D**  |       |             | 5 or fewer      | 35% or better           | any                     |
+| **D-** |       |             | 5 or fewer      | any                     | any                     |
 
 
-### Textbook
+**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 26 of the 33 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
 
-We will follow the textbook "A Data-Centric Introduction to Computing",
-by Fisler, Krishnamurthi, Lerner, and Politz. However, we have made a few **MINOR** changes, so you should use our version of it, available freely online at
-https://dcic.pdi.run (you should see a banner at the top that says it is our version, and the menus should always be yellow) and all readings will be linked to from appropriate parts of
-this site.
+**Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**; an **A** stays an **A**.
+
+The two bumps are independent: earn both and your grade moves up two rows. A bump moves a grade from the table; it can't turn a failing grade into a passing one.
+
 
 ### Collaboration and Academic Honesty
 
-Computer science, both academically and professionally, is a collaborative discipline. In any collaboration, however, all parties are expected to make their own contributions and to generously credit the contributions of others. In our class, therefore, collaboration on assignments is encouraged, but you as an individual are responsible for understanding all the material in the assignment and doing your own work. Always strive to do your best, give generous credit to others, start early, and seek help early from both your professors and classmates.
+Computer science, both academically and professionally, is a collaborative discipline. In any collaboration, however, all parties are expected to make their own contributions and to generously credit the contributions of others.
 
 Specifically:
 
-- You are responsible for any material you turn in. The professor reserves the right to ask you to verbally explain the reasoning behind any answer or code that you turn in and to modify your grade based on your answers. It is vitally important that you turn in work that you understand.
+- You are responsible for any material you turn in. It is vitally important that you turn in work that you understand.
 - Copying material from another person with or without their knowledge is not allowed.
-- Additionally, sharing solutions in forums (e.g., posting to public questions, posting code online, etc.) constitutes an academic integrity violation, as it may make it harder for other students to do work on their own, harming their own learning.
 - Any sharing or receiving information about the content of skill assessments is an academic integrity violation, and may result in failing the class.
-- Trying to access any electronics during skill assessments is an academic integrity violation and will result in a 0 on the assessments. This includes having a phone in your lap, no matter what is accessed on the phone. You will also be prohibited from re-attempting said skill assessments.
+- Attempting the same skill assessment variant twice without notifying the proctor of the error is an academic integrity violation.
+- Trying to access any notes or other electronics during skill assessments is an academic integrity violation and will result in a 0 on that skill. This includes having a phone in your lap, no matter what is accessed on the phone. You will also be prohibited from re-attempting said skill.
 
-You _must_ _write_ all code for assignments yourself. Even if you discuss solutions, or approaches, with others, do the actual typing on your own! And avoid playing games or trying to find loopholes — i.e., do not merely type what someone says, or type what you see on another's screen. While we do not consider collaboration a violation, relying on others for your solutions may result in you not learning the material, and in this class, not learning the material will result in not being able to pass the skill assessments. 
+You _should_ _write_ all code for projects yourself. Even if you discuss solutions, or approaches, with others, do the actual typing on your own! And avoid playing games or trying to find loopholes — i.e., do not merely type what someone says, or type what you see on another's screen. While we do not consider collaboration a violation, relying on others for your solutions may result in you not learning the material, and in this class, not learning the material will result in not being able to pass the skill assessments. 
 
-Remember, what you turn in as homework is not graded directly, rather, it is the basis of a conversation with a TA — if you do not understand what you submitted, you will fail that assessment, nevermind that without the practice of homework, you will find it difficult to pass the skill assessments that form the core of your grade in the course (consult the [grading table](#grading)), so take homework for what it is intended: extensive opportunity to practice what we are teaching, plus the opportunity to practice talking about your work.
+Remember, your projects are not graded directly, rather, it is the basis of your crit, where you present it and answer questions about it — if you do not understand what you present, you will fail that assessment, nevermind that without the practice of working on your project, you will find it difficult to pass the skill assessments that form the core of your grade in the course (consult the [grading table](#grading)), so take projects for what they are intended: extensive opportunity to practice what we are teaching, plus the opportunity to practice talking about your work.
 
-The minimum penalty for an academic integrity violation is a zero on the assignment and a report to the [Office of Student Conduct and Conflict Resolution (OSCCR)](https://osccr.sites.northeastern.edu/). Penalties are increased if there are aggravating factors, such as stealing another student's work or lying about cheating. Also, see the [Official University Academic Integrity Policy](https://osccr.sites.northeastern.edu/academic-integrity-policy/).
+The minimum penalty for an academic integrity violation is a zero on that aspect of the grade and a report to the [Office of Student Conduct and Conflict Resolution (OSCCR)](https://osccr.sites.northeastern.edu/). Penalties are increased if there are aggravating factors, such as stealing another student's work or lying about cheating. Also, see the [Official University Academic Integrity Policy](https://osccr.sites.northeastern.edu/academic-integrity-policy/).
 
 ### The AI Policy
 
-AI coding assistants like Cursor, Windsurf, and Copilot should not be used in this course. We believe that using an AI assistant is an important skill that should be covered _after_ the basics (which is why there is a different policy in CS 3100). Until you have the ability to design, understand, and review code, using an AI assistant amounts to wandering around in the dark, with no ability to determine if you are getting closer to what you want. (Using these tools to get decent grades while learning nothing is pretty clearly shooting yourself in the foot: you are in college to learn; if you end up unable to do anything but prompt engineer, you will have essentially no skills, given these models are intentionally rendering whatever "skill" underlying prompt engineering obsolete in every generation.)
+AI coding assistants like Claude, Copilot, or Cursor should not be used in this course. Producing project solutions with these tools will both prevent you from learning the techniques needed for the skill assessments, and it will make doing your assignment crits much more difficult. Until you have the ability to design, understand, and review code, using an AI assistant amounts to wandering around in the dark, with no ability to determine if you are getting closer to what you want. 
 
-The same is true of asking questions of chat models like ChatGPT, Claude, Gemini, etc. Putting assignment instructions into such a model and getting out code or test cases amounts to getting the model to do the thinking for you — and as a result, you will not learn. "Only looking" at AI-generated solutions "before writing your own" undermines the learning just the same, as you will not be learning to actually solve problems, you will just be copying (and, importantly, never developing the ability to recognize when the AI-generated solution isn't what you need). It will also backfire, as if you do this, you will find yourself unable to have the conversations that form the grade for these assignments. 
-
-Emerging research is beginning to show that substituting practice on fundamental skills by delegating that practice to LLMs can decrease learning. While using an LLM might reduce the immediate strain of learning something new, it can also [diminish the development of critical thinking skills](https://doi.org/10.1016/j.chb.2024.108386) by decreasing engagement and [impeding independent problem-solving](https://doi.org/10.1186/s41239-024-00467-0). Moreover, even the [benefits of using LLMs for experienced developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) have been questioned. LLMs can be useful once you have gained competence in program design and are able to break down a problem and specify it precisely — which are the skills we are trying to develop in CS 2000 and CS 2100.
-
-Part of the reason for these being guidelines, rather than academic integrity policies, is that some interaction with LLMs is now unavoidable — using a search engine now will give you an AI-generated overview, and similar interactions with models (trying to understand concepts) is not necessarily discouraged, though we would always encourage you to bring larger questions to our course staff, who will likely be able to give you better answers, more suited to your background, to our curriculum, etc. Finally, if you do use LLMs for search, you are responsible for validating any information you find.
-
-Make sure to refer to sources of ground truth for reliable information such as the official language documentation, our course textbook, course staff, and the course website. Reading documentation can be challenging at first, but it is an important skill to develop in any technical field. Learning to navigate technical documents helps you develop a precise understanding of how something works—which is a valuable, transferable skill that you can use to gain competence with new tools and help you solve problems independently.
+The same is true of asking questions of chat models like ChatGPT, Claude, Gemini, etc. Putting assignment instructions into such a model and getting out code or test cases amounts to getting the model to do the thinking for you — and as a result, you will not learn. "Only looking" at AI-generated solutions "before writing your own" undermines the learning just the same, as you will not be learning to actually solve problems, you will just be copying. It will also backfire, as if you do this, you will find yourself unable to present your work, and answer questions about it, in the crits that form the grade for these assignments.
 
 ### Inclusive Environment
 
-To create and preserve a classroom atmosphere that optimizes teaching and learning, all participants share a responsibility in creating a civil and non-disruptive forum for the discussion of ideas. Students are expected to conduct themselves at all times in a manner that does not disrupt teaching or learning. Your comments to others should be constructive and free from harassing statements. You are encouraged to disagree with other students and the instructor, but such disagreements need to be respectful and be based upon facts and documentation (rather than prejudices and personalities). The instructor reserves the right to interrupt conversations that deviate from these expectations. Repeated unprofessional or disrespectful conduct may result in a lower grade or more severe consequences. Part of the learning process in this course is respectful engagement of ideas with others.
+To create and preserve a classroom atmosphere that optimizes teaching and learning, all participants share a responsibility in creating a civil and non-disruptive forum for the discussion of ideas. Students are expected to conduct themselves at all times in a manner that does not disrupt teaching or learning. Your comments to others should be constructive and free from harassing statements. You are encouraged to disagree with other students, TAs, and the instructor, but such disagreements need to be respectful and be based upon facts and documentation (rather than prejudices and personalities). The course staff reserves the right to interrupt conversations that deviate from these expectations or cause any sort of disruption of learning for others. Repeated unprofessional or disrespectful conduct, including ignoring requests to cease disruptive behavior, may result in a lower grade or more severe consequences. Part of the learning process in this course is respectful engagement of ideas with others.
 
-We believe that diversity and inclusiveness are essential to excellence in academic discourse and innovation. In this class, the perspective of people of all races, ethnicities, gender expressions and gender identities, religions, sexual orientations, disabilities, socioeconomic backgrounds, and nationalities will be respected and viewed as a resource and benefit throughout the semester. Suggestions to further diversify class materials and assignments are encouraged. If any course meetings conflict with your religious events, please do not hesitate to reach out to Kayla to make alternative arrangements.
+We believe that diversity and inclusiveness are essential to excellence in academic discourse and innovation. In this class, the perspective of people of all races, ethnicities, gender expressions and gender identities, religions, sexual orientations, disabilities, socioeconomic backgrounds, and nationalities will be respected and viewed as a resource and benefit throughout the semester. Suggestions to further diversify class materials and assignments are encouraged. If any course meetings conflict with your religious events, please do not hesitate to reach out to Amy Gately (a.gately@northeastern.edu) to make alternative arrangements.
 
 ### Name and Pronoun Usage
 
@@ -291,12 +188,14 @@ your name, please inform us.
 
 If you have a documented disability, please register with [Disability Access Services](https://disabilityaccessservices.northeastern.edu/) to get the accommodations that will
 help you succeed. Please do this even if you are unsure whether you will need accommodations, since there may be a delay if you decide you need them later. Please do not wait until it has seriously impacted your work, as accommodations are not retroactive. 
-See [additional information
+
+<!--See [additional information
 for Oakland students](https://oakland.northeastern.edu/student-life/access-services/accommodations/#request).
+-->
 
 ### Policy on Recording
 
-Massachusetts and California laws prohibit students from recording classes without the consent of all participants, unless a disability accommodation is in place. We encourage you to seek accommodations to which you are legally entitled.
+Massachusetts <!--and California--> laws prohibit students from recording classes without the consent of all participants, unless a disability accommodation is in place. We encourage you to seek accommodations to which you are legally entitled.
 
 ## University Resources
 
@@ -328,7 +227,7 @@ For more information see https://studentlife.northeastern.edu/we-care/. Call 617
 
 ### Libraries
 
-Students can access research resources at the [F.W. Olin library (Oakland)](https://library.northeastern.edu/global_campus/global-campus-portals/oakland/) and through the [Snell Library (Boston and online)](https://library.northeastern.edu/). The Snell Library collaborates with both the First-Year Writing and Advanced Writing in the Disciplines programs to support students’ information literacy. Online research tutorials can be found here: https://subjectguides.lib.neu.edu/researchtutorials/getstarted
+Students can access research resources <!--at the [F.W. Olin library (Oakland)](https://library.northeastern.edu/global_campus/global-campus-portals/oakland/) and-->through the [Snell Library (Boston and online)](https://library.northeastern.edu/). The Snell Library collaborates with both the First-Year Writing and Advanced Writing in the Disciplines programs to support students’ information literacy. Online research tutorials can be found here: https://subjectguides.lib.neu.edu/researchtutorials/getstarted
 
 ### Global Learner Support
 

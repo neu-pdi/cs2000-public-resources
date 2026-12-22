@@ -27,7 +27,6 @@ This works in:
 - `days/*.md` files
 - `homework/*.md` files
 - `lab/*.md` files
-- `practice/*.md` files
 
 ### In React Components
 

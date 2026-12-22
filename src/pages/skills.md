@@ -6,8 +6,8 @@ hide_table_of_contents: true
 ---
 
 import DateView from '@site/src/components/DateView/DateView';
-import AssessmentHours from '@site/src/components/AssessmentHours';
-import styles from './index.module.css';
+
+<Unreviewed />
 
 # Skills
 
@@ -15,449 +15,816 @@ This course will teach the following skills, assessment of which will
 form the primary source of final grades.
 
 Each skill will be assessed as "Doesn't meet expectations", "Approaching
-expectations", and "Meets expectations", and students may attempt any skill
-assessment at least four times with the best result being used for their grade.
+expectations", and "Meets expectations" (our grading platform, Pawtograder, only supports numbers, so these show up as 0, 1, and 2), and the best result is used for your grade.
 
-Skills can be attempted in class on Skill Days (Oct. 8, Nov. 5, Nov. 19, and Dec. 3) and
-during Assessment Hours. Assessment Hours are held at the following times
-(except on holidays and Skill Days). **Note: assessments during assessment hours must be completed within the given time, as we must leave the room at end of hours, and arriving before the end of hours does not guarantee right to take assessment. Show up early, or not on the last day an assessment is available.** 
-<div className={styles.assessmentHours}>
-  <AssessmentHours />
-</div>
+Each skill is first assessed in a quiz during class. After a quiz, its skills can be
+re-attempted on a computer at the testing facility: book a time yourself, whenever it is
+open, on a day the skill is available. Each skill's dates are under its name below, and the
+[schedule](/#schedule) shows them as colored stripes.
 
-For more info on Assessment Hours, and to see what skills are available each week, check out the [home page](/#assessment-hours).
+## <SkillBadge skill={0} /> Design Function Signatures, Docs, Tests {#0}
 
-0. <a id="0" href="#0">Design Function Types, Docs, Tests (Pyret)</a> - **Available:** <DateView id="0" item="skills" />
-   |  |  |
-   | -- | -- |
-   | **Meets Expectations** | • Correct type annotation<br/>• Docstring that describes behavior, doesn't repeat type annotation.<br/>• A few (2+) correct, meaningfully different tests<br/>• minor typos are okay |
-   | **Approaching Expectations** | • Missing docstring, or long, includes redundant type information, etc.<br/>• 1+ correct tests|
+**Available:** <DateView id="0" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Correct signature, with types<br/>• Docstring that describes behavior, doesn't repeat the signature's types.<br/>• A few (2+) correct, meaningfully different tests<br/>• minor typos are okay |
+| **Approaching Expectations** | • Missing docstring, or long, includes redundant type information, etc.<br/>• 1+ correct tests|
 
 <details>
     <summary>Examples</summary>
-    <p>Sample question: Design types, docstring, and tests for a function <code>nm-square</code> that, given a number, returns the result of multiplying the number by itself. NOTE: you should not implement the function!</p>
+    <p>Sample question: Design the signature, docstring, and tests for a function <code>nm_square</code> that, given a number, returns the result of multiplying the number by itself. NOTE: you should not implement the function!</p>
     <p>**Answer meeting expectations:**</p>
 
-```pyret
-fun nm-square(n :: Number) -> Number:
-  doc: "Multiplies the input by itself"
+```python
+def nm_square(n: float) -> float:
+    """Multiplies the input by itself"""
+    ...
 
-where:
-  nm-square(-1) is 1
-  nm-square(0) is 0
-  nm-square(2) is 4
-end
+def test_nm_square_of_a_negative():
+    assert nm_square(-1) == 1
+
+def test_nm_square_of_0():
+    assert nm_square(0) == 0
+
+def test_nm_square_of_2():
+    assert nm_square(2) == 4
 ```
 <p>**Answer approaching expectations (docstring, insufficient tests):**</p>
 
-```pyret
-fun nm-square(n :: Number) -> Number:
-  doc: "Takes a number as an argument and returns a number. The result is what you get when multiplying the first number by itself."
+```python
+def nm_square(n: float) -> float:
+    """Takes a number as an argument and returns a number. The result is what you get when multiplying the first number by itself."""
+    ...
 
-where:
-  nm-square(1) is 1
-end
+def test_nm_square():
+    assert nm_square(1) == 1
 ```
 
 </details> 
 <details>
  <summary>Practice Problem 1</summary>
- <p>Design types, docstring, and tests for a function `check-age` that, given a number that is someone's age, returns true when the age is above or equal to 21. NOTE: you should not implement the function!</p>
+ <p>Design the signature, docstring, and tests for a function `check_age` that, given a number that is someone's age, returns `True` when the age is above or equal to 21. NOTE: you should not implement the function!</p>
 </details>
 <details>
  <summary>Practice Problem 2</summary>
- <p>Design types, docstring, and tests for a function `check-year`, that takes a year as input, and returns "Past", "Current", or "Future" depending on the year. NOTE: you should not implement the function!</p>
+ <p>Design the signature, docstring, and tests for a function `check_year`, that takes a year as input, and returns "Past", "Current", or "Future" depending on the year. NOTE: you should not implement the function!</p>
 </details>
 
-1. <a id="1" href="#1">Implement Basic Functions (Pyret)</a> - **Available:** <DateView id="1" item="skills" />
-   |  |  |
-   | -- | -- |
-   | **Meets Expectations** | • Well-formatted, correct implementation:<br/>    • may include numbers, strings, `if` (NOT images)<br/>    • minor typos errors are okay |
-   | **Approaching Expectations** | • Functioning code, but not matching problem.<br/>    • minor typos errors are okay |
+**More practice:** the Practice sections of [Class 4](/class/4#practice), [Class 5](/class/5#practice), [Class 8](/class/8#practice), [Class 9](/class/9#practice), [Class 10](/class/10#practice), [Class 12](/class/12#practice); and [Lab 1](/lab/1), [Lab 2](/lab/2).
+
+---
+
+## <SkillBadge skill={1} /> Implement Basic Functions {#1}
+
+**Available:** <DateView id="1" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Well-formatted, correct implementation:<br/>    • may include numbers, strings, `if` (NOT images)<br/>    • minor typos errors are okay |
+| **Approaching Expectations** | • Functioning code, but not matching problem.<br/>    • minor typos errors are okay |
 
 <details>
     <summary>Examples</summary>
-    <p>Sample question: Implement the function <code>nm-square</code> given the following type annotation, docstring, and tests:</p>
-```pyret
-fun nm-square(n :: Number) -> Number:
-  doc: "Multiplies the input by itself"
+    <p>Sample question: Implement the function <code>nm_square</code> given the following signature, docstring, and tests:</p>
+```python
+def nm_square(n: float) -> float:
+    """Multiplies the input by itself"""
+    ...
 
-where:
-  nm-square(-1) is 1
-  nm-square(0) is 0
-  nm-square(2) is 4
-end
+def test_nm_square_of_a_negative():
+    assert nm_square(-1) == 1
+
+def test_nm_square_of_0():
+    assert nm_square(0) == 0
+
+def test_nm_square_of_2():
+    assert nm_square(2) == 4
 ```
 
     <p>**Answer meeting expectations:**</p>
 
-```pyret
-  n * n
+```python skip
+    return n * n
 ```
 <p>**Answer approaching expectations (wrong problem):**</p>
 
-```pyret
-  n * 2
+```python skip
+    return n * 2
 ```
 
 </details> 
 <details>
  <summary>Practice Problem 1</summary>
- <p>Implement the function `check-age` given the following type annotation, docstring, and tests:</p>
+ <p>Implement the function `check_age` given the following signature, docstring, and tests:</p>
 
-```pyret
-fun check-age(age :: Number) -> Boolean:
-  doc: "Returns true when the age is above or equal to 21"
+```python
+def check_age(age: int) -> bool:
+    """Returns True when the age is above or equal to 21"""
+    ...
 
-where:
-  check-age(20) is false
-  check-age(21) is true
-  check-age(45) is true
-end
+def test_check_age_of_20():
+    assert not check_age(20)
+
+def test_check_age_of_21():
+    assert check_age(21)
+
+def test_check_age_of_45():
+    assert check_age(45)
 ```
 
 </details>
 <details>
  <summary>Practice Problem 2</summary>
- <p>Implement the function `check-year` given the following type annotation, docstring, and tests:</p>
+ <p>Implement the function `check_year` given the following signature, docstring, and tests:</p>
 
-```pyret
-fun check-year(year :: Number) -> String:
-  doc: "Returns 'Past', 'Current', or 'Future' depending on whether the year is before, equal to, or after 2026"
+```python
+def check_year(year: int) -> str:
+    """Returns 'Past', 'Current', or 'Future' depending on whether the year is before, equal to, or after 2026"""
+    ...
 
-where:
-  check-year(2020) is "Past"
-  check-year(2026) is "Current"
-  check-year(2030) is "Future"
-end
+def test_check_year_in_the_past():
+    assert check_year(2020) == "Past"
+
+def test_check_year_in_the_present():
+    assert check_year(2026) == "Current"
+
+def test_check_year_in_the_future():
+    assert check_year(2030) == "Future"
 ```
 
 </details>
 
-02. <a id="2" href="#2">Construct / Transform Tables (Pyret)</a> - **Available:** <DateView id="2" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Function designed has type annotation, docstring, and at least one test<br/>• Function uses correct table function (skill covers `filter-with`, `build-column`, and `transform-column`)<br/>• Row helper does what is expected, whether defined with `lam` or named |
-    | **Approaching Expectations** | • Function uses correct table function (`filter-with`, `build-column`, or `transform-column`)<br/>• Row helper accesses fields from row, but not in a way that solves the problem |
+**More practice:** the Practice sections of [Class 4](/class/4#practice), [Class 5](/class/5#practice), [Class 8](/class/8#practice), [Class 9](/class/9#practice), [Class 10](/class/10#practice), [Class 12](/class/12#practice); and [Lab 1](/lab/1), [Lab 2](/lab/2).
+
+---
+
+## <SkillBadge skill={2} /> Identifying Privacy Issues in Problem Formulation {#2}
+
+**Available:** <DateView id="2" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Privacy analysis chart is complete and each entry is correct<br/> • Identify named privacy issue in a new context<br/> • Proposed mitigation strategy is appropriate given context |
+| **Approaching Expectations** | • Chart is complete but at least one entry is not correct<br/> • Attempts to identify named privacy issue but mis-identifies, or explanation is unclear<br/> • Proposed mitigation of known privacy issue would not address the privacy threat |
+
 <details>
     <summary>Examples</summary>
-    <p>Sample question: Design a function <code>find-scholars</code> that takes a table of students with "name" and "campus" columns and returns a new table containing only the students whose campus is **not** "Boston".</p>
+    <p>**Sample question**: You are designing a system for a campus food service. Students can specify their dietary restrictions through a website that requires their student id, which is used to create a record containing other personal information. The resulting record can be accessed by any food service employee (full-time staff and student workers) and is searchable by all fields.</p>
+   <p>Here is an analysis of the flow of information in the context:</p>
+
+|  |  |
+| -- | -- |
+| What type of information is shared? | Personal information, including legal name, photo, phone number, address, and dietary restrictions |
+| Who is/are the subject(s) of the information? | The student |
+| Who is the sender of the information? | The student and the university |
+| Who are the potential recipients of the information? | Food service workers<br/>intended: meal planners/preparers and managers<br/>unintended: ??? |
+| What principles govern the collection and transmission of this information? | Students provide their dietary restrictions freely while logged in with their student id, although they do not have a choice about what linked information is accessed |
+
+<p>The principle of data minimization suggests that we limit the collection, storage, and transmission of personal data to only the data absolutely necessary to perform the task.</p>
+
+<p>Using our privacy analysis, identify **one unintended recipient**, and also **how access to data might be designed to minimize transmission**.</p>
+
+**Answer meeting expectations:** One unintended recipient would be student workers, who should not be allowed to retrieve other students' photos, addresses, or phone numbers. Access to data could be minimized by making contact information available only to the manager, in case a student needs to be notified that food was mislabeled.
+
+**Answer approaching expectations:** One unintended recipient would be students who don't work for the food service [incorrect] who could get private information [too vague]. Access to data could be minimized by keeping the data encrypted [does not address the privacy threat].
+
+</details>
+<details>
+<summary> Practice Problem</summary>
+<p>A city is considering hiring a company to run an automated license plate scanning service to cut down
+on parking violations (parking too long in a spot, no-parking zones, etc.). The company is planning to
+have vehicles constantly patrol the streets, transmitting video footage as well as location and time
+information back to their central server, where optical recognition systems will scan for license plate
+numbers, and record where and when cars were parked. The system would also automatically issue parking
+violation tickets when appropriate.
+The company plans to archive all of the data, including the raw video footage,
+in case people try to contest the ticket. All recorded data is also available to the Department of Motor Vehicles.</p>
+
+|  |  |
+|----------|---------|
+| What type of information is shared? |  Vehicle license plate numbers, location and timestamp, video footage |
+| Who is/are the subject of the information? | Vehicles on public roadways, and their owners |
+| Who is the sender of the information? | The vehicle scanning services company |
+| Who are the potential recipients of the information? | <p> Intended: motor vehicle department, law enforcement. Unintended: **???** </p>|
+| What principles govern the collection and transmission of this information? | Drivers implicitly consent by using public roadways, but may not be aware that their vehicle is being scanned. |
+
+<p>Please **list TWO unintended recipients**, and also **how access to the collected and processed data might be designed to minimize transmission to unexpected recipients?**</p>
+</details>
+
+**More practice:** the Practice sections of [Class 6](/class/6#practice), [Class 10](/class/10#practice), [Class 12](/class/12#practice), [Class 15](/class/15#practice); and [Lab 4](/lab/4).
+
+---
+
+## <SkillBadge skill={3} /> Identifying Stakeholders in Problem Formulation {#3}
+
+**Available:** <DateView id="3" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Complete stakeholder matrix that lists all relevant stakeholders and at least one relevant interest at stake for each stakeholder<br/> • Answer identifies the specified number of conflicts between stakeholder interests/values (e.g., if the task is to identify 2 values conflicts, the answer identifies 2 values conflicts) |
+| **Approaching Expectations** | • If prompted to provide a complete chart, chart fails to identify relevant stakeholders OR fails to identify their relevant interests/values<br/> • Chart does not identify relevant interests<br/> • Identifies some, but fewer than specified number of conflicts between stakeholder interests/values (e.g., if the task is to identify 2 values conflicts, the answer identifies 1 values conflict) |
+
+<details>
+    <summary>Examples</summary>
+    <p>**Sample question**: A university has a cafeteria and collects information about students' dietary restrictions, which may be due to students' health requirements or strongly-held beliefs. Below is a stakeholder matrix:</p>
+
+| Stakeholder | Interest/Value |
+| -- | -- |
+| University budget managers |  |
+| Vegetarians |  |
+|  |  |
+
+<p>FIRST: Complete the stakeholder matrix for cafeteria system design by identifying, and filling in, interests/values that correspond to the listed stakeholders, and, in the third case, by supplying both the stakeholder and the listed interest/value. SECOND: Explain in one or two sentences which (if any) stakeholder interests/values can come into conflict.</p>
+
+<p>**Answer meeting expectations**</p>
+
+| Stakeholder | Interest/Value |
+| -- | -- |
+| University budget managers | minimizing food waste |
+| Vegetarians | having healthy and tasty food options |
+| Meat eaters | having non-vegetarian food options |
+
+<p>The interests of vegetarians and meat eaters could come into conflict because each group wants multiple options of their preferred food type, but the cafeteria can only offer a limited number of options.</p>
+
+<p>**Answer approaching expectations** (incomplete chart, incorrect conflict)</p>
+
+| Stakeholder | Interest/Value |
+| -- | -- |
+| University budget managers | minimizing food waste |
+| Vegetarians | having soda |
+|  |  |
+
+<p>The interests of budget managers and vegetarians could come into conflict if they like the tastes of different types of soda.</p>
+
+</details>
+<details>
+ <summary>Practice Problems</summary>
+ <p>A rideshare company, Ryde, is developing an AI-powered rider usage prediction system. The system will analyze existing rideshare patterns and proactively adjust fares, increasing charges for customers based on predicted demand. Below is a stakeholder-value matrix.</p>
+
+| Stakeholder | Interest/Value |
+|-------------|---------------|
+| Customers on Ryde | |
+| Drivers on Ryde | |
+| Stakeholder 3 | Revenue Generation |
+
+<p>FIRST: Complete the stakeholder matrix for AI content moderation design by identifying, and filling in, unique values/interests for the stakeholders listed, and, in the third case, by supplying the stakeholder for the value/interest.</p>
+
+<p>SECOND: Explain in one or two sentences which (if any) stakeholder interests/values can **come into conflict**.</p>
+
+</details>
+
+**More practice:** the Practice sections of [Class 6](/class/6#practice), [Class 9](/class/9#practice), [Class 12](/class/12#practice).
+
+---
+
+## <SkillBadge skill={4} /> Function Composition {#4}
+
+**Available:** <DateView id="4" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Helper function and main function each have a signature (with types), docstring, and at least one test<br/>• Helper correctly performs its one task<br/>• Main function calls the helper (rather than repeating its logic), passing appropriate arguments and using the result to solve the problem<br/>• minor typos are okay |
+| **Approaching Expectations** | • Helper function is defined and does roughly what is expected<br/>• Main function calls the helper, but with incorrect arguments, or doesn't use the result in a way that solves the problem<br/>• May be missing types in signatures, docstrings, or tests (or have incorrect tests) |
+
+<details>
+    <summary>Examples</summary>
+    <p>Sample question: Design a helper function <code>wall_area</code> that takes the width and height of a rectangular wall and returns its area. Then, design a function <code>room_wall_area</code> that takes the length, width, and height of a rectangular room and returns the total area of its four walls. <code>room_wall_area</code> must use <code>wall_area</code>.</p>
     <p>**Answer meeting expectations:**</p>
 
-```pyret
-fun find-scholars(t :: Table) -> Table:
-  doc: "Find students not in Boston"
+```python
+def wall_area(width: float, height: float) -> float:
+    """area of a rectangular wall"""
+    return width * height
 
-  fun is-scholar(r :: Row) -> Boolean:
-    get-column(r, "campus") <> "Boston"
-  end
+def test_wall_area_of_10_by_8():
+    assert wall_area(10, 8) == 80
 
-  filter-with(t, is-scholar)
-where:
-  students = table: name, campus
-    row: "Ajay", "Oakland"
-    row: "Jason", "Boston"
-    row: "Lauren", "London"
-  end
+def room_wall_area(length: float, width: float, height: float) -> float:
+    """total area of the four walls of a rectangular room"""
+    return 2 * wall_area(length, height) + 2 * wall_area(width, height)
 
-  result = table: name, campus
-    row: "Ajay", "Oakland"
-    row: "Lauren", "London"
-  end
+def test_room_wall_area_of_a_unit_room():
+    assert room_wall_area(1, 1, 1) == 4
+```
 
-  find-scholars(students) is result
-end
+<p>**Answer approaching expectations (missing docstring and test for helper, calls helper with incorrect arguments):**</p>
+
+```python error
+def wall_area(width: float, height: float) -> float:
+    return width * height
+
+def room_wall_area(length: float, width: float, height: float) -> float:
+    """total area of the four walls of a rectangular room"""
+    return 4 * wall_area(length, width)
+
+def test_room_wall_area():
+    assert room_wall_area(10, 12, 8) == 352
+```
+
+</details>
+<details>
+ <summary>Practice Problem 1</summary>
+ <p>Design a helper function <code>is_weekend</code> that takes the name of a day (e.g., <code>"Monday"</code>) and returns <code>True</code> if it is <code>"Saturday"</code> or <code>"Sunday"</code>. Then, design a function <code>alarm_time</code> that takes the name of a day and returns <code>10</code> if it is a weekend and <code>7</code> otherwise. <code>alarm_time</code> must use <code>is_weekend</code>.</p>
+</details>
+<details>
+ <summary>Practice Problem 2</summary>
+ <p>Design a helper function <code>letter_grade</code> that takes a numeric score and returns <code>"A"</code> for scores of 90 or above, <code>"B"</code> for 80 to 89, <code>"C"</code> for 70 to 79, and <code>"F"</code> otherwise. Then, design a function <code>grade_report</code> that takes a student's name and score and returns a string like <code>"Ana: B"</code>. <code>grade_report</code> must use <code>letter_grade</code>.</p>
+</details>
+
+**More practice:** the Practice sections of [Class 5](/class/5#practice), [Class 9](/class/9#practice), [Class 10](/class/10#practice).
+
+---
+
+## <SkillBadge skill={5} /> Construct / Transform Tables {#5}
+
+**Available:** <DateView id="5" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Function designed has signature (with types), docstring, and at least one test<br/>• Function uses correct table function (skill covers `filter`, `add_column`, and `transform_column`)<br/>• Row helper does what is expected, whether defined with `lambda` or named |
+| **Approaching Expectations** | • Function uses correct table function (`filter`, `add_column`, or `transform_column`)<br/>• Row helper accesses fields from row, but not in a way that solves the problem |
+
+<details>
+    <summary>Examples</summary>
+    <p>Sample question: Design a function <code>find_scholars</code> that takes a table of students with "name" and "campus" columns and returns a new table containing only the students whose campus is **not** "Boston".</p>
+    <p>**Answer meeting expectations:**</p>
+
+```python
+def find_scholars(t: Table) -> Table:
+    """Find students not in Boston"""
+
+    def is_scholar(r: dict) -> bool:
+        return r["campus"] != "Boston"
+
+    return t.filter(is_scholar)
+
+def test_find_scholars():
+    students = table(
+        ["name", "campus"],
+        [
+            ["Ajay", "Oakland"],
+            ["Jason", "Boston"],
+            ["Lauren", "London"],
+        ],
+    )
+
+    result = table(
+        ["name", "campus"],
+        [
+            ["Ajay", "Oakland"],
+            ["Lauren", "London"],
+        ],
+    )
+
+    assert find_scholars(students) == result
 ```
 
 <p>**Answer approaching expectations (missing docstring, incorrect row helper, no tests):**</p>
 
-```pyret
-fun find-scholars(t :: Table) -> Table:
-  fun is-scholar(r :: Row) -> Boolean:
-    get-column(r, "campus") <> "Boston"
-  end
-  
-  filter-with(t, is-scholar)
-end
+```python
+def find_scholars(t: Table) -> Table:
+    def is_scholar(r: dict) -> bool:
+        return r["campus"] != "Boston"
+
+    return t.filter(is_scholar)
 ```
 
 </details> 
 <details>
  <summary>Practice Problem 1</summary>
-<p>Design a function `add-bad-year-column` that, given a table with columns for year, costs, and revenues,
+<p>Design a function `add_bad_year_column` that, given a table with columns for year, costs, and revenues,
 adds a new column called "bad-year" that contains true if the costs exceed revenues for that year,
 and false otherwise.</p>
 </details>
 <details>
  <summary>Practice Problem 2</summary>
-<p>Design a function `find-drought-risks` that takes a table with "region", "rainfall-2023" and "rainfall-2024" columns
+<p>Design a function `find_drought_risks` that takes a table with "region", "rainfall-2023" and "rainfall-2024" columns
 and returns a new table containing only those regions where rainfall amounts decreased from 2023 to 2024.</p>
 </details>
-03. <a id="3" href="#3">Iteration: Lists (Pyret)</a> - **Available:** <DateView id="3" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Uses `for each` properly, drawing elements from the list<br/>• Mutates a single variable within the loop to correctly accumulate the result<br/>• Returns the final result after the loop |
-    | **Approaching Expectations** | • Uses `for each`, drawing elements from the list<br/>• Either: Mutates within the loop, but in such a way that doesn't produce the correct accumulated answer, or doesn't use the final result properly at the end of the loop |
+
+**More practice:** the Practice sections of [Class 7](/class/7#practice), [Class 8](/class/8#practice), [Class 9](/class/9#practice), [Class 10](/class/10#practice), [Class 11](/class/11#practice), [Class 12](/class/12#practice), [Class 13](/class/13#practice); and [Lab 2](/lab/2).
+
+---
+
+## <SkillBadge skill={6} /> Iteration: Lists {#6}
+
+**Available:** <DateView id="6" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Uses a `for` loop properly, drawing elements from the list<br/>• Mutates a single variable within the loop to correctly accumulate the result<br/>• Returns the final result after the loop |
+| **Approaching Expectations** | • Uses a `for` loop, drawing elements from the list<br/>• Either: Mutates within the loop, but in such a way that doesn't produce the correct accumulated answer, or doesn't use the final result properly at the end of the loop |
+
 <details>
     <summary>Examples</summary>
-    <p>Design a function <code>list-of-squares</code> that takes a list of numbers, and returns a list where each element is the square of N where N is the element from the list. You must use <code>for each</code>, rather than a built in list function or recursion.</p>
+    <p>Design a function <code>list_of_squares</code> that takes a list of numbers, and returns a list where each element is the square of N where N is the element from the list. You must use a <code>for</code> loop, rather than a built in list function or recursion.</p>
     <p>**Answer meeting expectations:**</p>
 
-```pyret
-fun list-of-squares(numbers :: List<Number>) -> List<Number> block:
-  doc: "produce the squares of the numbers in the input"
+<!-- python setup
+#level intermediate
+-->
 
-  var result = [list: ]
-  
-  for each(n from numbers):
-    result := result + [list: n * n]
-  end
-  
-  result
-where:
-  list-of-squares([list: ]) is [list: ]
-  list-of-squares([list: 5, 6]) is [list: 25, 36]
-  list-of-squares([list: -1, 0, 1]) is [list: 1, 0, 1]
-end
+```python
+def list_of_squares(numbers: list[float]) -> list[float]:
+    """produce the squares of the numbers in the input"""
+
+    result = []
+
+    for n in numbers:
+        result = result + [n * n]
+
+    return result
+
+def test_list_of_squares_of_no_numbers():
+    assert list_of_squares([]) == []
+
+def test_list_of_squares_of_positives():
+    assert list_of_squares([5, 6]) == [25, 36]
+
+def test_list_of_squares_of_negatives_and_zero():
+    assert list_of_squares([-1, 0, 1]) == [1, 0, 1]
 ```
 
 <p>**Answer approaching expectations (doesn't use the final result properly):**</p>
 
-```pyret
-fun list-of-squares(numbers :: List<Number>) -> List<Number> block:
-  doc: "produce the squares of the numbers in the input"
+```python error
+def list_of_squares(numbers: list[float]) -> list[float]:
+    """produce the squares of the numbers in the input"""
 
-  var result = [list: ]
-  
-  for each(n from numbers):
-    result := result + [list: n * n]
-  end
-  
-  numbers
-where:
-  list-of-squares([list: ]) is [list: ]
-  list-of-squares([list: 5, 6]) is [list: 25, 36]
-  list-of-squares([list: -1, 0, 1]) is [list: 1, 0, 1]
-end
+    result = []
+
+    for n in numbers:
+        result = result + [n * n]
+
+    return numbers
+
+def test_list_of_squares_of_no_numbers():
+    assert list_of_squares([]) == []
+
+def test_list_of_squares_of_positives():
+    assert list_of_squares([5, 6]) == [25, 36]
+
+def test_list_of_squares_of_negatives_and_zero():
+    assert list_of_squares([-1, 0, 1]) == [1, 0, 1]
 ```
 </details>
 <details>
    <summary>Practice Problem 1</summary>
-   <p>Design a function <code>has-positive</code> that takes a list of numbers, and returns <code>true</code> if at least one number in the list is positive, <code>false</code> if none are. You must use <code>for each</code>, rather than a built in list function or recursion.</p>
+   <p>Design a function <code>has_positive</code> that takes a list of numbers, and returns <code>True</code> if at least one number in the list is positive, <code>False</code> if none are. You must use a <code>for</code> loop, rather than a built in list function or recursion.</p>
 </details> 
 <details>
    <summary>Practice Problem 2</summary>
-   <p>Design a function <code>all-increasing</code> that takes a list of numbers, and returns <code>true</code> if each number is greater than the preceding number, <code>false</code> otherwise. It should return <code>true</code> for the empty list. You must use <code>for each</code>, rather than a built in list function or recursion.</p>
+   <p>Design a function <code>all_increasing</code> that takes a list of numbers, and returns <code>True</code> if each number is greater than the preceding number, <code>False</code> otherwise. It should return <code>True</code> for the empty list. You must use a <code>for</code> loop, rather than a built in list function or recursion.</p>
 </details> 
-04. <a id="4" href="#4">Structured & Conditional Data (Pyret)</a> - **Available:** <DateView id="4" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Uses `data` with variants as needed, fields with appropriate type annotations<br/>• Function uses either field projection or `cases` as needed<br/>• Function has type annotation, doc string, and tests |
-    | **Approaching Expectations** | • Uses `data` with variants as needed, fields if needed (possibly missing or incorrect annotations)<br/>• Function should use either field projection or cases, but may not do it correctly, or to match the problem |
+
+**More practice:** the Practice sections of [Class 15](/class/15#practice), [Class 16](/class/16#practice); and [Lab 3](/lab/3).
+
+---
+
+## <SkillBadge skill={7} /> Structured & Conditional Data {#7}
+
+**Available:** <DateView id="7" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Uses `@dataclass` classes for the variants as needed, fields with appropriate type annotations<br/>• Each dataclass has a doc string saying what its data represents<br/>• Function uses either field access or `match` as needed<br/>• Function has signature (with types), doc string, and tests |
+| **Approaching Expectations** | • Uses `@dataclass` classes for the variants as needed, fields if needed (possibly missing or incorrect annotations, or missing doc strings)<br/>• Function should use either field access or `match`, but may not do it correctly, or to match the problem |
+
 <details>
     <summary>Examples</summary>
-    <p>Sample question: Design a data definition for Beverage that can be either coffee with number of shots of espresso, or tea with name and brew-time in minutes. Then, write a function <code>is-strong</code> that returns <code>true</code> if the beverage is a coffee with more than 2 shots, or a tea brewed for more than 5 minutes.</p>
+    <p>Sample question: Design a data definition for Beverage that can be either coffee with number of shots of espresso, or tea with name and brew time in minutes. Then, write a function <code>is_strong</code> that returns <code>True</code> if the beverage is a coffee with more than 2 shots, or a tea brewed for more than 5 minutes.</p>
     <p>**Answer meeting expectations:**</p>
 
-```pyret
-data Beverage:
-  | coffee(shots :: Number)
-  | tea(name :: String, brew-time :: Number)
-end
+```python
+@dataclass
+class Coffee:
+    """a coffee, made with espresso"""
+    shots: int
 
-fun is-strong(b :: Beverage) -> Boolean:
-  doc: "determine if beverage is strong (coffee >2 shots or tea >5 minutes)"
-  cases (Beverage) b:
-    | coffee(shots) => shots > 2
-    | tea(name, brew-time) => brew-time > 5
-  end
-where:
-  regular = coffee(1)
-  strong-coffee = coffee(3)
-  weak-tea = tea("Green Tea", 3)
-  strong-tea = tea("Black Tea", 7)
-  
-  is-strong(regular) is false
-  is-strong(strong-coffee) is true
-  is-strong(weak-tea) is false
-  is-strong(strong-tea) is true
-end
+@dataclass
+class Tea:
+    """a cup of tea"""
+    name: str
+    brew_time: float
+
+Beverage = Coffee | Tea
+
+def is_strong(b: Beverage) -> bool:
+    """determine if beverage is strong (coffee >2 shots or tea >5 minutes)"""
+    match b:
+        case Coffee():
+            return b.shots > 2
+        case Tea():
+            return b.brew_time > 5
+
+def test_is_strong_regular_coffee():
+    assert not is_strong(Coffee(1))
+
+def test_is_strong_strong_coffee():
+    assert is_strong(Coffee(3))
+
+def test_is_strong_weak_tea():
+    assert not is_strong(Tea("Green Tea", 3))
+
+def test_is_strong_strong_tea():
+    assert is_strong(Tea("Black Tea", 7))
 ```
 
-<p>**Answer approaching expectations (missing docstring, missing annotations, only one test):**</p>
+<p>**Answer approaching expectations (missing docstring, signature without types, incorrect field types, only one test):**</p>
 
-```pyret
-data Beverage:
-  | coffee(shots)
-  | tea(name, brew-time)
-end
+```python error
+@dataclass
+class Coffee:
+    shots: str
 
-fun is-strong(b):
-  cases (Beverage) b:
-    | coffee(shots) => shots > 2
-    | tea(name, brew-time) => brew-time > 5
-  end
-where:
-  regular = coffee(1)
-  is-strong(regular) is false
-end
+@dataclass
+class Tea:
+    name: str
+    brew_time: str
+
+Beverage = Coffee | Tea
+
+def is_strong(b):
+    match b:
+        case Coffee():
+            return b.shots > 2
+        case Tea():
+            return b.brew_time > 5
+
+def test_is_strong():
+    regular = Coffee(1)
+    assert not is_strong(regular)
 ```
 
 </details> 
 <details>
  <summary>Practice Problem 1</summary>
-    <p>Design a data definition for Restaurant that can be either yahoo with name and stars, or health-score with name and score. Then, write a function <code>is-reputable</code> that returns <code>true</code> if the resturant is a yahoo with at least 4 stars, or a health-score with score at least 85.</p>
+    <p>Design a data definition for Restaurant that can be either yahoo with name and stars, or health score with name and score. Then, write a function <code>is_reputable</code> that returns <code>True</code> if the resturant is a yahoo with at least 4 stars, or a health score with score at least 85.</p>
 </details>
 <details>
  <summary>Practice Problem 2</summary>
-    <p>Design a data definition for Book that can be either rating with title, stars, and num-reviews, or sales-ranking with title and position. Then, write a function <code>is-popular</code> that returns <code>true</code> if the book is a rating with num-reviews of at least 500, or a sales-ranking with position less than 500.</p>
+    <p>Design a data definition for Book that can be either rating with title, stars, and number of reviews, or sales ranking with title and position. Then, write a function <code>is_popular</code> that returns <code>True</code> if the book is a rating with at least 500 reviews, or a sales ranking with position less than 500.</p>
 </details>
-05. <a id="5" href="#5">Recursion: Lists (Pyret)</a> - **Available:** <DateView id="5" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Function has appropriate type annotation, doc string, and tests<br/>• Function uses `cases` to handle `empty` case and `link` case<br/>• In `link` case, calls function recursively on rest of list appropriately |
-    | **Approaching Expectations** | • Uses `cases` to break apart list, and has recursive call to rest of list |
+
+**More practice:** the Practice sections of [Class 17](/class/17#practice), [Class 18](/class/18#practice); and [Lab 4](/lab/4).
+
+---
+
+## <SkillBadge skill={8} /> Recursion: Lists {#8}
+
+**Available:** <DateView id="8" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle the empty (`[]`) case and the first-and-rest (`[first, *rest]`) case<br/>• In the first-and-rest case, calls function recursively on rest of list appropriately |
+| **Approaching Expectations** | • Uses `match` to break apart list, and has recursive call to rest of list |
+
 <details>
     <summary>Examples</summary>
-    <p>Sample question: Using recursion, design a function <code>make-positive</code> that takes a list of numbers and returns a new list where each number is replaced by its absolute value.</p>
+    <p>Sample question: Using recursion, design a function <code>make_positive</code> that takes a list of numbers and returns a new list where each number is replaced by its absolute value.</p>
     <p>**Answer meeting expectations:**</p>
    
-```pyret
-fun make-positive(lon :: List<Number>) -> List<Number>:
-  doc: "take the absolute value of each number in the list"
-  
-  cases (List) lon:
-    | empty => empty
-    | link(first, rest) =>
-      if first > 0:
-        link(first, make-positive(rest))
-      else:
-        link(0 - first, make-positive(rest))
-      end        
-  end
-where:
-  make-positive([list: ]) is [list: ]
-  make-positive([list: -1, 0, 2]) is [list: 1, 0, 2]
-end
+```python
+def make_positive(lon: list[float]) -> list[float]:
+    """take the absolute value of each number in the list"""
+
+    match lon:
+        case []:
+            return []
+        case [first, *rest]:
+            if first > 0:
+                return [first] + make_positive(rest)
+            else:
+                return [0 - first] + make_positive(rest)
+
+def test_make_positive_of_no_numbers():
+    assert make_positive([]) == []
+
+def test_make_positive_of_a_mix():
+    assert make_positive([-1, 0, 2]) == [1, 0, 2]
 ```
 
 <p>**Answer approaching expectations (missing docstring, incorrect behavior, inadequate tests):**</p>
 
    
-```pyret
-fun make-positive(lon :: List<Number>) -> List<Number>:
-  cases (List) lon:
-    | empty => empty
-    | link(first, rest) => link(-first, make-positive(rest))
-  end
-where:
-  make-positive([list: ]) is [list: ]
-end
+```python error
+def make_positive(lon: list[float]) -> list[float]:
+    match lon:
+        case []:
+            return []
+        case [first, *rest]:
+            return [-first] + make_positive(rest)
+
+def test_make_positive():
+    assert make_positive([]) == []
 ```
 
 </details>
 <details>
  <summary>Practice Problem 1</summary>
-    <p>Using recursion, design a function <code>count-warm</code> that takes a list of numbers and returns a count of numbers greater than 70.</p>
+    <p>Using recursion, design a function <code>count_warm</code> that takes a list of numbers and returns a count of numbers greater than 70.</p>
 </details>
 <details>
  <summary>Practice Problem 2</summary>
-    <p>Using recursion, design a function <code>build-string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
+    <p>Using recursion, design a function <code>build_string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
 </details>
 
-06. <a id="6" href="#6">Recursion: Trees (Pyret)</a> - **Available:** <DateView id="6" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Function has appropriate type annotation, doc string, and tests<br/>• Function uses `cases` to handle base case and recursive case<br/>• In recursive case, calls function recursively on subtrees appropriately |
-    | **Approaching Expectations** | • Uses `cases` to break apart tree, and has recursive call on subtrees |
+**More practice:** the Practice sections of [Class 19](/class/19#practice), [Class 20](/class/20#practice); and [Lab 4](/lab/4).
+
+---
+
+## <SkillBadge skill={9} /> Recursion: Trees {#9}
+
+**Available:** <DateView id="9" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Function has appropriate signature (with types), doc string, and tests<br/>• Function uses `match` to handle base case and recursive case<br/>• In recursive case, calls function recursively on subtrees appropriately |
+| **Approaching Expectations** | • Uses `match` to break apart tree, and has recursive call on subtrees |
+
 <details>
     <summary>Examples</summary>
-    <p>Design a function <code>count-internal-nodes</code> that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree</p>
+    <p>Design a function <code>count_internal_nodes</code> that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree</p>
  
-```pyret
-data BinTree<a>:
-  | leaf(val :: a)
-  | node(left :: BinTree<a>, right :: BinTree<a>)
-end
+```python
+@dataclass
+class Leaf[T]:
+    """a binary tree that is a single value"""
+    val: T
+
+@dataclass
+class Node[T]:
+    """a binary tree that splits in two"""
+    left: BinTree[T]
+    right: BinTree[T]
+
+type BinTree[T] = Leaf[T] | Node[T]
 ```
     <p>**Answer meeting expectations:**</p>
     
-```pyret
-fun count-internal-nodes(tree :: BinTree) -> Number:
-  doc: "counts the number of nodes that are not leafs"
-  cases (BinTree) tree:
-    | leaf(val) => 0
-    | node(left, right) => 1 + count-internal-nodes(left) + count-internal-nodes(right)
-  end
-where:
-  tree = node(node(leaf(0), leaf(0)), node(node(leaf(0), leaf(0)), leaf(0)))
-  count-internal-nodes(tree) is 4
-  count-internal-nodes(leaf(1)) is 0
-end
+```python
+def count_internal_nodes[T](tree: BinTree[T]) -> int:
+    """counts the number of nodes that are not leafs"""
+    match tree:
+        case Leaf():
+            return 0
+        case Node():
+            return 1 + count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
+
+def test_count_internal_nodes_of_a_tree():
+    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
+    assert count_internal_nodes(tree) == 4
+
+def test_count_internal_nodes_of_a_leaf():
+    assert count_internal_nodes(Leaf(1)) == 0
 ```
 
 <p>**Answer approaching expectations (lacking doc string, does not give correct result):**</p>
     
-```pyret
-fun count-internal-nodes(tree :: BinTree) -> Number:
-  cases (BinTree) tree:
-    | leaf(val) => 0
-    | node(left, right) => count-internal-nodes(left) + count-internal-nodes(right)
-  end
-where:
-  tree = node(node(leaf(0), leaf(0)), node(node(leaf(0), leaf(0)), leaf(0)))
-  count-internal-nodes(tree) is 4
-  count-internal-nodes(leaf(1)) is 0
-end
+```python error
+def count_internal_nodes[T](tree: BinTree[T]) -> int:
+    match tree:
+        case Leaf():
+            return 0
+        case Node():
+            return count_internal_nodes(tree.left) + count_internal_nodes(tree.right)
+
+def test_count_internal_nodes_of_a_tree():
+    tree = Node(Node(Leaf(0), Leaf(0)), Node(Node(Leaf(0), Leaf(0)), Leaf(0)))
+    assert count_internal_nodes(tree) == 4
+
+def test_count_internal_nodes_of_a_leaf():
+    assert count_internal_nodes(Leaf(1)) == 0
 ```
 
 </details>
-<details>
-   <summary>Practice Problem 1</summary>
-      <p>Design a function <code>negate-tree</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns a new tree that is identical except that the leaf values have all been negated.</p>
- 
-```pyret
-data BinTree<a>:
-  | leaf(val :: a)
-  | node(left :: BinTree<a>, right :: BinTree<a>)
-end
-```
-</details>
 
-<details>
-   <summary>Practice Problem 2</summary>
-      <p>Design a function <code>concat-strings</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;String&gt;</code> and returns the concatenation of all the strings in the tree (left children before right children).</p>
- 
-```pyret
-data BinTree<a>:
-  | leaf(val :: a)
-  | node(left :: BinTree<a>, right :: BinTree<a>)
-end
-```
-</details>
+**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 23](/class/23#practice); and [Lab 5](/lab/5).
+
+---
+
+## <SkillBadge skill={10} /> Designing Abstractions {#10}
+
+**Available:** <DateView id="10" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • The abstraction takes what differs between the given functions (a value or a function) as parameters<br/>• Signature with types: a type variable wherever the given functions' types differ, and `Callable` for a function parameter<br/>• Docstring that describes the abstraction's behavior, and tests<br/>• Each given function rewritten as a call of the abstraction |
+| **Approaching Expectations** | • The abstraction works for both given functions, but its signature has types missing, or too specific to cover both<br/>• or a given function isn't rewritten as a call of it |
 
 <details>
-   <summary>Practice Problem 3</summary>
-      <p>Design a function <code>has-one-once</code> that, given the <code>BinTree</code> data definition below, takes a <code>BinTree&lt;Number&gt;</code> and returns <code>true</code> if the value 1 occurs exactly once in the tree, <code>false</code> otherwise (including if it occurs zero times).</p>
- 
-```pyret
-data BinTree<a>:
-  | leaf(val :: a)
-  | node(left :: BinTree<a>, right :: BinTree<a>)
-end
+    <summary>Examples</summary>
+    <p>Sample question: Design an abstraction of the two functions below, then rewrite each of them as a call of your abstraction.</p>
+
+```python
+def count_short(words: list[str]) -> int:
+    """how many of the words have fewer than 5 letters"""
+    match words:
+        case []:
+            return 0
+        case [w, *rest]:
+            if len(w) < 5:
+                return 1 + count_short(rest)
+            else:
+                return count_short(rest)
+
+def count_passing(scores: list[int]) -> int:
+    """how many of the scores are 60 or more"""
+    match scores:
+        case []:
+            return 0
+        case [s, *rest]:
+            if s >= 60:
+                return 1 + count_passing(rest)
+            else:
+                return count_passing(rest)
 ```
+    <p>**Answer meeting expectations:**</p>
+
+```python
+def count_matching[T](check: Callable[[T], bool], lst: list[T]) -> int:
+    """how many of the elements of lst check gives True for"""
+    match lst:
+        case []:
+            return 0
+        case [f, *rest]:
+            if check(f):
+                return 1 + count_matching(check, rest)
+            else:
+                return count_matching(check, rest)
+
+def is_short(w: str) -> bool:
+    """whether w has fewer than 5 letters"""
+    return len(w) < 5
+
+def is_passing(s: int) -> bool:
+    """whether s is 60 or more"""
+    return s >= 60
+
+def count_short(words: list[str]) -> int:
+    """how many of the words have fewer than 5 letters"""
+    return count_matching(is_short, words)
+
+def count_passing(scores: list[int]) -> int:
+    """how many of the scores are 60 or more"""
+    return count_matching(is_passing, scores)
+
+def test_count_matching_over_no_elements():
+    assert count_matching(is_short, []) == 0
+
+def test_count_matching_with_is_short():
+    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
+
+def test_count_matching_with_is_passing():
+    assert count_matching(is_passing, [59, 60, 100]) == 2
+```
+
+<p>**Answer approaching expectations (no types for the parameters, and the given functions aren't rewritten):**</p>
+
+```python
+def count_matching(check, lst) -> int:
+    """how many of the elements of lst check gives True for"""
+    match lst:
+        case []:
+            return 0
+        case [f, *rest]:
+            if check(f):
+                return 1 + count_matching(check, rest)
+            else:
+                return count_matching(check, rest)
+
+def is_short(w: str) -> bool:
+    """whether w has fewer than 5 letters"""
+    return len(w) < 5
+
+def test_count_matching():
+    assert count_matching(is_short, ["oak", "maple", "elm"]) == 2
+```
+
 </details>
 
-7. <a id="7" href="#7">Variable Scope (Python)</a> - **Available:** <DateView id="7" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Output of given code, that uses variables, defined locally, in functions, globally, etc, is correct<br/>• Explanation of behavior, including global keyword if needed, is correct |
-    | **Approaching Expectations** | • Explanation mentions key idea, but does not use it to correctly characterize behavior |
+**More practice:** the Practice sections of [Class 21](/class/21#practice), [Class 24](/class/24#practice), [Class 25](/class/25#practice); and [Lab 6](/lab/6).
+
+---
+
+## <SkillBadge skill={11} /> Variable Scope {#11}
+
+**Available:** <DateView id="11" item="skills" />
+
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Output of given code, that uses variables, defined locally, in functions, globally, etc, is correct<br/>• Explanation of behavior, including global keyword if needed, is correct |
+| **Approaching Expectations** | • Explanation mentions key idea, but does not use it to correctly characterize behavior |
 
 <details>
     <summary>Examples</summary>
 <p>What will be the outcome of the following code? Explain why.</p>
    
+<!-- python setup
+#level advanced
+-->
+
 ```python
 temperature = 72
 
@@ -549,149 +916,26 @@ print("Global value:", value)
 ```
 </details>
 
-8. <a id="8" href="#8">Basic functions (Python)</a> - **Available:** <DateView id="8" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Correct type annotation<br/>• Docstring that describes behavior, doesn't repeat type annotation<br/>• A few (2+) correct, meaningfully different tests<br/>• Correct implementation |
-    | **Approaching Expectations** | • Missing docstring, or long, includes redundant type information, etc.<br/>• 1+ correct tests<br/>• Correct implementation |
+**More practice:** the Practice sections of [Class 26](/class/26#practice), [Class 27](/class/27#practice).
 
-<details>
-    <summary>Examples</summary>
-<p>Design a Python function `calculate_year` that takes a number of credits completed and returns the academic status
-based on these boundaries:</p>
-   * credits < 32: freshman
-   * 32 ≤ credits < 64: sophomore
-   * 64 ≤ credits < 96: junior
-   * credits >= 96: senior
-<p>Note: test `assert`s may be written without wrapping test functions.</p>
-<p>**Answer meeting expectations:**</p>
+---
 
-```python
-def calculate_year(credits: int) -> str:
-    """determines NU year based on credits completed"""
-    if credits < 32:
-        return "freshman"
-    elif credits < 64:
-        return "sophomore"
-    elif credits < 96:
-        return "junior"
-    else:
-        return "senior"
+## <SkillBadge skill={12} /> Aliasing & Mutation {#12}
 
-assert(calculate_year(20)) == "freshman"
-assert(calculate_year(32)) == "sophomore"
-assert(calculate_year(64)) == "junior"
-assert(calculate_year(100)) == "senior"
-```
+**Available:** <DateView id="12" item="skills" />
 
-<p>**Answer approaching expectations (missing type annotation, missing docstring, only one test):**</p>
+|  |  |
+| -- | -- |
+| **Meets Expectations** | • Output of given code that uses mutation of values like lists, aliasing, etc, is correct<br/>• Explanation of behavior is correct |
+| **Approaching Expectations** | • Explanation mentions key idea, but does not use it to correctly characterize behavior |
 
-```python
-def calculate_year(credits):
-    if credits < 32:
-        return "freshman"
-    elif credits < 64:
-        return "sophomore"
-    elif credits < 96:
-        return "junior"
-    else:
-        return "senior"
-
-assert(calculate_year(20)) == "freshman"
-```
-
-</details>
-
-<details>
-    <summary>Practice Problem 1</summary>
-<p>Design a function `convert_to_usd` that takes an amount of money and a currency (`"EUR"`, `"CAD"`, or `"INR"`)
-   and returns the equivalent amount of US dollars (USD). Assume:</p>
-   * 1 EUR is 1.15 USD
-   * 1 CAD is 0.70 USD
-   * 1 INR is 0.01 USD
-
-<p>Note: test `assert`s may be written without wrapping test functions.</p>
-</details>
-<details>
-    <summary>Practice Problem 2</summary>
-<p>Design a Python function calculate_bonus that takes years of service and performance rating, and returns the bonus percentage (0-13):</p>
-
-* "excellent" rating: 10% base bonus
-* "good" rating: 5% base bonus
-* "satisfactory" rating: 2% base bonus
-* "needs improvement" rating: 0% bonus
-  
-<p>Employees with 5+ years of service get an additional 3% bonus (added to base bonus)</p>
-<p>Note: test `assert`s may be written without wrapping test functions.</p>
-</details>
-
-9. <a id="9" href="#9">Iteration: Lists (Python)</a> - **Available:** <DateView id="9" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Uses `for ... in ...` properly, drawing elements from the list<br/>• Mutates a single variable within the loop to correctly accumulate the result<br/>• Returns the final result after the loop |
-    | **Approaching Expectations** | • Uses `for ... in ...`, drawing elements from the list<br/>• Either: Mutates within the loop, but in such a way that doesn't produce the correct accumulated answer, or doesn't use the final result properly at the end of the loop |
-<details>
-    <summary>Examples</summary>
-    <p>Design a Python function <code>list_of_squares</code> that takes a list of number and returns a list of the squares of the numbers. You must use <code>for ... in ...</code> loop.</p>
-   <p>Note: test <code>assert</code>s may be written without wrapping test functions, for space.</p>
-   <p>**Answer meeting expectations:**</p>
-
-```python
-def list_of_squares(numbers: list[float]) -> list[float]:
-    """returns the squares of the numbers"""
-    result = []
-    for number in numbers:
-        result = result + [number * number]
-    return result
-
-assert list_of_squares([]) == []
-assert list_of_squares([1, 2]) == [1, 4]
-```
-
-<p>**Answer approaching expectations (incorrect result):**</p>
-
-```python
-def list_of_squares(numbers: list[float]) -> list[float]:
-    """returns the squares of the numbers"""
-    result = []
-    for number in numbers:
-        result = result + number
-    return result
-
-assert list_of_squares([]) == []
-assert list_of_squares([1, 2]) == [1, 4]
-```
-
-</details>
-
-<details>
-   <summary>Practice Problem 1</summary>
-   <p>Design a Python function <code>has_positive</code> that takes a list of number and returns <code>True</code> if at least one number in the list is positive, <code>False</code> if none are. You must use <code>for ... in ...</code> loop.</p>
-   <p>Note: test <code>assert</code>s may be written without wrapping test functions, for space.</p>
-</details> 
-<details>
-   <summary>Practice Problem 2</summary>
-   <p>Design a Python function <code>all_increasing</code> that takes a list of number and returns <code>True</code> if each number is greater than the preceding number, <code>False</code> otherwise. It should return <code>True</code> for the empty list. You must use <code>for ... in ...</code> loop.</p>
-   <p>Note: test <code>assert</code>s may be written without wrapping test functions, for space.</p>
-</details> 
-<details>
-   <summary>Practice Problem 3</summary>
-   <p>Design a Python function <code>remove_consecutive</code> that takes a list and returns a new list with consecutive duplicate elements reduced to single occurrences. You must use <code>for ... in ...</code> loop.</p>
-   <p>Note: test <code>assert</code>s may be written without wrapping test functions, for space.</p>
-</details> 
-
-10. <a id="10" href="#10">Aliasing & Mutation (Python)</a> - **Available:** <DateView id="10" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Output of given code that uses mutation of values like lists, aliasing, etc, is correct<br/>• Explanation of behavior is correct |
-    | **Approaching Expectations** | • Explanation mentions key idea, but does not use it to correctly characterize behavior |
 <details>
     <summary>Examples</summary>
     <p>What will be the output of the following code? Please explain why.</p>
 ```python
-from dataclasses import dataclass
 @dataclass
 class Account:
+    """a bank account"""
     name: str
     value: float
 
@@ -731,9 +975,9 @@ Objects with different heap locations can be equal but are not the same object.
     <p>What will be the output of the following code? Please explain why.</p>
 
 ```python
-from dataclasses import dataclass
 @dataclass
 class Sensor:
+    """a temperature sensor"""
     name: str
     temperature: float
 
@@ -755,9 +999,9 @@ print("Are they the same?", outdoor_sensor is result)
     <p>What will be the output of the following code? Please explain why.</p>
 
 ```python
-from dataclasses import dataclass
 @dataclass
 class Player:
+    """a player in a game"""
     name: str
     score: int
 
@@ -778,10 +1022,9 @@ print("Same player object?", player1 is player2)
     <p>What will be the output of the following code? Please explain why.</p>
 
 ```python
-from dataclasses import dataclass
-
 @dataclass
 class Book:
+    """a book someone is reading"""
     title: str
     pages: int
 
@@ -799,139 +1042,29 @@ print("Same object?", my_book is updated_book)
 
 </details>
     
-11. <a id="11" href="#11">Identifying Privacy Issues in Problem Formulation</a> - **Available:** <DateView id="11" item="skills" />
-    |  |  |
-    | -- | -- |
-    | **Meets Expectations** | • Privacy analysis chart is complete and each entry is correct<br/> • Identify named privacy issue in a new context<br/> • Proposed mitigation strategy is appropriate given context |
-    | **Approaching Expectations** | • Chart is complete but at least one entry is not correct<br/> • Attempts to identify named privacy issue but mis-identifies, or explanation is unclear<br/> • Proposed mitigation of known privacy issue would not address the privacy threat |
-<details>
-    <summary>Examples</summary>
-    <p>**Sample question**: You are designing a system for a campus food service. Students can specify their dietary restrictions through a website that requires their student id, which is used to create a record containing other personal information. The resulting record can be accessed by any food service employee (full-time staff and student workers) and is searchable by all fields.</p>
-   <p>Here is an analysis of the flow of information in the context:</p>
 
-|  |  |
-| -- | -- |
-| What type of information is shared? | Personal information, including legal name, photo, phone number, address, and dietary restrictions |
-| Who is/are the subject(s) of the information? | The student |
-| Who is the sender of the information? | The student and the university |
-| Who are the potential recipients of the information? | Food service workers<br/>intended: meal planners/preparers and managers<br/>unintended: ??? |
-| What principles govern the collection and transmission of this information? | Students provide their dietary restrictions freely while logged in with their student id, although they do not have a choice about what linked information is accessed |
+**More practice:** the Practice sections of [Class 28](/class/28#practice), [Class 29](/class/29#practice).
 
-<p>The principle of data minimization suggests that we limit the collection, storage, and transmission of personal data to only the data absolutely necessary to perform the task.</p>
-
-<p>Using our privacy analysis, identify **one unintended recipient**, and also **how access to data might be designed to minimize transmission**.</p>
-
-**Answer meeting expectations:** One unintended recipient would be student workers, who should not be allowed to retrieve other students' photos, addresses, or phone numbers. Access to data could be minimized by making contact information available only to the manager, in case a student needs to be notified that food was mislabeled.
-
-**Answer approaching expectations:** One unintended recipient would be students who don't work for the food service [incorrect] who could get private information [too vague]. Access to data could be minimized by keeping the data encrypted [does not address the privacy threat].
-
-</details>
-<details>
-<summary> Practice Problem</summary>
-<p>A city is considering hiring a company to run an automated license plate scanning service to cut down
-on parking violations (parking too long in a spot, no-parking zones, etc.). The company is planning to
-have vehicles constantly patrol the streets, transmitting video footage as well as location and time
-information back to their central server, where optical recognition systems will scan for license plate
-numbers, and record where and when cars were parked. The system would also automatically issue parking
-violation tickets when appropriate.
-The company plans to archive all of the data, including the raw video footage,
-in case people try to contest the ticket. All recorded data is also available to the Department of Motor Vehicles.</p>
-
-|  |  |
-|----------|---------|
-| What type of information is shared? |  Vehicle license plate numbers, location and timestamp, video footage |
-| Who is/are the subject of the information? | Vehicles on public roadways, and their owners |
-| Who is the sender of the information? | The vehicle scanning services company |
-| Who are the potential recipients of the information? | <p> Intended: motor vehicle department, law enforcement. Unintended: **???** </p>|
-| What principles govern the collection and transmission of this information? | Drivers implicitly consent by using public roadways, but may not be aware that their vehicle is being scanned. |
-
-<p>Please **list TWO unintended recipients**, and also **how access to the collected and processed data might be designed to minimize transmission to unexpected recipients?**</p>
-</details>
-
-12. <a id="12" href="#12">Identifying Stakeholders in Problem Formulation</a> - **Available:** <DateView id="12" item="skills" />
-
-|  |  |
-| -- | -- |
-| **Meets Expectations** | • Complete stakeholder matrix that lists all relevant stakeholders and at least one relevant interest at stake for each stakeholder<br/> • Answer identifies the specified number of conflicts between stakeholder interests/values (e.g., if the task is to identify 2 values conflicts, the answer identifies 2 values conflicts) |
-| **Approaching Expectations** | • If prompted to provide a complete chart, chart fails to identify relevant stakeholders OR fails to identify their relevant interests/values<br/> • Chart does not identify relevant interests<br/> • Identifies some, but fewer than specified number of conflicts between stakeholder interests/values (e.g., if the task is to identify 2 values conflicts, the answer identifies 1 values conflict) |
-
-<details>
-    <summary>Examples</summary>
-    <p>**Sample question**: A university has a cafeteria and collects information about students' dietary restrictions, which may be due to students' health requirements or strongly-held beliefs. Below is a stakeholder matrix:</p>
-
-| Stakeholder | Interest/Value |
-| -- | -- |
-| University budget managers |  |
-| Vegetarians |  |
-|  |  |
-
-<p>FIRST: Complete the stakeholder matrix for cafeteria system design by identifying, and filling in, interests/values that correspond to the listed stakeholders, and, in the third case, by supplying both the stakeholder and the listed interest/value. SECOND: Explain in one or two sentences which (if any) stakeholder interests/values can come into conflict.</p>
-
-<p>**Answer meeting expectations**</p>
-
-| Stakeholder | Interest/Value |
-| -- | -- |
-| University budget managers | minimizing food waste |
-| Vegetarians | having healthy and tasty food options |
-| Meat eaters | having non-vegetarian food options |
-
-<p>The interests of vegetarians and meat eaters could come into conflict because each group wants multiple options of their preferred food type, but the cafeteria can only offer a limited number of options.</p>
-
-<p>**Answer approaching expectations** (incomplete chart, incorrect conflict)</p>
-
-| Stakeholder | Interest/Value |
-| -- | -- |
-| University budget managers | minimizing food waste |
-| Vegetarians | having soda |
-|  |  |
-
-<p>The interests of budget managers and vegetarians could come into conflict if they like the tastes of different types of soda.</p>
-
-</details>
-<details>
- <summary>Practice Problems</summary>
- <p>A rideshare company, Ryde, is developing an AI-powered rider usage prediction system. The system will analyze existing rideshare patterns and proactively adjust fares, increasing charges for customers based on predicted demand. Below is a stakeholder-value matrix.</p>
-
-| Stakeholder | Interest/Value |
-|-------------|---------------|
-| Customers on Ryde | |
-| Drivers on Ryde | |
-| Stakeholder 3 | Revenue Generation |
-
-<p>FIRST: Complete the stakeholder matrix for AI content moderation design by identifying, and filling in, unique values/interests for the stakeholders listed, and, in the third case, by supplying the stakeholder for the value/interest.</p>
-
-<p>SECOND: Explain in one or two sentences which (if any) stakeholder interests/values can **come into conflict**.</p>
-
-</details>
-
+---
 
 ## Skill Introduction
 
 Skills will be introduced in certain weeks (and may be re-inforced in later
-weeks), via class, practice, labs, and HW. Each of these will be marked with what skill is being introduced or reinforced by the material.
+weeks), via class, practice, and HW. Each of these will be marked with what skill is being introduced or reinforced by the material.
 
 ## Skill Assessment
 
-Assessment of skills can be done at many different opportunities.
+Each skill is first assessed in a quiz during class (see the [Calendar](/#schedule):
+Quiz 1, Quiz 2, and Quiz 3). After a quiz, its skills can be re-attempted on a
+computer at the testing facility, at a time you book yourself whenever it is
+open, for the two weeks that follow; the [Calendar](/#schedule) shows the skills
+you can take on any given day.
 
-### Assessment Hours
-
-Every week, there will be several hours held by instructors, course
-coordinators, or graduate TAs, for the purpose of taking
-assessments. The skills assessable at these hours are those that were introduced
-the previous several weeks -- see the [Calendar](/#schedule) to see what skill is
-assessable in any given day via this mechanism.
-
-This is intended to allow you several attempts at the skill after the content is
-introduced, but require you to keep up with the material -- all assessments
-cannot be deferred to the end of the semester, since only the last few skills
-can be attempted at the end of the semester.
-
-### Skill Days (in Class)
-
-Several class days will be dedicated to skill assessments. These will function identically to the Assessment Hours, except that they are during classtime, in your normal classroom. Instructors will bring a set of assessments -- students are able to
-attempt any of those available (likely, due to time, a couple of them). The assessments available will be the same as what are available during assessment hours on the day that the class occurs.
+This is intended to allow you several attempts at the skill after it is
+introduced, but require you to keep up with the material -- assessments cannot be
+deferred to the end of the semester, since only the last few skills can be
+attempted at the end of the semester.
 
 ## End of Semester Re-attempts
 
-While most skill assessments must take place during the schedule below, each student may re-attempt 3 distinct skills (one attempt per skill); such re-attempts can be scheduled during our final exam period, on the [dates in the schedule](/#schedule). (Note: there is no final exam, we will only use this time for the re-attempts.) They must contact the course coordinator (Kayla McLaughlin, k.mclaughlin@northeastern.edu) in order to do schedule these. These late semester retakes can be done regardless of how many attempts of a given skill the student has made previously.
+While most skill assessments must take place during the schedule below, each student may re-attempt 2 distinct skills (one attempt per skill); such re-attempts can be scheduled during finals period. (Note: there is no final exam, we will only use this time for the re-attempts.) They must contact the course coordinator (Amy Gately, a.gately@northeastern.edu) in order to do schedule these. These late semester retakes can be done regardless of how many attempts of a given skill the student has made previously.
