@@ -148,6 +148,23 @@ export default function SkillCalendar({ data }: { data: CalendarMonth[] }) {
   color: var(--ifm-color-emphasis-600);
   font-weight: normal;
 }
+.quiz-day {
+  background-color: color-mix(in srgb, var(--ifm-color-primary) 14%, var(--ifm-background-color));
+  box-shadow: inset 0 0 0 2px var(--ifm-color-primary);
+}
+.day-quiz {
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+[data-theme='dark'] .day-quiz {
+  color: #000;
+}
 .day-oh {
   font-size: 10px;
   line-height: 1.2;
@@ -399,7 +416,7 @@ ${SKILL_COLORS.map((color, skill) => `.skill-${skill} { background-color: ${colo
                       return (
                         <td
                           key={dayIdx}
-                          className={day.isHoliday ? 'holiday' : ''}
+                          className={day.isHoliday ? 'holiday' : day.quiz ? 'quiz-day' : ''}
                           data-date={day.date}
                         >
                           <div className="calendar-day">
@@ -409,6 +426,7 @@ ${SKILL_COLORS.map((color, skill) => `.skill-${skill} { background-color: ${colo
                                 {day.holidayName || 'Holiday'}
                               </span>
                             )}
+                            {day.quiz && <div className="day-quiz">{day.quiz}</div>}
                             {day.note && <span className="day-holiday-name">{day.note}</span>}
                             <div className="day-items">
                               {day.homework && (

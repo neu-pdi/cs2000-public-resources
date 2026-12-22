@@ -7,6 +7,7 @@ hide_table_of_contents: true
 
 import DateView from '@site/src/components/DateView/DateView';
 
+<Unreviewed />
 
 # Skills
 
@@ -14,13 +15,12 @@ This course will teach the following skills, assessment of which will
 form the primary source of final grades.
 
 Each skill will be assessed as "Doesn't meet expectations", "Approaching
-expectations", and "Meets expectations" (our grading platform, Pawtograder, only supports numbers, so these show up as 0, 1, and 2), and students may attempt any skill
-assessment at least four times with the best result being used for their grade.
+expectations", and "Meets expectations" (our grading platform, Pawtograder, only supports numbers, so these show up as 0, 1, and 2), and the best result is used for your grade.
 
-Skills are assessed on a computer at the testing facility: book a time
-yourself, whenever it is open, on a day the skill is available. Each skill's
-dates are under its name below, and the [schedule](/#schedule) shows them as
-colored stripes.
+Each skill is first assessed in a quiz during class. After a quiz, its skills can be
+re-attempted on a computer at the testing facility: book a time yourself, whenever it is
+open, on a day the skill is available. Each skill's dates are under its name below, and the
+[schedule](/#schedule) shows them as colored stripes.
 
 ## <SkillBadge skill={0} /> Design Function Signatures, Docs, Tests {#0}
 
@@ -212,7 +212,7 @@ in case people try to contest the ticket. All recorded data is also available to
 <p>Please **list TWO unintended recipients**, and also **how access to the collected and processed data might be designed to minimize transmission to unexpected recipients?**</p>
 </details>
 
-**More practice:** the Practice sections of [Class 6](/class/6#practice), [Class 10](/class/10#practice), [Class 12](/class/12#practice), [Class 16](/class/16#practice); and [Lab 4](/lab/4).
+**More practice:** the Practice sections of [Class 6](/class/6#practice), [Class 10](/class/10#practice), [Class 12](/class/12#practice), [Class 15](/class/15#practice); and [Lab 4](/lab/4).
 
 ---
 
@@ -478,7 +478,7 @@ def test_list_of_squares_of_negatives_and_zero():
    <p>Design a function <code>all_increasing</code> that takes a list of numbers, and returns <code>True</code> if each number is greater than the preceding number, <code>False</code> otherwise. It should return <code>True</code> for the empty list. You must use a <code>for</code> loop, rather than a built in list function or recursion.</p>
 </details> 
 
-**More practice:** the Practice sections of [Class 16](/class/16#practice), [Class 17](/class/17#practice); and [Lab 3](/lab/3).
+**More practice:** the Practice sections of [Class 15](/class/15#practice), [Class 16](/class/16#practice); and [Lab 3](/lab/3).
 
 ---
 
@@ -567,7 +567,7 @@ def test_is_strong():
     <p>Design a data definition for Book that can be either rating with title, stars, and number of reviews, or sales ranking with title and position. Then, write a function <code>is_popular</code> that returns <code>True</code> if the book is a rating with at least 500 reviews, or a sales ranking with position less than 500.</p>
 </details>
 
-**More practice:** the Practice sections of [Class 18](/class/18#practice), [Class 19](/class/19#practice); and [Lab 4](/lab/4).
+**More practice:** the Practice sections of [Class 17](/class/17#practice), [Class 18](/class/18#practice); and [Lab 4](/lab/4).
 
 ---
 
@@ -630,7 +630,7 @@ def test_make_positive():
     <p>Using recursion, design a function <code>build_string</code> that takes a list of strings and returns a single large string containing the original strings concatenated together in order.</p>
 </details>
 
-**More practice:** the Practice sections of [Class 20](/class/20#practice), [Class 21](/class/21#practice); and [Lab 4](/lab/4).
+**More practice:** the Practice sections of [Class 19](/class/19#practice), [Class 20](/class/20#practice); and [Lab 4](/lab/4).
 
 ---
 
@@ -700,7 +700,7 @@ def test_count_internal_nodes_of_a_leaf():
 
 </details>
 
-**More practice:** the Practice sections of [Class 23](/class/23#practice), [Class 24](/class/24#practice); and [Lab 5](/lab/5).
+**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 23](/class/23#practice); and [Lab 5](/lab/5).
 
 ---
 
@@ -804,7 +804,7 @@ def test_count_matching():
 
 </details>
 
-**More practice:** the Practice sections of [Class 22](/class/22#practice), [Class 25](/class/25#practice), [Class 26](/class/26#practice); and [Lab 6](/lab/6).
+**More practice:** the Practice sections of [Class 21](/class/21#practice), [Class 24](/class/24#practice), [Class 25](/class/25#practice); and [Lab 6](/lab/6).
 
 ---
 
@@ -916,7 +916,7 @@ print("Global value:", value)
 ```
 </details>
 
-**More practice:** the Practice sections of [Class 27](/class/27#practice), [Class 28](/class/28#practice).
+**More practice:** the Practice sections of [Class 26](/class/26#practice), [Class 27](/class/27#practice).
 
 ---
 
@@ -1043,7 +1043,7 @@ print("Same object?", my_book is updated_book)
 </details>
     
 
-**More practice:** the Practice sections of [Class 29](/class/29#practice), [Class 30](/class/30#practice).
+**More practice:** the Practice sections of [Class 28](/class/28#practice), [Class 29](/class/29#practice).
 
 ---
 
@@ -1054,15 +1054,16 @@ weeks), via class, practice, and HW. Each of these will be marked with what skil
 
 ## Skill Assessment
 
-Skill assessments are taken on a computer at the testing facility, at a time you
-book yourself whenever it is open. The skills you can take are those introduced
-in the previous several weeks -- see the [Calendar](/#schedule) for the skills
+Each skill is first assessed in a quiz during class (see the [Calendar](/#schedule):
+Quiz 1, Quiz 2, and Quiz 3). After a quiz, its skills can be re-attempted on a
+computer at the testing facility, at a time you book yourself whenever it is
+open, for the two weeks that follow; the [Calendar](/#schedule) shows the skills
 you can take on any given day.
 
-This is intended to allow you several attempts at the skill after the content is
-introduced, but require you to keep up with the material -- all assessments
-cannot be deferred to the end of the semester, since only the last few skills
-can be attempted at the end of the semester.
+This is intended to allow you several attempts at the skill after it is
+introduced, but require you to keep up with the material -- assessments cannot be
+deferred to the end of the semester, since only the last few skills can be
+attempted at the end of the semester.
 
 ## End of Semester Re-attempts
 

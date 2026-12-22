@@ -7,7 +7,7 @@ class page links to with an `#examplar` line:
 | --- | --- | --- |
 | `class5-choose-hat/` | `static/examplar/class5-choose-hat.json` | Class 5 |
 | `class10-apply-discounts/` | `static/examplar/class10-apply-discounts.json` | Class 10 |
-| `class22-has-blueberry/` | `static/examplar/class22-has-blueberry.json` | Class 22 |
+| `class22-has-blueberry/` | `static/examplar/class22-has-blueberry.json` | Class 21 |
 
 The pages link to the copy on the `python` branch on GitHub, so a bundle only
 works from the notes once it is pushed there.
@@ -15,7 +15,7 @@ works from the notes once it is pushed there.
 These sources are public, since this repository is. That's only fine because
 each function's solution is already in the notes. Keep the sources of other
 bundles in the staff repository. The labs' bundles, and the bundle for Class
-30's Practice, are built from there, and only the built bundles
+29's Practice, are built from there, and only the built bundles
 (`static/examplar/lab*.json` and `class30-tools.json`, bytecode) are here.
 
 ## Layout

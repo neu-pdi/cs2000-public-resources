@@ -4,6 +4,7 @@ description: Syllabus
 hide_table_of_contents: true
 ---
 
+<Unreviewed />
 
 ## Course Description
 
@@ -13,9 +14,9 @@ Introduces computer science and data science to students with no prior programmi
 
 There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of 13 **skills**, assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
 
-There are [13 **skills**](/syllabus#skills), which have repeatable assessments (taken without notes or other devices on a computer at the testing facility), and form the primary grading for the class. 
+There are [13 **skills**](/syllabus#skills), which form the primary grading for the class: each is assessed in a quiz during class, then may be re-attempted, without notes or other devices, at the testing facility. 
 
-There are no formal quizzes or exams in this class, though the skill assessments are similar in form to quizzes; unlike traditional quizzes, skill assessments allow you to be assessed somewhat at your own pace, and repeat as you need.
+The quizzes are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the testing facility for the two weeks that follow, so you can be assessed somewhat at your own pace, and repeat up to 4 times.
 
 #### Classes
 
@@ -75,13 +76,13 @@ There are online office hours provided via one-on-one video chat on [Discord](#c
 
 ### Attendance
 
-Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 28 of the 35 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
+Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 26 of the 33 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
 
 If you're sick, please stay home and take care of yourself! That's why we allow you to miss a few classes. If you need to stay home and miss class, no need to notify us in advance (same if you are taking a Wellness Day). You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
 ### Skills
 
-The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each student will have at least 4 opportunities to reach "meets expectations" on each skill. Beyond the regular 4 opportunities which occur during the semester, as the topics are covered, student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
+The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
 
 - <SkillBadge skill={0} link /> Design Function Signatures, Docs, Tests
 - <SkillBadge skill={1} link /> Implement Basic Functions
@@ -97,7 +98,7 @@ The course will teach the following 13 skills, grading of which will be performe
 - <SkillBadge skill={11} link /> Variable Scope
 - <SkillBadge skill={12} link /> Aliasing & Mutation
 
-Assessments are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
+Each skill is first assessed in a quiz during class. Re-attempts are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
 
 ### Assignment Crits {#assignment-crits}
 
@@ -113,7 +114,7 @@ Note that Assignment Crits count as presentations, and thus cannot be excused wi
 
 Working with others is a fundamentally important skill, and one of the best ways to learn is to work or supervised by someone who is more experienced than you. As a result, over the course of the semester you will have **three 1hr pair programming sessions with a TA**. These will be scheduled in the first, middle, and last third of the class, beginning a few weeks into the semester. You will have the opportunity to pick a time that is convenient to you, and will work with whomever of the TAs is available at the selected time. You can sign up on your own, or, if you'd like, together with a classmate: two students and one TA. If you want to work with another student, it is up to you to find a time that works for both of you.
 
-The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start at least a week after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on your participation in the process — working together, coming up with ideas, demonstrating familiarity with the course material, etc. 
+The sessions will take place in rooms with several TAs and their students, and each session is given a problem that is new to everyone in it, from a pool of problems for that session. Each session covers several skills, shown beside it in the [calendar](/#schedule), and its weeks start after those skills are open for assessment, so that you can attempt them first; its problems use only material from before its first week. Only one computer is open: the student is the driver/pilot, whereas the TA serves as the copilot, helping to brainstorm, point out typos, etc. If you signed up with a classmate, you take turns: one of you drives while the other is a copilot alongside the TA, and you switch roles at each part of the problem. While the problems are intended to take roughly an hour to complete, grading of these sessions is not based on functional completeness of the solution, but rather, based on your participation in the process — working together, coming up with ideas, demonstrating familiarity with the course material, etc. 
 
 Each problem starts with a short warm-up: one small function, designed with the [Design Recipe](/class/recipe). Based on how it goes, the TA chooses one of two paths for the rest of the session: one that starts from partly written code, which you read, finish, fix, and change, or one where you design each function from its description. Either path can earn full credit, since the session is just about participation.
 
@@ -132,15 +133,15 @@ The three skill columns (Meets, Approaching, Not approaching) count out of the 1
 | **B+** | 9+    | 4 or fewer  | 0               | 70% or better           | 55% or better           |
 | **B**  | 9+    | 4 or fewer  | 0               | 65% or better           | 50% or better           |
 | **B-** | 9+    | 4 or fewer  | 0               | 60% or better           | 40% or better           |
-| **C+** | 7+    | 5 or fewer  | 1 or fewer      | 55% or better           | 30% or better           |
-| **C**  | 7+    | 5 or fewer  | 1 or fewer      | 50% or better           | 25% or better           |
-| **C-** | 7+    | 5 or fewer  | 1 or fewer      | 45% or better           | 20% or better           |
+| **C+** | 7+    |             | 1 or fewer      | 55% or better           | 30% or better           |
+| **C**  | 7+    |             | 1 or fewer      | 50% or better           | 25% or better           |
+| **C-** | 7+    |             | 1 or fewer      | 45% or better           | 20% or better           |
 | **D+** |       |             | 5 or fewer      | 40% or better           | any                     |
 | **D**  |       |             | 5 or fewer      | 35% or better           | any                     |
 | **D-** |       |             | 5 or fewer      | any                     | any                     |
 
 
-**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 28 of the 35 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
+**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 26 of the 33 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
 
 **Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**; an **A** stays an **A**.
 

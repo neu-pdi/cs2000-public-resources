@@ -9,7 +9,7 @@ description: Frequently Asked Questions
 
 ## Skills
 ### Can I retake a skill?
-You can retake a given skill up to 4 times during the semester (plus possibly an extra during our final), *as long as the skill is still available*! We encourage you to take a skill as many times as you feel would be helpful, and we won't penalize you for taking a skill more than once.
+You can retake a given skill up to 4 times during the semester (plus possibly an extra during our final), *as long as the skill is still available*! We encourage you to take a skill multiple times if you feel it would be helpful, and we won't penalize you for taking a skill more than once.
 
 ### Can I retake a skill after it is no longer available?
 During finals period, you can retake up to 2 distinct skills (only one attempt _per skill_).

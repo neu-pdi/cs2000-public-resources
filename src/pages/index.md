@@ -19,6 +19,6 @@ Dates are for Spring 2027, Boston campus; they will differ for other semesters o
 
 Lectures meet **Monday, Wednesday, and Thursday**. Labs meet **Friday**. Homework is due at its **crit**, in lab every other Friday.
 
-**Colored stripes** at the bottom of each day indicate which skills can be taken at the [testing facility](/skills#skill-assessment) that day. Past days are faded.
+**Colored stripes** at the bottom of each day indicate which skills can be taken at the [testing facility](/skills#skill-assessment) that day. Past days are faded. **Quiz days** are highlighted; a quiz is taken in class, and covers the skills it lists.
 
 <SkillCalendar data={calendarData} />
