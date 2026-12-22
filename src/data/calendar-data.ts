@@ -1,73 +1,145 @@
-export interface CalendarMonth {
-  month: string;
-  year: number;
-  weeks: CalendarWeek[];
-};
+/**
+ * A calendar date written as 'YYYY-MM-DD'
+ */
+export type IsoDate = `${number}-${number}-${number}`;
 
-export interface CalendarWeek {
-  label: string;
-  topic: string;
-  /**
-   * Which of the three pair programming sessions with a TA students book this week, if any.
-   * The calendar shows the skills it covers, from {@link pairingSkills}, beside it.
-   */
-  pairing?: number;
-  days: CalendarDay[];
-};
+/**
+ * Parses an {@link IsoDate} as local midnight
+ *
+ * @param date The date to parse
+ * @returns The date at local midnight
+ *
+ * @author Logan Gill
+ */
+export function parseIsoDate(date: IsoDate): Date {
+    return new Date(`${date}T00:00:00`);
+}
 
-export interface CalendarDay {
-  date: string;
-  isHoliday?: boolean;
-  holidayName?: string;
-  /**
-   * A short note shown on the day, such as "No Lab". Unlike a holiday, it changes nothing
-   * else: the day keeps its office hours and any skills open on it.
-   */
-  note?: string;
-  /**
-   * The quiz given in class on this day, if any. It assesses the skills in the day's
-   * `skills`, the day they first become available.
-   */
-  quiz?: string;
-  lectures?: Lecture[];
-  /**
-   * Lectures that might be given on other days, listed on this one, such as the bonus
-   * lectures each section chooses from at the end. They are shown like lectures, but give
-   * no class page a date, and never count as the current class.
-   */
-  possibleLectures?: Lecture[];
-  lab?: Lab;
-  /**
-   * The homework presented at this day's crit lab, which is its deadline. Its label names the
-   * lab ("Lab: Crit on HW 1"), so the day has no `lab` of its own.
-   */
-  homework?: Homework;
-  /**
-   * Set on days that online (Discord) office hours run. The times themselves are not
-   * stored here -- they are read per weekday from the scheduling sheet at runtime (see
-   * src/data/online-office-hours.ts), so this only records *which* days hold them, and
-   * therefore which are skipped for holidays and the finals period.
-   */
-  onlineOH?: boolean;
-  skills?: Skill[];
-};
+export interface CalendarInfo {
+    startDate: IsoDate;
+    endDate: IsoDate;
+    topics: TopicInfo[];
+    lectures: LectureInfo[];
+    quizzes: QuizInfo[];
+    possibleLectures: PossibleLectureInfo[];
+    homework: HomeworkInfo[];
+    labs: LabInfo[];
+    skills: SkillInfo[];
+    holidays: HolidayInfo[];
+    officeHours: OfficeHourInfo[];
+}
 
-export interface Lecture {
-  label: string;
-  href: string;
-};
+export interface TopicInfo {
+    /** 1-based week number, counted from CalendarInfo.startDate */
+    week: number;
+    /** Last week this topic covers (inclusive). Defaults to `week` (one week) */
+    endWeek?: number;
+    /** Defaults to 'Week N' (or 'Weeks N–M') */
+    label?: string;
+    topic: string;
+    /**
+     * Which of the three pair programming sessions with a TA students book this week, if any.
+     * The calendar shows the skills it covers, from {@link pairingSkills}, beside it.
+     */
+    pairing?: number;
+}
 
-export interface Lab {
-  label: string;
-  /** A practice lab's page. The lab that introduces crits has none. */
-  href?: string;
-  note?: string;
-};
+export interface LectureInfo {
+    label?: string;
+    number: number;
+    date: IsoDate;
+    href?: string;
+}
 
-export interface Homework {
-  label: string;
-  href: string;
-};
+/**
+ * The quiz given in class on a day, if any. It assesses the skills that open on it.
+ */
+export interface QuizInfo {
+    label: string;
+    date: IsoDate;
+}
+
+/**
+ * A bonus lecture a section may give, listed on the calendar on `date` without a date of
+ * its own. It gives no class page a date, and never counts as the current class.
+ */
+export interface PossibleLectureInfo {
+    label: string;
+    href: string;
+    date: IsoDate;
+}
+
+export interface HomeworkInfo {
+    label?: string;
+    number: number;
+    dueDate: IsoDate;
+    href?: string;
+}
+
+export interface LabInfo {
+    label: string;
+    date: IsoDate;
+    /** A practice lab's page. The lab that introduces crits has none. */
+    href?: string;
+    note?: string;
+}
+
+export interface SkillInfo {
+    number: number;
+    startDate: IsoDate;
+    endDate: IsoDate;
+}
+
+/**
+ * - 'no-class': a day off (e.g. Patriots' Day), and is skipped when computing skill ranges
+ *   and office hours
+ * - 'note': an annotation on an otherwise normal day (e.g. "Possible lectures this week:"),
+ *   and is shown on the calendar but does not affect the schedule
+ */
+export type HolidayKind = 'no-class' | 'note';
+
+export interface HolidayInfo {
+    label: string;
+    /** Defaults to 'no-class' */
+    kind?: HolidayKind;
+    /**
+     * Only applies to 'no-class' holidays. When true, skills are still available (and shown)
+     * on these days, so they count toward skill ranges. Defaults to false
+     */
+    skillsAvailable?: boolean;
+    startDate: IsoDate;
+    endDate?: IsoDate;
+}
+
+export type OfficeHourInfo = WeeklyOfficeHours | DateOfficeHours;
+export type Weekday = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
+export type OfficeHourType = 'online' | 'in-person' | 'both';
+
+export interface WeeklyOfficeHours {
+    kind: 'weekly';
+    weekdays: Weekday[];
+    startDate: IsoDate;
+    endDate: IsoDate;
+    skipDates?: IsoDate[]; // no-class holidays are skipped automatically
+    times?: OfficeHourTime[];
+}
+
+export interface DateOfficeHours {
+    kind: 'date';
+    date: IsoDate; // replaces any weekly hours on this date
+    times?: OfficeHourTime[];
+}
+
+/**
+ * A time of day written as 'HH:MM' in 24-hour Eastern time (e.g. '19:00')
+ */
+export type IsoTime = `${number}:${number}`;
+
+export interface OfficeHourTime {
+    startTime: IsoTime;
+    endTime: IsoTime;
+    type?: OfficeHourType;
+}
 
 export type Skill = number;
 
@@ -83,266 +155,116 @@ export const pairingSkills: Record<number, Skill[]> = {
   3: [8, 9],
 };
 
-/**
- * Calendar data: each week.days is [Sun, Mon, Tue, Wed, Thu, Fri, Sat]. A {@link CalendarDay} may include: 
- * - {@link Lecture}
- * - {@link Lab}
- * - {@link Homework}
- * - {@link Skill}
- * - quiz,
- * - onlineOH,
- * - isHoliday,
- * - holidayName,
- * - note.
- */
-export const calendarData: CalendarMonth[] = [
-  {
-    month: 'January',
-    year: 2027,
-    weeks: [
-      {
-        label: 'Week 1',
-        topic:
-          'Programming with Numbers, strings, images: IDE, interactions, operations on standard values',
-        days: [
-          { date: '2027-01-10' },
-          { date: '2027-01-11' },
-          { date: '2027-01-12' },
-          { date: '2027-01-13', onlineOH: true, lectures: [{ label: 'Class 1', href: '/class/1' }] },
-          { date: '2027-01-14', onlineOH: true, lectures: [{ label: 'Class 2', href: '/class/2' }] },
-          { date: '2027-01-15', onlineOH: true, lab: { label: 'Lab 0: Python Setup', href: '/lab/0' } },
-          { date: '2027-01-16' },
-        ],
-      },
-      {
-        label: 'Week 2',
-        topic: 'Definitions & functions: signatures, docstrings',
-        days: [
-          { date: '2027-01-17' },
-          { date: '2027-01-18', isHoliday: true, holidayName: 'MLK Day' },
-          { date: '2027-01-19', onlineOH: true },
-          { date: '2027-01-20', onlineOH: true, lectures: [{ label: 'Class 3', href: '/class/3' }] },
-          { date: '2027-01-21', onlineOH: true, lectures: [{ label: 'Class 4', href: '/class/4' }] },
-          { date: '2027-01-22', onlineOH: true, lab: { label: 'Lab: Intro to Crits' } },
-          { date: '2027-01-23' },
-        ],
-      },
-      {
-        label: 'Week 3',
-        topic: 'Conditionals & tests; ethics; intro to tables: constructing, importing, extracting',
-        days: [
-          { date: '2027-01-24' },
-          { date: '2027-01-25', onlineOH: true, lectures: [{ label: 'Class 5', href: '/class/5' }] },
-          { date: '2027-01-26', onlineOH: true },
-          { date: '2027-01-27', onlineOH: true, lectures: [{ label: 'Class 6', href: '/class/6' }] },
-          { date: '2027-01-28', onlineOH: true, lectures: [{ label: 'Class 7', href: '/class/7' }] },
-          { date: '2027-01-29', onlineOH: true, lab: { label: 'Lab 1: Functions', href: '/lab/1' } },
-          { date: '2027-01-30' },
-        ],
-      },
-      {
-        label: 'Week 4',
-        topic: 'Quiz 1; more on tables: filtering, transforming, tests',
-        days: [
-          { date: '2027-01-31' },
-          { date: '2027-02-01', onlineOH: true, quiz: 'Quiz 1', skills: [0, 1, 2, 3, 4] },
-          { date: '2027-02-02', onlineOH: true, skills: [0, 1, 2, 3, 4] },
-          { date: '2027-02-03', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 8', href: '/class/8' }] },
-          { date: '2027-02-04', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 9', href: '/class/9' }] },
-          { date: '2027-02-05', onlineOH: true, skills: [0, 1, 2, 3, 4], homework: { label: 'Lab: Crit on HW 1', href: '/homework/1' } },
-          { date: '2027-02-06' },
-        ],
-      },
+export const calendarData: CalendarInfo = {
+    startDate: '2027-01-10',
+    endDate: '2027-05-01',
+    topics: [
+        { week: 1, topic: 'Programming with Numbers, strings, images: IDE, interactions, operations on standard values' },
+        { week: 2, topic: 'Definitions & functions: signatures, docstrings' },
+        { week: 3, topic: 'Conditionals & tests; ethics; intro to tables: constructing, importing, extracting' },
+        { week: 4, topic: 'Quiz 1; more on tables: filtering, transforming, tests' },
+        { week: 5, pairing: 1, topic: 'Privacy analysis; cleaning data; task planning, visualization & summaries' },
+        { week: 6, pairing: 1, topic: 'Operating on lists: statistics, map & filter; reactors' },
+        { week: 7, pairing: 1, topic: 'Loops & variables that change; structured data' },
+        { week: 8, topic: 'Conditional data; self-referential data; lists by the recipe' },
+        { week: 9, label: 'Spring Break', topic: 'No classes' },
+        { week: 10, label: 'Week 9', topic: 'Quiz 2; polymorphism; trees' },
+        { week: 11, label: 'Week 10', pairing: 2, topic: 'More trees; designing abstractions; abstractions from templates' },
+        { week: 12, label: 'Week 11', pairing: 2, topic: 'Testing with variables; scope; mutable data' },
+        { week: 13, label: 'Week 12', pairing: 2, topic: 'Quiz 3; aliasing & the heap; accumulators in recursion' },
+        { week: 14, label: 'Week 13', pairing: 3, topic: 'Accumulators on trees; generative recursion; sorting' },
+        { week: 15, label: 'Week 14', pairing: 3, topic: 'Catch up, bonus content, etc. Depends on section / instructor.' },
+        { week: 16, label: 'Week 15', topic: 'Finals Period' },
     ],
-  },
-  {
-    month: 'February',
-    year: 2027,
-    weeks: [
-      {
-        label: 'Week 5',
-        pairing: 1,
-        topic: 'Privacy analysis; cleaning data; task planning, visualization & summaries',
-        days: [
-          { date: '2027-02-07' },
-          { date: '2027-02-08', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 10', href: '/class/10' }] },
-          { date: '2027-02-09', onlineOH: true, skills: [0, 1, 2, 3, 4] },
-          { date: '2027-02-10', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 11', href: '/class/11' }] },
-          { date: '2027-02-11', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 12', href: '/class/12' }] },
-          { date: '2027-02-12', onlineOH: true, skills: [0, 1, 2, 3, 4], lab: { label: 'Lab 2: Tables', href: '/lab/2' } },
-          { date: '2027-02-13' },
-        ],
-      },
-      {
-        label: 'Week 6',
-        pairing: 1,
-        topic: 'Operating on lists: statistics, map & filter; reactors',
-        days: [
-          { date: '2027-02-14' },
-          { date: '2027-02-15', isHoliday: true, holidayName: 'Presidents Day' },
-          { date: '2027-02-16', onlineOH: true, skills: [0, 1, 2, 3, 4] },
-          { date: '2027-02-17', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 13', href: '/class/13' }] },
-          { date: '2027-02-18', onlineOH: true, skills: [0, 1, 2, 3, 4], lectures: [{ label: 'Class 14', href: '/class/14' }] },
-          { date: '2027-02-19', onlineOH: true, homework: { label: 'Lab: Crit on HW 2', href: '/homework/2' } },
-          { date: '2027-02-20' },
-        ],
-      },
-      {
-        label: 'Week 7',
-        pairing: 1,
-        topic: 'Loops & variables that change; structured data',
-        days: [
-          { date: '2027-02-21' },
-          { date: '2027-02-22', onlineOH: true, lectures: [{ label: 'Class 15', href: '/class/15' }] },
-          { date: '2027-02-23', onlineOH: true },
-          { date: '2027-02-24', onlineOH: true, lectures: [{ label: 'Class 16', href: '/class/16' }] },
-          { date: '2027-02-25', onlineOH: true, lectures: [{ label: 'Class 17', href: '/class/17' }] },
-          { date: '2027-02-26', onlineOH: true, lab: { label: 'Lab 3: Lists', href: '/lab/3' } },
-          { date: '2027-02-27' },
-        ],
-      },
-      {
-        label: 'Week 8',
-        topic: 'Conditional data; self-referential data; lists by the recipe',
-        days: [
-          { date: '2027-02-28' },
-          { date: '2027-03-01', onlineOH: true, lectures: [{ label: 'Class 18', href: '/class/18' }] },
-          { date: '2027-03-02', onlineOH: true },
-          { date: '2027-03-03', onlineOH: true, lectures: [{ label: 'Class 19', href: '/class/19' }] },
-          { date: '2027-03-04', onlineOH: true, lectures: [{ label: 'Class 20', href: '/class/20' }] },
-          { date: '2027-03-05', onlineOH: true, homework: { label: 'Lab: Crit on HW 3', href: '/homework/3' } },
-          { date: '2027-03-06' },
-        ],
-      },
+    lectures: [
+        { number: 1, date: '2027-01-13' },
+        { number: 2, date: '2027-01-14' },
+        { number: 3, date: '2027-01-20' },
+        { number: 4, date: '2027-01-21' },
+        { number: 5, date: '2027-01-25' },
+        { number: 6, date: '2027-01-27' },
+        { number: 7, date: '2027-01-28' },
+        { number: 8, date: '2027-02-03' },
+        { number: 9, date: '2027-02-04' },
+        { number: 10, date: '2027-02-08' },
+        { number: 11, date: '2027-02-10' },
+        { number: 12, date: '2027-02-11' },
+        { number: 13, date: '2027-02-17' },
+        { number: 14, date: '2027-02-18' },
+        { number: 15, date: '2027-02-22' },
+        { number: 16, date: '2027-02-24' },
+        { number: 17, date: '2027-02-25' },
+        { number: 18, date: '2027-03-01' },
+        { number: 19, date: '2027-03-03' },
+        { number: 20, date: '2027-03-04' },
+        { number: 21, date: '2027-03-17' },
+        { number: 22, date: '2027-03-18' },
+        { number: 23, date: '2027-03-22' },
+        { number: 24, date: '2027-03-24' },
+        { number: 25, date: '2027-03-25' },
+        { number: 26, date: '2027-03-29' },
+        { number: 27, date: '2027-03-31' },
+        { number: 28, date: '2027-04-01' },
+        { number: 29, date: '2027-04-05' },
+        { number: 30, date: '2027-04-08' },
+        { number: 31, date: '2027-04-12' },
+        { number: 32, date: '2027-04-14' },
+        { number: 33, date: '2027-04-15' },
     ],
-  },
-  {
-    month: 'March',
-    year: 2027,
-    weeks: [
-      {
-        label: 'Spring Break',
-        topic: 'No classes',
-        days: [
-          { date: '2027-03-07' },
-          { date: '2027-03-08', isHoliday: true, holidayName: 'Spring Break' },
-          { date: '2027-03-09', isHoliday: true, holidayName: 'Spring Break' },
-          { date: '2027-03-10', isHoliday: true, holidayName: 'Spring Break' },
-          { date: '2027-03-11', isHoliday: true, holidayName: 'Spring Break' },
-          { date: '2027-03-12', isHoliday: true, holidayName: 'Spring Break' },
-          { date: '2027-03-13' },
-        ],
-      },
-      {
-        label: 'Week 9',
-        topic: 'Quiz 2; polymorphism; trees',
-        days: [
-          { date: '2027-03-14' },
-          { date: '2027-03-15', onlineOH: true, quiz: 'Quiz 2', skills: [5, 6, 7, 8] },
-          { date: '2027-03-16', onlineOH: true, skills: [5, 6, 7, 8] },
-          { date: '2027-03-17', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 21', href: '/class/21' }] },
-          { date: '2027-03-18', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 22', href: '/class/22' }] },
-          { date: '2027-03-19', onlineOH: true, skills: [5, 6, 7, 8], lab: { label: 'Lab 4: Conditional Data', href: '/lab/4' } },
-          { date: '2027-03-20' },
-        ],
-      },
-      {
-        label: 'Week 10',
-        pairing: 2,
-        topic: 'More trees; designing abstractions; abstractions from templates',
-        days: [
-          { date: '2027-03-21' },
-          { date: '2027-03-22', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 23', href: '/class/23' }] },
-          { date: '2027-03-23', onlineOH: true, skills: [5, 6, 7, 8] },
-          { date: '2027-03-24', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 24', href: '/class/24' }] },
-          { date: '2027-03-25', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 25', href: '/class/25' }] },
-          { date: '2027-03-26', onlineOH: true, skills: [5, 6, 7, 8], homework: { label: 'Lab: Crit on HW 4', href: '/homework/4' } },
-          { date: '2027-03-27' },
-        ],
-      },
-      {
-        label: 'Week 11',
-        pairing: 2,
-        topic: 'Testing with variables; scope; mutable data',
-        days: [
-          { date: '2027-03-28' },
-          { date: '2027-03-29', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 26', href: '/class/26' }] },
-          { date: '2027-03-30', onlineOH: true, skills: [5, 6, 7, 8] },
-          { date: '2027-03-31', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 27', href: '/class/27' }] },
-          { date: '2027-04-01', onlineOH: true, skills: [5, 6, 7, 8], lectures: [{ label: 'Class 28', href: '/class/28' }] },
-          { date: '2027-04-02', onlineOH: true, lab: { label: 'Lab 5: Trees', href: '/lab/5' } },
-          { date: '2027-04-03' },
-        ],
-      },
+    quizzes: [
+        { label: 'Quiz 1', date: '2027-02-01' },
+        { label: 'Quiz 2', date: '2027-03-15' },
+        { label: 'Quiz 3', date: '2027-04-07' },
     ],
-  },
-  {
-    month: 'April',
-    year: 2027,
-    weeks: [
-      {
-        label: 'Week 12',
-        pairing: 2,
-        topic: 'Quiz 3; aliasing & the heap; accumulators in recursion',
-        days: [
-          { date: '2027-04-04' },
-          { date: '2027-04-05', onlineOH: true, lectures: [{ label: 'Class 29', href: '/class/29' }] },
-          { date: '2027-04-06', onlineOH: true },
-          { date: '2027-04-07', onlineOH: true, quiz: 'Quiz 3', skills: [9, 10, 11, 12] },
-          { date: '2027-04-08', onlineOH: true, skills: [9, 10, 11, 12], lectures: [{ label: 'Class 30', href: '/class/30' }] },
-          { date: '2027-04-09', onlineOH: true, skills: [9, 10, 11, 12], homework: { label: 'Lab: Crit on HW 5', href: '/homework/5' } },
-          { date: '2027-04-10' },
-        ],
-      },
-      {
-        label: 'Week 13',
-        pairing: 3,
-        topic: 'Accumulators on trees; generative recursion; sorting',
-        days: [
-          { date: '2027-04-11' },
-          { date: '2027-04-12', onlineOH: true, skills: [9, 10, 11, 12], lectures: [{ label: 'Class 31', href: '/class/31' }] },
-          { date: '2027-04-13', onlineOH: true, skills: [9, 10, 11, 12] },
-          { date: '2027-04-14', onlineOH: true, skills: [9, 10, 11, 12], lectures: [{ label: 'Class 32', href: '/class/32' }] },
-          { date: '2027-04-15', onlineOH: true, skills: [9, 10, 11, 12], lectures: [{ label: 'Class 33', href: '/class/33' }] },
-          { date: '2027-04-16', onlineOH: true, skills: [9, 10, 11, 12], lab: { label: 'Lab 6: Accumulators & Abstraction', href: '/lab/6' } },
-          { date: '2027-04-17' },
-        ],
-      },
-      {
-        label: 'Week 14',
-        pairing: 3,
-        topic: 'Catch up, bonus content, etc. Depends on section / instructor.',
-        days: [
-          {
-            date: '2027-04-18',
-            note: 'Possible lectures this week:',
-            possibleLectures: [
-              { label: 'Recommendation Systems', href: '/class/XRecommender' },
-              { label: 'λ Calculus', href: '/class/Xλ' },
-              { label: 'Y Combinator', href: '/class/XλY' },
-            ],
-          },
-          { date: '2027-04-19', isHoliday: true, holidayName: "Patriots' Day" },
-          { date: '2027-04-20', onlineOH: true, skills: [9, 10, 11, 12] },
-          { date: '2027-04-21', note: "A lecture from Sunday's list, or something else", onlineOH: true, skills: [9, 10, 11, 12] },
-          { date: '2027-04-22', note: "A lecture from Sunday's list, or something else", onlineOH: true, skills: [9, 10, 11, 12] },
-          { date: '2027-04-23', onlineOH: true, skills: [9, 10, 11, 12], homework: { label: 'Lab: Crit on HW 6', href: '/homework/6' } },
-          { date: '2027-04-24' },
-        ],
-      },
-      {
-        label: 'Week 15',
-        topic: 'Finals Period',
-        days: [
-          { date: '2027-04-25' },
-          { date: '2027-04-26' },
-          { date: '2027-04-27' },
-          { date: '2027-04-28' },
-          { date: '2027-04-29' },
-          { date: '2027-04-30' },
-          { date: '2027-05-01' },
-        ],
-      },
+    possibleLectures: [
+        { label: 'Recommendation Systems', href: '/class/XRecommender', date: '2027-04-18' },
+        { label: 'λ Calculus', href: '/class/Xλ', date: '2027-04-18' },
+        { label: 'Y Combinator', href: '/class/XλY', date: '2027-04-18' },
+        { label: 'Future of Programming', href: '/class/XFuture', date: '2027-04-18' },
     ],
-  },
-];
+    homework: [
+        { number: 1, label: 'Lab: Crit on HW 1', dueDate: '2027-02-05' },
+        { number: 2, label: 'Lab: Crit on HW 2', dueDate: '2027-02-19' },
+        { number: 3, label: 'Lab: Crit on HW 3', dueDate: '2027-03-05' },
+        { number: 4, label: 'Lab: Crit on HW 4', dueDate: '2027-03-26' },
+        { number: 5, label: 'Lab: Crit on HW 5', dueDate: '2027-04-09' },
+        { number: 6, label: 'Lab: Crit on HW 6', dueDate: '2027-04-23' },
+    ],
+    labs: [
+        { label: 'Lab 0: Python Setup', date: '2027-01-15', href: '/lab/0' },
+        { label: 'Lab: Intro to Crits', date: '2027-01-22' },
+        { label: 'Lab 1: Functions', date: '2027-01-29', href: '/lab/1' },
+        { label: 'Lab 2: Tables', date: '2027-02-12', href: '/lab/2' },
+        { label: 'Lab 3: Lists', date: '2027-02-26', href: '/lab/3' },
+        { label: 'Lab 4: Conditional Data', date: '2027-03-19', href: '/lab/4' },
+        { label: 'Lab 5: Trees', date: '2027-04-02', href: '/lab/5' },
+        { label: 'Lab 6: Accumulators & Abstraction', date: '2027-04-16', href: '/lab/6' },
+    ],
+    skills: [
+        { number: 0, startDate: '2027-02-01', endDate: '2027-02-18' },
+        { number: 1, startDate: '2027-02-01', endDate: '2027-02-18' },
+        { number: 2, startDate: '2027-02-01', endDate: '2027-02-18' },
+        { number: 3, startDate: '2027-02-01', endDate: '2027-02-18' },
+        { number: 4, startDate: '2027-02-01', endDate: '2027-02-18' },
+        { number: 5, startDate: '2027-03-15', endDate: '2027-04-01' },
+        { number: 6, startDate: '2027-03-15', endDate: '2027-04-01' },
+        { number: 7, startDate: '2027-03-15', endDate: '2027-04-01' },
+        { number: 8, startDate: '2027-03-15', endDate: '2027-04-01' },
+        { number: 9, startDate: '2027-04-07', endDate: '2027-04-23' },
+        { number: 10, startDate: '2027-04-07', endDate: '2027-04-23' },
+        { number: 11, startDate: '2027-04-07', endDate: '2027-04-23' },
+        { number: 12, startDate: '2027-04-07', endDate: '2027-04-23' },
+    ],
+    holidays: [
+        { label: 'MLK Day', startDate: '2027-01-18' },
+        { label: 'Presidents Day', startDate: '2027-02-15' },
+        { label: 'Spring Break', startDate: '2027-03-08', endDate: '2027-03-12' },
+        { label: "Patriots' Day", startDate: '2027-04-19' },
+        { label: 'Possible lectures this week:', kind: 'note', startDate: '2027-04-18' },
+        { label: "A lecture from Sunday's list, or something else", kind: 'note', startDate: '2027-04-21' },
+        { label: "A lecture from Sunday's list, or something else", kind: 'note', startDate: '2027-04-22' },
+    ],
+    officeHours: [
+        { kind: 'weekly', weekdays: ['mon', 'tue', 'wed', 'thu', 'fri'], startDate: '2027-01-13', endDate: '2027-04-23' },
+    ],
+}

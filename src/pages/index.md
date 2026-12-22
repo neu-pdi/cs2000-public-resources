@@ -5,7 +5,6 @@ hide_table_of_contents: true
 ---
 
 import SkillCalendar from '@site/src/components/SkillCalendar';
-import { calendarData } from '../data/calendar-data';
 
 # CS 2000: Introduction to Program Design and Implementation
 
@@ -21,4 +20,4 @@ Lectures meet **Monday, Wednesday, and Thursday**. Labs meet **Friday**. Homewor
 
 **Colored stripes** at the bottom of each day indicate which skills can be taken at the [testing facility](/skills#skill-assessment) that day. Past days are faded. **Quiz days** are highlighted; a quiz is taken in class, and covers the skills it lists.
 
-<SkillCalendar data={calendarData} />
+<SkillCalendar />
