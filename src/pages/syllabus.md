@@ -4,19 +4,15 @@ description: Syllabus
 hide_table_of_contents: true
 ---
 
-<Unreviewed />
-
 ## Course Description
 
 Introduces computer science and data science to students with no prior programming experience. Starts by building programs with numbers, text, and images. Explores real, complex datasets both interactively and through coding by doing data analysis, constructing graphs, and computing interesting results. Offers students an opportunity to build a solid foundation and practice coding with a popular industrial coding language with a professional programmer’s interface to the code. Covers skills needed to identify and respond to ethical challenges that arise in the program design process.
 
 ### Course Structure
 
-There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of 13 **skills**, assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
+There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of [13 **skills**](/syllabus#skills), assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
 
-There are [13 **skills**](/syllabus#skills), which form the primary grading for the class: each is assessed in a quiz during class, then may be re-attempted, without notes or other devices, at the testing facility. 
-
-The quizzes are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the testing facility for the two weeks that follow, so you can be assessed somewhat at your own pace, and repeat up to 4 times.
+Skills will first be assessed via quizzes that are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the computer-based testing facility for the two weeks that follow; each can be attempted up to 4 times total, including the initial attempt during the quiz.
 
 #### Classes
 
@@ -82,7 +78,7 @@ If you're sick, please stay home and take care of yourself! That's why we allow 
 
 ### Skills
 
-The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
+The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), paper or computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
 
 - <SkillBadge skill={0} link /> Design Function Signatures, Docs, Tests
 - <SkillBadge skill={1} link /> Implement Basic Functions
@@ -98,7 +94,7 @@ The course will teach the following 13 skills, grading of which will be performe
 - <SkillBadge skill={11} link /> Variable Scope
 - <SkillBadge skill={12} link /> Aliasing & Mutation
 
-Each skill is first assessed in a quiz during class. Re-attempts are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
+Each skill is first assessed in a quiz during class, on paper. Re-attempts are taken on a computer at the testing facility, at a time you book yourself whenever it is open, on a day the skill is available: the [schedule](/#schedule) shows which skills are available each day.
 
 ### Assignment Crits {#assignment-crits}
 
