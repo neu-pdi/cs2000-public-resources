@@ -60,7 +60,7 @@ You need a laptop (Windows, Mac, or Linux) that can run [VS Code](https://code.v
 
 Each homework assignment (a checkpoint of one of the three projects) is due at its corresponding [Assignment Crit](#assignment-crits), in lab every other Friday; the calendar and the assignment's page give the date. Each project is in a folder of its own, in your class work folder on your laptop. Be sure to complete all work before the Assignment Crit, as you will present your project at that point. That presentation is the only grading of homework assignments. While you will see grades in the Pawtograder gradebook, you will not get any written feedback on assignments there.
 
-### Regrade Requests
+### Regrading
 
 You can review what you did in a Skill Assessment at any in-person opportunity: in lab, in instructor office hours, in class if there is time, during pair programming after finishing exercises, etc.
 
@@ -102,7 +102,7 @@ Every other week's lab is for crits: presentations of the homework due then. The
 
 A crit is one presentation, about 15 minutes including questions. The presenter starts it in VS Code, on their laptop, with the Assignment Crits extension, and reads out its join code; the panel joins in the browser, on their own laptops, and follows the presenter's code as they walk through their work: what they did, why they did it, and what else they could have done. Panelists ask questions aloud.
 
-Your grade for the crit is based on your participation in this process: presenting, and also, watching the other presentations, etc. Staff mark who is present: nothing done by someone not marked present counts, so coming late or leaving early may result in no credit on the crit. 
+Your grade for the crit is based on your participation in this process: presenting, and also, watching the other presentations, etc. Staff mark who is present: nothing done by someone not marked present counts, so coming late or leaving early may result in no credit on the crit. If you have not done enough homework to have a substantive assignment crit, your portion may provide no credit (for you or the others in your group).
 
 Note that Assignment Crits count as presentations, and thus cannot be excused with Wellness Days.
 
