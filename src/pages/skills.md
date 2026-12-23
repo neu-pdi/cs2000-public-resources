@@ -7,7 +7,6 @@ hide_table_of_contents: true
 
 import DateView from '@site/src/components/DateView/DateView';
 
-<Unreviewed />
 
 # Skills
 

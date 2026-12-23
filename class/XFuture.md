@@ -2,7 +2,6 @@
 title: Extra - Future
 ---
 
-<Unreviewed />
 
 History and future of programming
 Or, why AI is not coming for your job, though it may do many things. 
