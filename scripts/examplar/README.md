@@ -6,10 +6,10 @@ class page links to with an `#examplar` line:
 | Source | Bundle | Used in |
 | --- | --- | --- |
 | `class5-choose-hat/` | `static/examplar/class5-choose-hat.json` | Class 5 |
-| `class10-apply-discounts/` | `static/examplar/class10-apply-discounts.json` | Class 10 |
-| `class22-has-blueberry/` | `static/examplar/class22-has-blueberry.json` | Class 21 |
+| `class9-apply-discounts/` | `static/examplar/class9-apply-discounts.json` | Class 9 |
+| `class22-has-blueberry/` | `static/examplar/class22-has-blueberry.json` | Class 18 |
 
-The pages link to the copy on the `python` branch on GitHub, so a bundle only
+The pages link to the copy on the `main` branch on GitHub, so a bundle only
 works from the notes once it is pushed there.
 
 These sources are public, since this repository is. That's only fine because
@@ -30,7 +30,7 @@ staff_tests.py                our own tests, for --verify
 - No `#level` lines in wheats and chaffs. The bundle's code runs in the
   student's file, so a function can use the student's data definitions
   (`Plate`, in `class22-has-blueberry`) and PLL's libraries (`table`, in
-  `class10-apply-discounts`).
+  `class9-apply-discounts`).
 - `staff_tests.py` runs without a level, so it has to import what a level
   would give it: `from dataclasses import dataclass`. The exception is one that
   defines data that refers to itself, like `class22-has-blueberry`'s `Stack`:
@@ -48,7 +48,7 @@ From the repository root, with PLL's command line (`npx pll-python`, or
 `node <pll>/dist-cli/cli.cjs`):
 
 ```bash
-npx pll-python examplar build scripts/examplar/class10-apply-discounts -o static/examplar/class10-apply-discounts.json --verify scripts/examplar/class10-apply-discounts/staff_tests.py
+npx pll-python examplar build scripts/examplar/class9-apply-discounts -o static/examplar/class9-apply-discounts.json --verify scripts/examplar/class9-apply-discounts/staff_tests.py
 ```
 
 `--verify` checks that the staff tests pass on every wheat and fail on every

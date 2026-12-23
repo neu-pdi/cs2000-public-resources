@@ -251,7 +251,7 @@ You'll build it in several steps:
 
 ## Live
 
-Telephone, in groups of four, as in Classes 5, 13 and 18: a small
+Telephone, in groups of four, as in Classes 5, 12 and 17: a small
 recommender, in four parts, each changing what came before. Everyone does part
 1 on their own sheet, then passes it on, and does the next part on the sheet
 they receive.
@@ -259,7 +259,7 @@ they receive.
 ## Practice (extra, or if you miss class) {#practice}
 
 ### Part 1: Loading and Converting Data
-1. Load the CSV file at `https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/python/static/support/movies-data.csv` with `load_table`.
+1. Load the CSV file at `https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/main/static/support/movies-data.csv` with `load_table`.
 1. Create a list, `MOVIE_COLUMNS`, containing the strings `"Movie 1"`, `"Movie 2"`, ..., `"Movie 10"`, for your column names.
 1. Make a list of the table's rows, each a dictionary, called `DATA_LST` (the table's `rows` gives it, as in the [Tables](/pll/tables#rows) reference). Print the first dictionary to observe the data structure.
 1. Write a loop that iterates through `DATA_LST`. For each `row`, print the `Movie 1`.

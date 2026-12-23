@@ -1043,13 +1043,13 @@ works on it. PNG, JPEG, GIF, WebP, and SVG files are understood, up to 2 MB each
 these are for the graphics a program draws with, not for photographs.
 
 ```python
-DOGHOUSE = load_image("https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/python/static/img/lab5-doghouse.png")
+DOGHOUSE = load_image("https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/main/static/img/lab5-doghouse.png")
 scale(0.25, DOGHOUSE)
 ```
 
 <div className="pll-output">
 
-![Result of DOGHOUSE = load_image(https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/python/static/img/lab5-doghouse.png) scale(0.25, DOGHOUSE)](/img/pll/images/61.svg)
+![Result of DOGHOUSE = load_image(https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/main/static/img/lab5-doghouse.png) scale(0.25, DOGHOUSE)](/img/pll/images/61.svg)
 
 </div>
 

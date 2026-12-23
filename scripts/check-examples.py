@@ -59,8 +59,8 @@ In the page's front matter:
                                      default is beginner); a block whose
                                      first line is a `#level` line changes it
                                      from there on
-    pll_continues: class/13.md       start from what that page built (for
-                                     "we continue with ... from Class 13")
+    pll_continues: class/12.md       start from what that page built (for
+                                     "we continue with ... from Class 11")
     pll_files: voters.csv=static/support/10-voters.csv, ...
                                      files its programs load by name, rather
                                      than by URL, and the file to use for each

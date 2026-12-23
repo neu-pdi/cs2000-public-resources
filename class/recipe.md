@@ -24,7 +24,7 @@ with the body, even though the body is the part that feels like programming.
 
 ### Data definition {#data-definition}
 
-What kind of data does the function work on? Until [Class 17](/class/17), we say
+What kind of data does the function work on? Until [Class 16](/class/16), we say
 it in words: "a temperature in degrees Fahrenheit", or "a row with `time` and
 `amount` columns".
 From then on, we define our own kinds of data, in code, and always follow a data
@@ -45,7 +45,7 @@ TO_THE_LIGHTHOUSE = BookRecord("To the Lighthouse", "Virginia Woolf", 209)
 Every dataclass has a **Docstring**, on its first line, as every function does:
 it says what the data represents (a book in the library's collection), not what
 it contains, which its fields already say. A dataclass with no fields (a variant
-like [Class 18](/class/18)'s `Idle`) needs nothing else in its body.
+like [Class 17](/class/17)'s `Idle`) needs nothing else in its body.
 
 The examples are used again in the Examples step, and the data definition decides
 the Template.
@@ -235,7 +235,7 @@ def _order_row_temp(r: dict) -> ...:
 
 ### Tables {#template-tables}
 
-_From [Classes 8 to 10](/class/8)._ A function that makes a new table from a table
+_From [Classes 8 to 9](/class/8)._ A function that makes a new table from a table
 does one of three things: keeps some of the rows, adds a column, or changes a
 column. So there are three templates, one for each. Each needs a helper, whose
 input the template already knows, so it's written in the template, as a local
@@ -283,11 +283,11 @@ The question that picks one: does the answer have fewer rows, a new column, or a
 changed column? A function that answers a question about a table, rather than
 making a new one, summarizes a column instead (`t.sum`, `t.mean`, a chart), and
 `t.order_by` puts the rows in order. A longer task is a sequence of these (a
-[task plan](/class/12)), each step its own template.
+[task plan](/class/11)), each step its own template.
 
 ### A fixed set of strings {#template-strings}
 
-_From [Class 11](/class/11)._ A string that is one of a few known values (a
+_From [Class 10](/class/10)._ A string that is one of a few known values (a
 promo code, a kind of delivery) has one branch per value. There should be no `else` 
 unless the data is known to be dirty, but in that case, it should first be cleaned.
 
@@ -303,7 +303,7 @@ def _promo_code_temp(s: str) -> ...:
 
 ### Lists {#template-lists}
 
-_From [Classes 12 and 13](/class/13)._ The same three ways as tables: keep some of
+_From [Classes 11 and 12](/class/12)._ The same three ways as tables: keep some of
 the elements (as `filter` does for rows), change each one (as `transform_column`
 does for a column), or combine them into one value (with `sum`, `len`, `max` or
 `min`, as a table's column is summarized). The first two have templates, each
@@ -332,7 +332,7 @@ takes an element and gives its new value.
 
 ### `for` loops {#template-loops}
 
-_From [Class 15](/class/15)._ A loop visits each element of a list, and builds the
+_From [Class 14](/class/14)._ A loop visits each element of a list, and builds the
 answer as it goes, starting from the answer for an empty list:
 
 ```python
@@ -355,7 +355,7 @@ negative, whether all are short).
 
 ### Structured data {#template-fields}
 
-_From [Class 17](/class/17)._ A dataclass's parts are its fields, so the template
+_From [Class 16](/class/16)._ A dataclass's parts are its fields, so the template
 has a line for each:
 
 ```python
@@ -372,11 +372,11 @@ def _book_record_temp(b: BookRecord) -> ...:
 
 A field whose type has a template of its own (another dataclass, say) gets a
 call to that template, rather than a bare line: `_date_temp(loan.due)`
-([Data Inside Data](/class/17#aside-data-inside-data)).
+([Data Inside Data](/class/16#aside-data-inside-data)).
 
 ### Conditional data {#template-variants}
 
-_From [Class 18](/class/18)._ A union's parts are its variants, so the template is
+_From [Class 17](/class/17)._ A union's parts are its variants, so the template is
 a `match` with one `case` per variant, and in each, a line for each of that
 variant's fields, read with the `.` as for structured data. It is the interval
 template again, with the cases taken from the data definition:
@@ -448,7 +448,7 @@ def _payment_method_temp(p: PaymentMethod) -> ...:
 
 ### Recursive data {#template-recursive}
 
-_From [Class 19](/class/19) on._ A `case` per variant, a line for each of its
+_From [Class 18](/class/18) on._ A `case` per variant, a line for each of its
 fields, and a recursive call on each field of the same type. A list has no
 fields to read with the `.`, so its `case` names its first element and the rest.
 For a list, a stack of pancakes, and a tree, the rule is the same; only the
@@ -486,13 +486,13 @@ def _river_tree_temp(t: RiverTree) -> ...:
 
 When you copy one into a function, rename the recursive calls too.
 
-Generic data ([Class 21](/class/21)) has the same template, with its type
+Generic data ([Class 20](/class/20)) has the same template, with its type
 variable in the Signature: `def _chain_temp[T](c: Chain[T]) -> ...:`.
 
 ### Accumulators {#template-accumulators}
 
-_From [Classes 16](/class/16) (loops), [30](/class/30) (lists) and
-[31](/class/31) (trees)._ When a function needs to know something about the part
+_From [Classes 15](/class/15) (loops), [29](/class/29) (lists) and
+[30](/class/30) (trees)._ When a function needs to know something about the part
 of the data it has already passed, an **accumulator** holds it, and its
 **accumulator statement** says what it means. In a loop, it is a variable that
 each trip changes. In recursion, it is an extra parameter of a helper, whose
@@ -523,7 +523,7 @@ The `...` in the recursive call is the accumulator's next value, from `f` and
 
 ### Generative recursion {#template-generative}
 
-_From [Classes 32](/class/32) and [33](/class/33)._ When the
+_From [Classes 31](/class/31) and [32](/class/32)._ When the
 smaller problems aren't parts of the data, but are made from it by an idea
 (`gcd(b, a % b)`, the numbers smaller than a pivot), there's no template from
 the data. Instead, four questions: what's trivial, how to make smaller
@@ -551,7 +551,7 @@ around the calls combine their answers.
 
 ### Data that changes {#template-mutation}
 
-_From [Class 28](/class/28)._ A function that changes its input, rather than making
+_From [Class 27](/class/27)._ A function that changes its input, rather than making
 a new value: its result type is `None`, its docstring says what changes, its
 examples are Setup, Call, and Check, and its template ends by setting each field
 (or, for a list, by changing it, with `append` or by assigning to a position),
@@ -576,7 +576,7 @@ A function's body keeps only the lines that set the fields it changes.
 
 ## Designing Abstractions {#abstractions}
 
-_From [Classes 24](/class/24) and [25](/class/25)._ When two functions are the
+_From [Classes 23](/class/23) and [24](/class/24)._ When two functions are the
 same but for a few places, one function, an **abstraction**, can do the work of
 both:
 

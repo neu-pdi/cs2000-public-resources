@@ -87,7 +87,7 @@ one on the web (when `source` starts with `https://`). The first line of the CSV
 gives the names of the columns.
 
 ```python example
-RECIPES_RAW = load_table("https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/python/static/support/5-recipes.csv")
+RECIPES_RAW = load_table("https://raw.githubusercontent.com/neu-pdi/cs2000-public-resources/refs/heads/main/static/support/5-recipes.csv")
 RECIPES_RAW.head(3)
 ```
 

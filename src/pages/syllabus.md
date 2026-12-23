@@ -12,7 +12,7 @@ Introduces computer science and data science to students with no prior programmi
 
 There will be three in-person **classes** and one **lab** per week. All content is directed around teaching a set of [13 **skills**](/syllabus#skills), assessment of which will form the primary assessment of the class, and which are described in detail at [Skills](/skills).
 
-Skills will first be assessed via quizzes that are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the computer-based testing facility for the two weeks that follow; each can be attempted up to 4 times total, including the initial attempt during the quiz.
+Skills will first be assessed via quizzes that are held in class: each covers the four or five skills that have opened since the last quiz. After a quiz, its skills stay available for re-attempts at the computer-based testing facility for the two weeks of class that follow; each can be attempted up to 4 times total, including the initial attempt during the quiz.
 
 #### Classes
 
@@ -72,13 +72,13 @@ There are online office hours provided via one-on-one video chat on [Discord](#c
 
 ### Attendance
 
-Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 26 of the 33 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
+Attendance and participation is really important for learning the class material (and meeting other students!). If you are at, and participating, in least 26 of the 32 classes, the grade you earn in the class (see [Grading](#grading)) moves up one row — a **B** becomes a **B+**, and a **C+** becomes a **B-**, etc. Participation is recorded by whatever mechanism your instructor decides -- possibly a worksheet you work on in class that day. If that's the case, doing the worksheet is how you get credit for being there (while the worksheets are not graded formally, if you turn in something blank, nearly blank, or that demonstrates you did not engage with the activity, you may not get credit). 
 
 If you're sick, please stay home and take care of yourself! That's why we allow you to miss a few classes. If you need to stay home and miss class, no need to notify us in advance (same if you are taking a Wellness Day). You are still responsible for completing assigned work and keeping up with content that you may have missed due to an absence. Each class's page summarizes what happened in class, in its Live section, and its Practice is the way to catch up on that day's material, or to do additional work when you find a particular topic challenging. Feel free to stop by instructor office hours with any questions or help with the missed classwork, or post questions on Discord.
 
 ### Skills
 
-The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), paper or computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
+The course will teach the following 13 skills, grading of which will be performed by repeatable (with highest grade taken), paper or computer-based, closed-note, assessment that can be scored as "Doesn't meet expectations", "Approaching expectations", or "Meets expectations". Each skill is first assessed in a quiz during class; after each quiz, its skills are available for re-attempts at the testing facility for the two weeks of class that follow, up to 4 times. Beyond those, each student may re-attempt 2 distinct skills; such re-attempts can be scheduled during finals period. See the [Skills](/skills) page for much more detail.
 
 - <SkillBadge skill={0} link /> Design Function Signatures, Docs, Tests
 - <SkillBadge skill={1} link /> Implement Basic Functions
@@ -137,7 +137,7 @@ The three skill columns (Meets, Approaching, Not approaching) count out of the 1
 | **D-** |       |             | 5 or fewer      | any                     | any                     |
 
 
-**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 26 of the 33 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
+**Class particpation.** Participation in class counts, recorded by the worksheet you work on that day or by whatever mechanism your instructor uses (see [Attendance](#attendance)). If you do this for at least 26 of the 32 classes, your grade moves up one row of the table: for example, a **B** becomes a **B+**, and a **C+** becomes a **B-**.
 
 **Practice labs.** If you attend & participate in all but two of the seven [practice labs](#labs), your grade moves up one row of the table: for example, a **B** becomes a **B+**; an **A** stays an **A**.
 
